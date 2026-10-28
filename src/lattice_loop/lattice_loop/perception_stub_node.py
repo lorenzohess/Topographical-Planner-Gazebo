@@ -5,8 +5,10 @@ stub can replace this node as long as it publishes lattice_loop_msgs/LocalMap.
     sub /vehicle/state         nav_msgs/Odometry
     pub /perception/local_map  lattice_loop_msgs/LocalMap (same stamp as the state)
 
-Crop half-size: crop_half_m, default window_m / 2 + margin_m. The margin covers the primitives that
-leave the search window (up to 3.7 m long) and the offset between the pose and its lattice node.
+Crop half-size: crop_half_m, default window_m / 2 + margin_m. The margin (10 m) covers how far the
+search can reach beyond its window, measured from the vehicle: the search starts at the end of
+the primitive the vehicle is on (up to 3.7 m ahead), a primitive can leave the window by up to
+3.7 m, and rho is read up to 2.36 m ahead of the reference point (the leading edge).
 """
 
 from __future__ import annotations
@@ -29,7 +31,7 @@ class PerceptionStub(Node):
         scenario = declare(self, 'scenario', 'terrain_0100_sw_ne')
         mu = declare(self, 'mu', 0.7)
         window = declare(self, 'window_m', 20.0)
-        margin = declare(self, 'margin_m', 4.0)
+        margin = declare(self, 'margin_m', 10.0)
         self.half = declare(self, 'crop_half_m', 0.0) or window / 2.0 + margin
         cfg = load_config(scenario, mu)
         prmm = load_prmm(cfg)

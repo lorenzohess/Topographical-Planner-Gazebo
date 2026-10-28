@@ -40,6 +40,7 @@ GZ_ARGS = {
     'steps_per_tick': ('50', 'physics steps per tick (1 ms each)'),
     'bag': ('true', 'record a rosbag'),
     'gzlog': ('true', 'record a Gazebo state log'),
+    'gui': ('false', 'also open the Gazebo window'),
 }
 
 
@@ -58,6 +59,7 @@ def setup(context):
     os.makedirs(run_dir, exist_ok=True)
     meta = json.loads(a['meta_json'] or '{}')
     meta.update(vehicle='gazebo', world=name, window_m=float(a['window_m']), start_mode=a['start_mode'],
+                rho_point=a['rho_point'], prmm_heading=a['prmm_heading'], crop_margin_m=float(a['crop_margin_m']),
                 wheel_slip=a['wheel_slip'], slip_scale=float(a['slip_scale']),
                 steer_p_gain=float(a['steer_p_gain']))
     stepper = Node(package='lattice_loop_gz', executable='gz_stepper', name='gz_stepper', output='screen',
@@ -72,6 +74,7 @@ def setup(context):
                               'y': str(sc['start']['y_m']), 'yaw_deg': f'{yaw_deg:.4f}', 'paused': 'true',
                               'wheel_slip': a['wheel_slip'], 'slip_scale': a['slip_scale'], 'steer_p_gain': a['steer_p_gain'],
                               'record_path': os.path.join(run_dir, 'gzlog') if a['gzlog'].lower() in ('true', '1') else '',
+                              'gui': a['gui'],
                               }.items()),
         stepper,
         # the stepper stops when the run is over, or when Gazebo or the nodes stop answering

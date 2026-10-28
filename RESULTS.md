@@ -18,9 +18,11 @@ Status: all five stages done (overnight, 2026-10-28). Gazebo ran headless in the
   - The controller tracks min(v_plan, v_target) and slows for tight arcs.
   - The planner does not accept a gear change inside the stopping distance.
   - Each is listed under Open questions.
-- **Vendored code:** `ssp` has 3 small changes; the MRZR xacro gains ground-truth odometry, WheelSlip, tire friction and a `steer_p_gain` arg. Defaults are unchanged except that ground-truth odometry is on. See "Changes to vendored code".
+- **Vendored code:** `ssp` has 3 small changes, plus an option for where ρ is read (off by default); the MRZR xacro gains ground-truth odometry, WheelSlip, tire friction and a `steer_p_gain` arg. Defaults are unchanged except that ground-truth odometry is on. See "Changes to vendored code".
 
 ## How to run
+
+A step-by-step guide for running this on your own machine (Ubuntu 24.04, or a distrobox on any Linux; disk needs; the Gazebo window) is in [`README.md`](README.md). In short:
 
 ```bash
 # once: ROS 2 Jazzy + Gazebo Harmonic on Ubuntu 24.04, with python3 = 3.12
@@ -29,11 +31,12 @@ sudo apt install ros-jazzy-ros-base ros-jazzy-ros-gz ros-jazzy-xacro ros-jazzy-r
 source /opt/ros/jazzy/setup.bash
 colcon build --symlink-install --base-paths src vendor/ros2_simulation/src
 source install/setup.bash
-src/lattice_loop_gz/scripts/make_worlds.sh        # worlds/terrain_0100{,_norocks}_mu{07,05,03} (gitignored, ~1.3 GB)
+src/lattice_loop_gz/scripts/make_worlds.sh        # worlds/terrain_0100{,_norocks}_mu{07,05,03} (gitignored, ~430 MB)
 
-# one lock-stepped Gazebo run -> results/runs/NAME/ (metrics.json, run.png, bag/, gzlog/)
+# one lock-stepped Gazebo run -> results/runs/NAME/ (metrics.json, run.png, bag/, gzlog/); gui:=true opens Gazebo
 src/lattice_loop_gz/scripts/run_loop.sh swne_rocks_mu07 terrain_0100_sw_ne 0.7 true
-src/lattice_loop_gz/scripts/run_all.sh            # all 14 runs of stage 4, about 30 min
+src/lattice_loop_gz/scripts/run_all.sh lead       # the 12 stage 4 runs with rho at the leading edge, ~25 min
+src/lattice_loop_gz/scripts/run_all.sh rear       # the first set: rho at the rear axle, plus 2 comparisons
 python3 results/make_report.py > results/tables.md
 
 # the same loop on the bicycle stand-in, and the planner core with a scripted pose
@@ -55,7 +58,7 @@ Packages (`src/`):
 |---|---|---|
 | `lattice_loop_msgs` | no | `LocalMap`, `SpeedCap`, `PlannerStatus`, `ControllerDebug` |
 | `lattice_loop` | no | perception stub, planner node (ssp), controller, bicycle stand-in, run monitor, analysis, scripted test |
-| `lattice_loop_gz` | yes | world builder, Gazebo + spawn + bridge launch, lock-step stepper, slide test, run scripts |
+| `lattice_loop_gz` | yes | world builder, Gazebo + spawn + bridge launch, lock-step stepper, slide test, rock survey, run scripts |
 
 ## Stage 0: environment
 
@@ -354,8 +357,20 @@ Each item is meant to be ported back.
 2. `ssp/search.py`, `plan()`:
    - New optional argument `escape_cf` (default `cf`): the cost field the dead-end check uses. The loop searches on a crop and checks dead ends on the whole map.
    - The heuristic's bounds test uses `h2d.shape` instead of `cf.rows`/`cf.cols`. These are the same in the sim; on a crop, node indices stay global.
-3. New lattice cache files: none. All lattices the loop needs were already in `cache/lattice/`.
-4. Not changed, but noted: `tests/test_planner.py::test_deterministic` fails on a wall-clock field (stage 0).
+3. Where ρ is read (follow-up; off by default):
+   - `config/costfield.toml`: new keys `rho_point_front_m` and `rho_point_rear_m`, both 0.0, which keeps the rear-axle centre.
+   - `ssp/lattice.py`:
+     - `trace_cells(..., offset_m=0.0)` traces the point `offset_m` ahead of the polyline along its direction. Lengths and curvatures stay those of the polyline.
+     - `MotionTable(..., front_m=0.0, rear_m=0.0)`: `bins` are traced `front_m` ahead, for driving forward. The new `rev_bins` holds the same primitives traced `rear_m` ahead, for driving them in reverse. With equal offsets, `rev_bins` is `bins`. New `all_batches()`.
+     - `load()` passes the two keys.
+   - `ssp/costfield.py`, `prepare()`: iterates `motion.all_batches()`.
+   - `ssp/search.py`, `successors()`, and `ssp/server.py`: reverse options use `motion.rev_bins` for the opposite bin.
+   - The loop sets them from the vehicle: front = wheelbase + tire radius (2.36 m), rear = tire radius (0.32 m), the ends of `ssp`'s footprint.
+4. Which way the PRMM's heading index turns (follow-up; off by default):
+   - `config/costfield.toml`: new key `prmm_heading`, default `"cw_from_y"` (ψ = 90° − yaw, as `ssp` was written). `"ccw_from_x"` reads the data at heading index = yaw.
+   - `ssp/costfield.py`: `CostField.interp_params()` applies it. Every heading lookup goes through it.
+5. New lattice cache files: none. All lattices the loop needs were already in `cache/lattice/`.
+6. Not changed, but noted: `tests/test_planner.py::test_deterministic` fails on a wall-clock field (stage 0).
 
 ### `vendor/ros2_simulation` (teammate's package)
 

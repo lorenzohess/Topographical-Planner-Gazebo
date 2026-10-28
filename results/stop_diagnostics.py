@@ -45,7 +45,7 @@ def analyse(run: Path):
     h = np.load(ROOT / 'vendor' / 'terrain' / 'terrain_0100' / 'heightmap.npy')
     hb = np.load(ROOT / 'vendor' / 'terrain' / 'terrain_0100' / 'heightmap_base.npy')
     rock = h - hb if summ.get('rocks') else np.zeros_like(h)
-    cf, _ = cost_field(summ['scenario'], float(summ['mu']))
+    cf, _ = cost_field(summ['scenario'], float(summ['mu']), summ.get('prmm_heading', 'cw_from_y'))
     v, vc = np.abs(T['v']), np.abs(T['v_cmd'])
     dv = np.diff(v)
     hits = [i + 1 for i in range(len(dv)) if dv[i] < -0.5 and vc[i] >= v[i] - 0.2]

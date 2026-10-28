@@ -38,6 +38,11 @@ class CostField:
 
         self.source = cf["map_source"]
         self.interp = cf["heading_interp"]
+        # Which way the PRMM's heading index turns. psi (ssp's heading everywhere) is CW from +y;
+        # "ccw_from_x" reads the data at 90 - psi, i.e. at the lattice/ROS yaw.
+        self.prmm_heading = cf.get("prmm_heading", "cw_from_y")
+        if self.prmm_heading not in ("cw_from_y", "ccw_from_x"):
+            raise ValueError(f"prmm_heading must be cw_from_y or ccw_from_x, not {self.prmm_heading!r}")
         if self.source not in ("worst", "heading"):
             raise ValueError(f"map_source must be worst or heading, not {self.source!r}")
         if self.interp not in ("linear", "conservative"):
@@ -69,7 +74,10 @@ class CostField:
 
     # ---- rho lookups ---------------------------------------------------------------------
     def interp_params(self, psi_deg):
-        p = np.mod(np.asarray(psi_deg, dtype=float), 180.0)   # psi and psi + 180 share data
+        p = np.asarray(psi_deg, dtype=float)
+        if self.prmm_heading == "ccw_from_x":
+            p = 90.0 - p
+        p = np.mod(p, 180.0)   # psi and psi + 180 share data
         idx = np.clip(np.searchsorted(self.H, p, side="right") - 1, 0, len(self.H) - 2)
         w = (p - self.H[idx]) / (self.H[idx + 1] - self.H[idx])
         return idx, w

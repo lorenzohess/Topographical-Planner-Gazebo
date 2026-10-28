@@ -3,6 +3,7 @@ Gazebo server (headless) with a world and the MRZR, plus the ROS <-> Gazebo brid
 
     ros2 launch lattice_loop_gz vehicle_world.launch.py world:=<.sdf> x:=9.6 y:=5.0 yaw_deg:=45 paused:=true
     ros2 launch lattice_loop_gz vehicle_world.launch.py world:=flat flat_mu:=0.7
+    ... gui:=true      also opens the Gazebo window
 
 world: a terrain world .sdf (from scripts/make_worlds.sh) or `flat` (a ground plane with flat_mu,
 written to run_dir). A terrain world is run from a copy next to it with real_time_factor 0 and
@@ -69,7 +70,16 @@ def setup(context):
                    '--log-overwrite']
     print(f'[vehicle_world] world {name} ({sdf}); {MODEL} at ({x:.2f}, {y:.2f}, {z:.3f}), '
           f'yaw {math.degrees(yaw):.1f} deg; xacro {mappings}', flush=True)
-    return [
+    actions = []
+    if arg(context, 'gui').lower() in ('true', '1'):
+        # the GUI client attaches to the headless server; closing it does not end the run
+        gui_cmd = ['gz', 'sim', '-g']
+        gui_config = os.path.join(os.path.dirname(sdf), 'gui.config')
+        if os.path.exists(gui_config):
+            gui_cmd += ['--gui-config', gui_config]
+        actions.append(ExecuteProcess(cmd=gui_cmd, output='log',
+                                      additional_env={'GZ_SIM_RESOURCE_PATH': os.path.dirname(sdf)}))
+    return actions + [
         ExecuteProcess(cmd=gz_cmd, output='screen', on_exit=Shutdown(reason='gazebo exited'),
                        additional_env={'GZ_SIM_RESOURCE_PATH': os.path.dirname(sdf)}),
         Node(package='ros_gz_sim', executable='create', output='screen',
@@ -101,6 +111,7 @@ def generate_launch_description():
         'steer_p_gain': ('1.0', 'Ackermann plugin steering P gain [1/s] (1.0 = plugin default)'),
         'record_path': ('', 'Gazebo state log directory ("" = no log)'),
         'record_period': ('0.02', 'Gazebo state log period [s of sim time]'),
+        'gui': ('false', 'also open the Gazebo window (a GUI client on the headless server)'),
     }
     return LaunchDescription(
         [DeclareLaunchArgument(k, default_value=v, description=d) for k, (v, d) in args.items()]

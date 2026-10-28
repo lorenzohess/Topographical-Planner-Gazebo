@@ -44,7 +44,17 @@ class PlannerNode(Node):
         reuse = declare(self, 'reuse_same_start', False)
         v_tol = declare(self, 'v_meas_tolerance', 0.1)
         commit_decel = declare(self, 'commit_decel', 2.0)
-        cfg = load_config(scenario, mu, {'planner.window_m': float(window)})
+        rho_point = declare(self, 'rho_point', 'leading')
+        if rho_point not in ('leading', 'rear_axle'):
+            raise ValueError(f'rho_point must be leading or rear_axle, not {rho_point!r}')
+        prmm_heading = declare(self, 'prmm_heading', 'cw_from_y')
+        v = load_config(scenario, mu)['vehicle']
+        # leading: rho at the vehicle's leading edge, ssp's footprint (front L + r driving forward,
+        # rear r behind the rear axle in reverse); rear_axle: at the reference point (ssp's default)
+        front, rear = ((v['wheelbase_m'] + v['tire_radius_m'], v['tire_radius_m']) if rho_point == 'leading'
+                       else (0.0, 0.0))
+        cfg = load_config(scenario, mu, {'planner.window_m': float(window), 'costfield.rho_point_front_m': front,
+                                         'costfield.rho_point_rear_m': rear, 'costfield.prmm_heading': prmm_heading})
         prmm = load_prmm(cfg)
         self.core = LoopPlanner(cfg, prmm, friction_map(cfg, prmm), start_mode=start_mode,
                                 max_tracking_error_m=max_err, lower_speed=lower, v_step_kmh=v_step,
@@ -56,7 +66,8 @@ class PlannerNode(Node):
             gx, gy = cfg['scenario']['goal']['x_m'], cfg['scenario']['goal']['y_m']
         t_h = self.core.set_goal(gx, gy)
         self.get_logger().info(
-            f'{scenario}, mu {mu}, window {window} m, start {start_mode}; lattice '
+            f'{scenario}, mu {mu}, window {window} m, start {start_mode}, rho at {rho_point} '
+            f'(front {front:.2f} m, rear {rear:.2f} m), PRMM heading {prmm_heading}; lattice '
             f'{[p.name for p in self.core.lattice_paths]}; goal ({gx}, {gy}), heuristic {t_h:.2f} s')
         self.states: dict[int, Odometry] = {}
         self.maps: dict[int, LocalMapMsg] = {}

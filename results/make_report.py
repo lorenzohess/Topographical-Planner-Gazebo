@@ -11,6 +11,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SHORT = {'terrain_0100_sw_ne': 'SW→NE', 'terrain_0100_nw_se': 'NW→SE'}
+POINT = {'rear_axle': 'rear axle', 'leading': 'leading edge'}
 
 
 def fmt(v, nd=None):
@@ -22,9 +23,10 @@ def fmt(v, nd=None):
 
 
 def loop_table(runs):
-    head = ('| Run | Scenario | Rocks | μ | Outcome | Driven [m] | Track. err max / RMS [m] | Min ρ at heading '
-            '| Peak a_lat [m/s²] | Plan time mean / p95 / max [s] | Sim time to goal [s] | Reverse [m] | Wall [s] |')
-    lines = [head, '|' + '---|' * 13]
+    head = ('| Run | Scenario | Rocks | μ | ρ read at | Outcome | Driven [m] | Track. err max / RMS [m] '
+            '| Min ρ at heading: rear axle / leading edge | Peak a_lat [m/s²] | Plan time mean / p95 / max [s] '
+            '| Sim time to goal [s] | Reverse [m] | Wall [s] |')
+    lines = [head, '|' + '---|' * 14]
     for d, m in runs:
         wall = None
         log = d / 'launch.log'
@@ -35,9 +37,10 @@ def loop_table(runs):
                     break
         lines.append('| ' + ' | '.join([
             f'[{d.name}](runs/{d.name}/run.png)', SHORT.get(m['scenario'], m['scenario']),
-            'yes' if m.get('rocks') else 'no', fmt(m['mu']), f"**{m['outcome']}**", fmt(m.get('driven_m')),
+            'yes' if m.get('rocks') else 'no', fmt(m['mu']), POINT.get(m.get('rho_point'), '?'),
+            f"**{m['outcome']}**", fmt(m.get('driven_m')),
             f"{fmt(m.get('tracking_error_max_m'))} / {fmt(m.get('tracking_error_rms_m'))}",
-            fmt(m.get('min_rho_heading')), fmt(m.get('peak_lat_accel_mps2')),
+            f"{fmt(m.get('min_rho_heading'))} / {fmt(m.get('min_rho_lead'))}", fmt(m.get('peak_lat_accel_mps2')),
             f"{fmt(m.get('plan_time_mean_s'))} / {fmt(m.get('plan_time_p95_s'))} / {fmt(m.get('plan_time_max_s'))}",
             fmt(m.get('sim_time_to_goal_s')), fmt(m.get('reverse_m')), fmt(wall)]) + ' |')
     return '\n'.join(lines)

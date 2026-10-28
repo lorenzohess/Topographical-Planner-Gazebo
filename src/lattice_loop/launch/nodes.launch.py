@@ -26,10 +26,11 @@ def generate_launch_description():
     return LaunchDescription(
         [DeclareLaunchArgument(k, default_value=v, description=d) for k, (v, d) in ARGS.items()] + [
             Node(package='lattice_loop', executable='perception_stub', name='perception_stub', output='screen',
-                 parameters=[sim, common, {'window_m': LC('window_m')}]),
+                 parameters=[sim, common, {'window_m': LC('window_m'), 'margin_m': LC('crop_margin_m')}]),
             Node(package='lattice_loop', executable='planner', name='planner', output='screen',
                  parameters=[sim, common, {'window_m': LC('window_m'), 'start_mode': LC('start_mode'),
-                                           'lower_speed': LC('lower_speed')}]),
+                                           'lower_speed': LC('lower_speed'), 'rho_point': LC('rho_point'),
+                                           'prmm_heading': LC('prmm_heading')}]),
             Node(package='lattice_loop', executable='controller', name='controller', output='screen',
                  parameters=[sim, {'lookahead_min_m': LC('lookahead_min_m'),
                                    'lookahead_gain_s': LC('lookahead_gain_s'), 'a_lat_max': LC('a_lat_max'),

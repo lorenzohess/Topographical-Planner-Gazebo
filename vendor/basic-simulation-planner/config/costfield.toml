@@ -18,3 +18,8 @@ dynamic_check = true         # reject cells where v^2 kappa > min(mu g, a_y^T): 
 # ones. Costs and curvature checks stay those of the rear-axle path.
 rho_point_front_m = 0.0
 rho_point_rear_m = 0.0
+
+# Which way the PRMM's heading index h turns. "cw_from_y": h = psi = 90 deg - yaw (h = 0 along +y,
+# clockwise), the convention ssp was written for. "ccw_from_x": h = yaw (h = 0 along +x, counter-
+# clockwise); around isolated rock spikes, rho_lg at h is low along the direction h deg CCW from +x.
+prmm_heading = "cw_from_y"

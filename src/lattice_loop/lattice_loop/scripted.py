@@ -5,6 +5,7 @@ at the path's end), with the path's heading, and the planner replans at the new 
 (dt = 0.05 s sim time) and crop as the loop. Prints one line per run; writes a JSON record.
 
     python3 -m lattice_loop.scripted terrain_0100_sw_ne --mu 0.7 --start-mode snapped [--window 20]
+        [--rho-point leading|rear_axle]
 """
 
 from __future__ import annotations
@@ -31,8 +32,13 @@ def walk(path, dist):
     return path.xy[k] + t * (path.xy[k + 1] - path.xy[k]), path.yaw[k + 1] if t > 0.5 else path.yaw[k], path.reverse[path.seg_prim[k]]
 
 
-def run(scenario, mu, start_mode, window, dt=0.05, max_ticks=4000, crop_margin=4.0, verbose=False, reuse=False):
-    cfg = load_config(scenario, mu, {"planner.window_m": float(window)})
+def run(scenario, mu, start_mode, window, dt=0.05, max_ticks=4000, crop_margin=10.0, verbose=False, reuse=False,
+        rho_point="leading", prmm_heading="cw_from_y"):
+    v = load_config(scenario, mu)["vehicle"]
+    front, rear = ((v["wheelbase_m"] + v["tire_radius_m"], v["tire_radius_m"]) if rho_point == "leading"
+                   else (0.0, 0.0))
+    cfg = load_config(scenario, mu, {"planner.window_m": float(window), "costfield.rho_point_front_m": front,
+                                     "costfield.rho_point_rear_m": rear, "costfield.prmm_heading": prmm_heading})
     prmm = load_prmm(cfg)
     fric = friction_map(cfg, prmm)
     src = MapSource(prmm, fric)
@@ -86,11 +92,14 @@ def main(argv=None):
     ap.add_argument("--start-mode", default="snapped")
     ap.add_argument("--window", type=float, default=20.0)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--rho-point", default="leading", choices=["leading", "rear_axle"])
+    ap.add_argument("--prmm-heading", default="cw_from_y", choices=["cw_from_y", "ccw_from_x"])
     ap.add_argument("--reuse", action="store_true", help="committed: no search while the start node is unchanged")
     ap.add_argument("-v", action="store_true")
     a = ap.parse_args(argv)
     t0 = time.time()
-    out, log = run(a.scenario, a.mu, a.start_mode, a.window, verbose=a.v, reuse=a.reuse)
+    out, log = run(a.scenario, a.mu, a.start_mode, a.window, verbose=a.v, reuse=a.reuse, rho_point=a.rho_point,
+                   prmm_heading=a.prmm_heading)
     out["wall_s"] = round(time.time() - t0, 1)
     print(json.dumps(out))
     if a.out:

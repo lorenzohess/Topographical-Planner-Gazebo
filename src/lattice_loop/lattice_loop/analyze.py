@@ -10,7 +10,9 @@ Metrics:
     tracking error       distance from the vehicle to the path published at the previous tick, i.e.
                          the path the controller was following during the step (max, RMS)
     lowest rho           heading-aware rho (linear in psi, as ssp's metrics) along the driven path,
-                         sampled every 0.1 m, at the heading the vehicle faced
+                         sampled every 0.1 m, at the heading the vehicle faced: at the rear-axle
+                         centre, and at the leading edge (front of the front tires, L + r ahead,
+                         driving forward; back of the rear tires, r behind, in reverse)
     peak lateral accel.  max of |v * yaw rate| over the ticks (true twist; a 10 ms average)
     planning time        wall time of the searches of a tick (ticks without a search left out)
     sim time to goal     from the first tick to the planner's goal_reached
@@ -34,10 +36,10 @@ from ssp.costfield import CostField  # noqa: E402
 _CF_CACHE: dict = {}
 
 
-def cost_field(scenario: str, mu: float) -> CostField:
-    key = (scenario, mu)
+def cost_field(scenario: str, mu: float, prmm_heading: str = 'cw_from_y') -> CostField:
+    key = (scenario, mu, prmm_heading)
     if key not in _CF_CACHE:
-        cfg = load_config(scenario, mu)
+        cfg = load_config(scenario, mu, {'costfield.prmm_heading': prmm_heading})
         prmm = load_prmm(cfg)
         _CF_CACHE[key] = (CostField(prmm, cfg['costfield'], friction_map(cfg, prmm), cfg['vehicle']), cfg)
     return _CF_CACHE[key]
@@ -62,10 +64,13 @@ def resample_path(x, y, yaw, step=0.1):
 
 def metrics(run_dir: Path) -> dict:
     T, status, paths, summ = load_run(run_dir)
-    cf, cfg = cost_field(summ['scenario'], float(summ['mu']))
+    # rho as the run's planner read it (its PRMM heading convention)
+    cf, cfg = cost_field(summ['scenario'], float(summ['mu']), summ.get('prmm_heading', 'cw_from_y'))
     n = len(T['t'])
     out = {'run': run_dir.name, 'outcome': summ['outcome'], 'scenario': summ['scenario'], 'mu': summ['mu'],
-           'rocks': summ.get('rocks'), **{k: summ[k] for k in ('vehicle', 'start_mode', 'window_m') if k in summ}}
+           'rocks': summ.get('rocks'), **{k: summ[k] for k in ('vehicle', 'start_mode', 'window_m') if k in summ},
+           'rho_point': summ.get('rho_point', 'rear_axle'), 'crop_margin_m': summ.get('crop_margin_m', 4.0),
+           'prmm_heading': summ.get('prmm_heading', 'cw_from_y')}
     if n < 2:
         return out
     x, y, yaw, v, wz = T['x'], T['y'], T['yaw'], T['v'], T['wz']
@@ -75,6 +80,13 @@ def metrics(run_dir: Path) -> dict:
     xs, ys, yws = resample_path(x, y, yaw)
     rho_h, rho_w = cf.truth(xs, ys, yaw_to_psi(yws))
     i_min = int(np.argmin(rho_h))
+    # the leading edge: front of the front tires driving forward, back of the rear tires in reverse
+    v_cfg = cfg['vehicle']
+    lead = np.where(T['gear'] < 0, -v_cfg['tire_radius_m'], v_cfg['wheelbase_m'] + v_cfg['tire_radius_m'])
+    xl, yl = x + lead * np.cos(yaw), y + lead * np.sin(yaw)
+    xls, yls, ylws = resample_path(xl, yl, yaw)
+    rho_l, _ = cf.truth(xls, yls, yaw_to_psi(ylws))
+    j_min = int(np.argmin(rho_l))
     a_lat = np.abs(v * wz)
     searched = T['searches'] > 0
     pt = T['plan_time_s'][searched]
@@ -93,6 +105,9 @@ def metrics(run_dir: Path) -> dict:
         'length_rho_lt_1_m': round(float((rho_h < 1.0).sum() * 0.1), 1),
         'length_rho_lt_tau_safe_m': round(float((rho_h < cf.tau_safe).sum() * 0.1), 1),
         'min_rho_worst': round(float(rho_w.min()), 3),
+        'min_rho_lead': round(float(rho_l[j_min]), 3),
+        'min_rho_lead_at': [round(float(xls[j_min]), 2), round(float(yls[j_min]), 2)],
+        'length_rho_lead_lt_1_m': round(float((rho_l < 1.0).sum() * 0.1), 1),
         'peak_lat_accel_mps2': round(float(a_lat.max()), 2),
         'p99_lat_accel_mps2': round(float(np.percentile(a_lat, 99)), 2),
         'max_speed_mps': round(float(np.abs(v).max()), 2),
@@ -185,7 +200,7 @@ def plot(run_dir: Path, m: dict) -> Path:
 
 TABLE_COLS = [('run', 'run'), ('outcome', 'outcome'), ('driven_m', 'driven [m]'),
               ('tracking_error_max_m', 'track err max [m]'), ('tracking_error_rms_m', 'track err RMS [m]'),
-              ('min_rho_heading', 'min ρ (heading)'), ('peak_lat_accel_mps2', 'peak a_lat [m/s²]'),
+              ('min_rho_heading', 'min ρ rear axle'), ('min_rho_lead', 'min ρ leading edge'), ('peak_lat_accel_mps2', 'peak a_lat [m/s²]'),
               ('plan_time_mean_s', 'plan mean [s]'), ('plan_time_p95_s', 'plan p95 [s]'),
               ('plan_time_max_s', 'plan max [s]'), ('sim_time_to_goal_s', 'sim time to goal [s]'),
               ('reverse_m', 'reverse [m]'), ('no_plan_ticks', 'no-plan ticks')]
