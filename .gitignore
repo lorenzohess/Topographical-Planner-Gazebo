@@ -4,3 +4,5 @@ log/
 .venv/
 __pycache__/
 *.obj
+/worlds/
+config/paths.toml
