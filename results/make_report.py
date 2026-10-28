@@ -37,7 +37,8 @@ def loop_table(runs):
                     break
         lines.append('| ' + ' | '.join([
             f'[{d.name}](runs/{d.name}/run.png)', SHORT.get(m['scenario'], m['scenario']),
-            'yes' if m.get('rocks') else 'no', fmt(m['mu']), POINT.get(m.get('rho_point'), '?'),
+            'yes' if m.get('rocks') else 'no', fmt(m['mu']),
+            POINT.get(m.get('rho_point'), '?') + (', h = yaw' if m.get('prmm_heading') == 'ccw_from_x' else ''),
             f"**{m['outcome']}**", fmt(m.get('driven_m')),
             f"{fmt(m.get('tracking_error_max_m'))} / {fmt(m.get('tracking_error_rms_m'))}",
             f"{fmt(m.get('min_rho_heading'))} / {fmt(m.get('min_rho_lead'))}", fmt(m.get('peak_lat_accel_mps2')),

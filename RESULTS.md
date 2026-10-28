@@ -18,6 +18,14 @@ Status: all five stages done (overnight, 2026-10-28). Gazebo ran headless in the
   - The controller tracks min(v_plan, v_target) and slows for tight arcs.
   - The planner does not accept a gear change inside the stopping distance.
   - Each is listed under Open questions.
+- **Follow-up (rock spikes, where ρ is read; details in "Follow-up" below):**
+  - **Rock survey:** 965 straight drives at 20 km/h on lines the PRMM rates passable at every pose. **32 % of them stopped** on a rock spike.
+  - Targets rated passable stopped the vehicle in 5 % of wheel drives. None did below 0.2 m; 11–21 % did at 0.32–0.50 m.
+  - The PRMM's rating did not predict which ones: 3 % at every ρ band.
+  - Most stops were on taller spikes on the same lines (median 0.45 m), under the cabin floor or a front tyre.
+  - **ρ describes the vehicle centred on the cell** (mid-wheelbase), as suspected.
+  - **The PRMM's heading index looks like yaw (0 along +x, counter-clockwise), not the brief's 90° − yaw.** The two agree only at 45° and 135°, the scenarios' start headings. Open question 14.
+  - **ρ can now be read at the leading edge** (front driving forward, rear in reverse; the loop's new default). The rear-axle runs above are unchanged.
 - **Vendored code:** `ssp` has 3 small changes, plus an option for where ρ is read (off by default); the MRZR xacro gains ground-truth odometry, WheelSlip, tire friction and a `steer_p_gain` arg. Defaults are unchanged except that ground-truth odometry is on. See "Changes to vendored code".
 
 ## How to run
@@ -344,6 +352,132 @@ Definitions are in `src/lattice_loop/lattice_loop/analyze.py`:
 
 The basic sim's 10 m-window runs are in `results/basic_sim/` (`run_basic_sim.sh`). All 12 reach the goal; NW→SE μ 0.3 at 10 m reverses 41 m.
 
+## Follow-up: rock spikes rated passable, and where ρ is read
+
+Asked after stage 5:
+- How many rock spikes that the PRMM rates passable actually stop the vehicle?
+- Read ρ at the part of the vehicle that hits first: the front driving forward, the rear in reverse.
+
+### What a PRMM cell describes (`results/prmm_heading/`)
+
+`footprint.py` plots both PRMM channels around isolated rock spikes at every data heading (`footprint.png`, `footprint.json`).
+
+![PRMM footprint](results/prmm_heading/footprint.png)
+
+- **ρ_lg is low along one axis, ρ_lr across it.**
+  - ρ_lg is low over about ±1.1 m along one axis and only about ±0.25 m (the spike itself) across it.
+  - ρ_lr is the reverse: about ±0.9–1.15 m across, the spike's width along.
+  - Both low regions are centred on the spike.
+- **The spans are the wheelbase and the track.**
+  - R_v_lg / R_v_lr = 2.76, close to (L / t_b)² = 2.90.
+  - (L/2)² / (2 R_v_lg) and (t_b/2)² / (2 R_v_lr) both give a clearance of 0.34–0.35 m.
+  - So ρ_lg is the terrain's curvature over the wheelbase along the vehicle; ρ_lr is over the track, across it.
+- **ρ_lg's long axis turns counter-clockwise from +x.** At data heading h = 0, 30, 60, 90, 150° it lies at 179°, 28°, 62°, 91°, 148° from +x. Both spikes agree.
+- **The whole map agrees.**
+  - Take the terrain's bending over ±L/2, |z − (z(+d·u) + z(−d·u)) / 2|, along a direction u every 15°.
+  - At every data heading h, ρ_lg's rank correlation with it is strongest exactly along h from +x: r ≈ −0.32 at all five headings.
+  - Along the brief's 90° − h it is weaker: r = −0.24 to −0.27.
+
+What follows:
+
+1. **ρ at a cell rates the vehicle with its mid-wheelbase on that cell**, as suspected. The low region is symmetric about the spike; with a rear-axle reference it would lie wholly on one side.
+2. **The PRMM's heading index is the vehicle's yaw** (h = 0 along +x, counter-clockwise).
+   - The brief and `ssp` use ψ = 90° − yaw (0 along +y, clockwise). `ssp`'s own `plan.md` lists the direction as open (Q3).
+   - The two agree at yaw 45° and 135°, which are exactly both scenarios' start headings. Along the axes they are 90° apart.
+   - Read the brief's way, the angle between ρ_lg's span and the vehicle would be 90°, 30°, 30°, 90°, 30° at the five headings, which no fixed footprint can do.
+   - New `ssp` option `costfield.prmm_heading = "ccw_from_x"` reads it as yaw (launch arg `prmm_heading:=ccw_from_x`). The default is unchanged.
+   - Open question 14.
+3. **ρ_lg only senses the centre line.** A spike under a wheel track (0.6 m off the centre line) shows up only in ρ_lr, and weakly: about 1.6–2.0 with a 0.49 m spike under one wheel track, against ρ_lg 0.4 with it under the centre. Open question 15.
+4. **3.39, seen at most stops so far, is the ceiling.** It is R_ceiling / R_v_lg = 5.0 / 1.475, i.e. the PRMM measured no curvature there at all.
+
+### Rock survey: which spikes rated passable stop the vehicle (`results/rock_survey/`)
+
+**Method** (`lattice_loop_gz.rock_cases`, `rock_survey`, `results/rock_survey/report.py`):
+- **Spikes:** connected cells of the rock layer (`heightmap` − `heightmap_base`) more than 5 cm high: 2172 of them. 531 are rated passable at every heading: worst ρ at the peak ≥ 1.
+- **Drives:** spikes come in clusters, so few can be driven over alone. Each test is therefore a straight drive at 20 km/h (5.56 m/s), starting 8 m before the target.
+  - The drive line is rated ρ ≥ 1 at the drive's heading at every point, from 8.4 m before the target to 3.4 m past it. Every pose of the drive is rated passable, whichever vehicle point ρ refers to.
+  - The target passes under the left wheels, the right wheels, or the centre line (under the 0.30 m cabin floor).
+  - Of 12 headings, each case uses the one with the lowest other spikes before the target.
+  - 965 drives; no such line exists for 628 spike/alignment pairs.
+- **Gazebo:** headless, lock-stepped through gz-transport. The loop's vehicle (WheelSlip, `steer_p_gain` 10, ground μ 0.7) is respawned for every drive, with a heading and lateral P controller.
+- **Outcomes:**
+  - passed: rear axle 1.2 m past the target.
+  - stopped: below 0.2 m/s for 1.5 s.
+  - flipped: roll or pitch over 50°.
+  - timeout: 15 s.
+- **Attribution:** a stop goes to the tallest spike under a tyre (0.35 m around each wheel centre) or under the cabin floor (0.36–1.64 m ahead of the rear axle, ±0.70 m) where the vehicle stopped. "Target" if that is the target, "other spike" if a taller one, "terrain" if none.
+
+**Results** (917 valid drives; 48 were spawned onto something):
+
+- **294 of 917 drives (32 %) stopped, although every pose of every drive is rated passable.**
+  - 39 stopped on the target, 250 on a taller spike on the same line, 5 with no spike under the vehicle.
+  - 7 of the stops flipped.
+- **Of 368 targets driven over by a wheel, 17 (5 %) stopped the vehicle.** By target height:
+
+  | Target height | Under a wheel: stopped by the target | Under the centre line: stopped by the target |
+  |---|---|---|
+  | 0.05–0.20 m | 0 of 256 | 1 of 116 |
+  | 0.20–0.32 m | 1 of 231 | 6 of 97 (6 %) |
+  | 0.32–0.50 m | 16 of 141 (11 %) | 12 of 57 (21 %) |
+  | ≥ 0.50 m | 2 of 13 (15 %) | 1 of 6 |
+
+  - Spikes up to 0.2 m never stop it.
+  - Stops start where the spike is taller than the tyre radius (0.32 m) or the floor clearance (0.30 m), and only in some drives.
+- **The PRMM's rating does not predict which targets stop it.** Wheel drives stop on the target 3 % of the time at worst ρ 1–1.5, 1.5–3 and ≥ 3 alike.
+- **202 distinct spikes stopped a drive**, 0.12–0.93 m tall, median 0.45 m. 47 of them are rated passable at every heading, 35 at worst ρ ≥ 1.5.
+- **Where the stopping spike was:** under a front tyre 101, under a rear tyre 18, under the cabin floor 170.
+- **The PRMM sees most stopping spikes, but too late.**
+  - With the vehicle centred on the stopping spike, at the drive heading, ρ < 1 for 56–63 % of them, whichever heading convention is used.
+  - At the pose where the vehicle actually stopped, ρ is ≥ 1 for 88 % of stops and 3.39 (the ceiling) for over half.
+  - The tyre meets the spike before the spike is inside the wheelbase the PRMM rates: about 1.3 m ahead of mid-wheelbase for the front tyre.
+  - This supports reading ρ at the leading edge.
+
+![survey](results/rock_survey/survey.png)
+
+**Heading convention against the survey.** For each convention, ρ is read along every drive line with the vehicle centred on the line:
+
+| PRMM heading index | Lines with min ρ < 1: stopped | Lines with min ρ ≥ 1.5: stopped |
+|---|---|---|
+| h = 90° − yaw (the brief; lines chosen with it) | — (none below 1) | 27 % of 662 |
+| h = yaw | 56 % of 177 | 23 % of 627 |
+| h = yaw + 90° | 49 % of 363 | 16 % of 395 |
+
+- Both alternatives separate stopping lines better than the brief's convention.
+- The rotated reading (yaw + 90°) separates them best. That is not evidence for it: it lays ρ_lg's ±1.1 m span across the vehicle, where the wheel tracks are, which is what the centre-line footprint misses (point 3 above).
+- Full table: `results/rock_survey/summary.md`.
+
+### ρ at the leading edge
+
+**What changed:**
+- **Planner:** `rho_point:=leading`, the loop's new default.
+  - Forward primitives are checked 2.36 m (L + r, the front of `ssp`'s footprint) ahead of the rear axle; reverse primitives 0.32 m (r) behind it.
+  - Both points are 1.34 m from mid-wheelbase, the PRMM's reference, so the check is symmetric in the two gears.
+  - Costs and curvature checks stay the rear-axle path's.
+  - The `ssp` change is listed under "Changes to vendored code" (item 3).
+- **Crop margin:** the perception stub's margin is now 10 m (`crop_margin_m`; it was 4 m). A committed start can lie 3.7 m ahead and a primitive can end 3.7 m beyond the window, and the leading point adds 2.36 m.
+- **Metrics:** the run tables report min ρ along both the rear-axle path and the leading-edge path.
+- **Driving the rear-axle set again:** `run_all.sh rear` (4 m margin) reproduces stage 4.
+
+**Basic sim** (`results/basic_sim/*_lead`, `*_yaw`, `*_leadyaw`; `results/prmm_heading/basic_sim_compare.md`):
+- All 24 runs reach the goal: 6 cases × {rear axle, leading edge} × {brief, h = yaw}.
+- `compare_basic.py` measures each driven path by what lies under it: the rock layer under the tyres and the cabin floor.
+
+  | ρ read at | PRMM heading | Length [m] | Rock > r under a tyre [m of path] | Rock > 0.30 m under the floor [m of path] |
+  |---|---|---|---|---|
+  | rear axle | brief | 731.0 | 171.2 | 119.3 |
+  | leading edge | brief | 736.2 | 159.3 | 109.3 |
+  | rear axle | h = yaw | 733.7 | 180.2 | 128.8 |
+  | leading edge | h = yaw | 759.2 | 198.6 | 145.8 |
+
+  - About a quarter of every route has a rock taller than the tyre radius under a tyre, whichever way ρ is read.
+  - With the brief's heading, reading at the leading edge trims that by 7–8 %.
+  - Read as h = yaw it grows: +5–8 % at the rear axle, +25–33 % at the leading edge. Most of that is NW→SE μ 0.3, where the leading-edge run reverses 33 m.
+  - The PRMM does not see most of what is under the tyres, so moving the read point or turning the heading changes the route, not the exposure.
+
+**Gazebo:**
+
+Runs `<run>_lead` and `<run>_leadyaw` are in progress; the comparison follows in `results/rho_point_compare.md`.
+
 ## Changes to vendored code
 
 Each item is meant to be ported back.
@@ -408,8 +542,17 @@ Each item is meant to be ported back.
 8. **DART friction pyramid.** Without slip, the sliding plateau was 3 % above μ g; DART limits the two friction directions separately.
 9. **Local map not in the rosbags.** The local map is 4.1 MB per tick (281 × 281 cells × 13 float32 layers), about 2 GB per run. The bags therefore leave it out; it can be regenerated from the pose and the PRMM.
 10. **`ssp` test `test_deterministic`** fails on a wall-clock field (stage 0). Should the test exclude `plan_over_drive_ratio_max`?
-11. **Which vehicle point ρ describes.** The planner evaluates ρ along the rear-axle path, as the brief's frame contract says (`base_link` = rear-axle centre).
+11. **Which vehicle point ρ describes.** In stages 4 and 5 the planner read ρ along the rear-axle path, per the brief's frame contract (`base_link` = rear-axle centre).
     - On NW→SE with rocks, the front-right wheel, 2 m ahead in a turn, ran onto a 0.69 m rock where worst ρ is 0.90, while ρ at the rear axle was 3.39.
-    - If ρ describes the vehicle centre, or should be checked under each wheel, the planner's cell sampling has to move. This is the old package's open question 3.
-12. **Rock spikes rated passable.** 0.38–0.45 m spikes sit on cells with ρ = 3.39 (SW→NE start), and the MRZR cannot climb them in Gazebo. Heightmap artifact, or a PRMM issue?
+    - The PRMM footprint (follow-up) shows that ρ rates the vehicle centred on the cell, at mid-wheelbase.
+    - The loop now reads it at the leading edge (`rho_point:=leading`): 1.34 m ahead of mid-wheelbase forward, 1.34 m behind it in reverse.
+    - Should the check instead be at mid-wheelbase plus the leading edge, or per wheel?
+12. **Rock spikes rated passable.** 0.38–0.45 m spikes sit on cells with ρ = 3.39 (SW→NE start), and the MRZR cannot climb them in Gazebo.
+    - The survey (follow-up) puts numbers on it: 32 % of drives on lines rated passable throughout stopped, on spikes 0.12–0.93 m tall.
+    - Spikes taller than the tyre radius or the floor clearance stop the vehicle in some drives. The PRMM's rating does not tell which.
+    - Heightmap artifact, or a PRMM issue (step height and per-wheel clearance are not in ρ)?
 13. **Overspeed and the dynamic check at low μ.** At μ 0.3, a downhill overshoot to 6.1 m/s left no lattice turn feasible for 3 ticks. Should the controller hold a margin below v_target, or should the cap stay at v_target and the checks take the measured speed only up to a limit?
+14. **PRMM heading convention.** Around isolated spikes, ρ_lg's span (the wheelbase) lies along h degrees counter-clockwise from +x at data heading h. That makes the heading index the vehicle's yaw, not the brief's ψ = 90° − yaw.
+    - The planner can read it either way (`prmm_heading:=ccw_from_x`); the default is still the brief's.
+    - Can whoever generated the PRMM confirm the convention?
+15. **ρ_lg senses only the centre line.** Its low region around a spike is about ±0.25 m wide. A spike under a wheel track shows up only in ρ_lr, and weakly. Should the PRMM sample each wheel track?

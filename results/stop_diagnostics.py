@@ -1,7 +1,8 @@
 """Where did the vehicle hit something? For runs that ended stuck: the first impact (a drop in true
 speed of more than 0.5 m/s in one tick while the command did not ask for it), the vehicle's wheel
 footprint there over the rock heights (heightmap - heightmap_base) and the PRMM, and the tallest
-rock under each wheel's track along the driven path.
+rock under each wheel's track along the driven path. The same for the last impact, the one that
+stopped it (the first one when the vehicle never got going again). The figure is centred on it.
 
     python3 results/stop_diagnostics.py results/runs/<run> [...]
 
@@ -50,18 +51,25 @@ def analyse(run: Path):
     dv = np.diff(v)
     hits = [i + 1 for i in range(len(dv)) if dv[i] < -0.5 and vc[i] >= v[i] - 0.2]
     k = hits[0] if hits else int(np.argmin(v[5:]) + 5)
-    x, y, yaw = T['x'][k], T['y'][k], T['yaw'][k]
-    w = wheels(x, y, yaw)
-    tracks = {n: max(max_under(rock, *wheels(T['x'][i], T['y'][i], T['yaw'][i])[n]) for i in range(k + 1))
-              for n in w}
-    at_hit = {n: round(max_under(rock, *p, r=0.35), 3) for n, p in w.items()}
-    rho_at_wheels = {n: round(float(cf.worst[int(round(p[1] / 0.1)), int(round(p[0] / 0.1))]), 3) for n, p in w.items()}
-    info = {'impact_tick': int(k), 't': round(float(T['t'][k]), 2), 'x': round(float(x), 2), 'y': round(float(y), 2),
-            'speed_before_mps': round(float(v[k - 1]), 2), 'speed_after_mps': round(float(v[k]), 2),
-            'rock_height_near_wheels_at_impact_m': at_hit,
-            'tallest_rock_under_wheel_tracks_m': {n: round(t, 3) for n, t in tracks.items()},
-            'worst_rho_at_wheels_at_impact': rho_at_wheels,
-            'rho_worst_at_reference_point': round(float(cf.worst[int(round(y / 0.1)), int(round(x / 0.1))]), 3)}
+    k_last = hits[-1] if hits else k
+    def impact(k):
+        x, y, yaw = T['x'][k], T['y'][k], T['yaw'][k]
+        w = wheels(x, y, yaw)
+        tracks = {n: max(max_under(rock, *wheels(T['x'][i], T['y'][i], T['yaw'][i])[n]) for i in range(k + 1))
+                  for n in w}
+        return {'impact_tick': int(k), 't': round(float(T['t'][k]), 2), 'x': round(float(x), 2),
+                'y': round(float(y), 2),
+                'speed_before_mps': round(float(v[k - 1]), 2), 'speed_after_mps': round(float(v[k]), 2),
+                'rock_height_near_wheels_at_impact_m': {n: round(max_under(rock, *p, r=0.35), 3) for n, p in w.items()},
+                'tallest_rock_under_wheel_tracks_m': {n: round(t, 3) for n, t in tracks.items()},
+                'worst_rho_at_wheels_at_impact': {n: round(float(cf.worst[int(round(p[1] / 0.1)), int(round(p[0] / 0.1))]), 3)
+                                                  for n, p in w.items()},
+                'rho_worst_at_reference_point': round(float(cf.worst[int(round(y / 0.1)), int(round(x / 0.1))]), 3)}
+    info = impact(k)
+    info['impacts'] = len(hits)
+    info['last_impact'] = impact(k_last)
+    k = k_last
+    x, y = T['x'][k], T['y'][k]
     (run / 'impact.json').write_text(json.dumps(info, indent=2))
 
     import matplotlib
@@ -88,11 +96,11 @@ def analyse(run: Path):
         a.set_xlim(ext[0], ext[1])
         a.set_ylim(ext[2], ext[3])
         a.set_aspect('equal')
-    ax[0].plot([], [], 'b-', label=f"wheels at first impact, t = {info['t']} s")
+    ax[0].plot([], [], 'b-', label=f"wheels at the last impact, t = {info['last_impact']['t']} s")
     ax[0].plot([], [], 'k-', label='wheels where it stopped')
     ax[0].legend(fontsize=7, loc='upper left')
     ax[0].set_title(f"{run.name}: rocks (heightmap - heightmap_base)")
-    ax[1].set_title(f"worst rho at the reference point {info['rho_worst_at_reference_point']}")
+    ax[1].set_title(f"worst rho at the reference point {info['last_impact']['rho_worst_at_reference_point']}")
     fig.tight_layout()
     fig.savefig(run / 'impact.png', dpi=100)
     plt.close(fig)

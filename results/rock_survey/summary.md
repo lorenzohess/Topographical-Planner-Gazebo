@@ -2,7 +2,7 @@
 
 - Rock layer: 2172 spikes (connected cells more than 5 cm above `heightmap_base`).
   - 531 are rated passable (worst ρ at the peak ≥ 1.0, i.e. at every heading).
-  - 965 test drives; no PRMM-passable line was found for {'left': 188, 'right': 201, 'centre': 239}.
+  - 965 test drives (one per spike and alignment). No line the PRMM rates passable was found for 188 left, 201 right, 239 centre.
 - Drives: 965 run, 917 valid; 48 start-blocked (spawned onto something), 0 errors.
 - Every pose on every line is rated passable (ρ ≥ 1 at the drive heading). **294 of 917 valid drives (32 %) still stopped** (7 flipped, 0 timed out): 39 on the target, 250 on a taller spike on the same line, 5 with no spike under the vehicle.
   - Where the spike that stopped it was: under a front wheel 101, under a rear wheel 18, under the cabin floor 170.

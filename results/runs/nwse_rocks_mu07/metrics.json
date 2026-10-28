@@ -7,6 +7,9 @@
   "vehicle": "gazebo",
   "start_mode": "committed",
   "window_m": 20.0,
+  "rho_point": "rear_axle",
+  "crop_margin_m": 4.0,
+  "prmm_heading": "cw_from_y",
   "driven_m": 14.27,
   "reverse_m": 0.0,
   "gear_changes": 0,
@@ -21,6 +24,12 @@
   "length_rho_lt_1_m": 0.0,
   "length_rho_lt_tau_safe_m": 0.0,
   "min_rho_worst": 1.751,
+  "min_rho_lead": 1.904,
+  "min_rho_lead_at": [
+    16.42,
+    73.28
+  ],
+  "length_rho_lead_lt_1_m": 0.0,
   "peak_lat_accel_mps2": 1.34,
   "p99_lat_accel_mps2": 1.14,
   "max_speed_mps": 5.7,

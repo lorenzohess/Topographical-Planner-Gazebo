@@ -151,7 +151,8 @@ def main(argv=None):
     md = [f"# Rock survey: spikes the PRMM rates passable, driven over in Gazebo", '',
           f"- Rock layer: {n} spikes (connected cells more than 5 cm above `heightmap_base`).",
           f"  - {cases['rated_passable']} are rated passable (worst ρ at the peak ≥ {cases['rho_min']}, i.e. at every heading).",
-          f"  - {len(cases['cases'])} test drives; no PRMM-passable line was found for {cases['untestable']}.",
+          f"  - {len(cases['cases'])} test drives (one per spike and alignment). No line the PRMM rates passable was found for "
+          + ', '.join(f"{v} {k}" for k, v in cases['untestable'].items()) + ".",
           f"- Drives: {len(rows)} run, {len(valid)} valid; {sum(r['outcome'] == 'start_blocked' for r in rows)} start-blocked "
           f"(spawned onto something), {sum(r['outcome'] in ('error', 'wall_timeout') for r in rows)} errors.",
           f"- Every pose on every line is rated passable (ρ ≥ 1 at the drive heading). "

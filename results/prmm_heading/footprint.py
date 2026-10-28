@@ -8,7 +8,11 @@ R_v_lr from the track) across it. The figure shows both channels around two isol
 every data heading h, with the vehicle axis each convention assigns to h:
   - the brief's (ssp's): h = 90 deg - yaw, i.e. h = 0 along +y, clockwise;
   - h = yaw: h = 0 along +x, counter-clockwise.
-Writes results/prmm_heading/footprint.png and footprint.json (the long axis of each low region).
+Map-wide check: at each data heading h, the rank correlation of rho_lg with the terrain's bending
+over +-L/2 (|z - (z(+d u) + z(-d u)) / 2|, d = L/2) along every direction u, phi = 0..165 deg from +x.
+
+Writes results/prmm_heading/footprint.png and footprint.json (the long axis of each low region, and
+the bending correlations).
 """
 
 from __future__ import annotations
@@ -35,6 +39,39 @@ def long_axis(mask):
     ev, evec = np.linalg.eigh(np.cov(X))
     v = evec[:, 1]
     return math.degrees(math.atan2(v[1], v[0])) % 180.0, 2 * math.sqrt(ev[1]), 2 * math.sqrt(ev[0])
+
+
+def shift(a, dr, dc):
+    out = np.full_like(a, np.nan)
+    R, C = a.shape
+    rs, re, cs, ce = max(0, -dr), min(R, R - dr), max(0, -dc), min(C, C - dc)
+    out[rs:re, cs:ce] = a[rs + dr:re + dr, cs + dc:ce + dc]
+    return out
+
+
+def bending_check(d, H, L):
+    """{h: {phi: rank correlation of rho_lg(h) with the bending over +-L/2 along phi}}."""
+    z = np.load(TERRAIN / 'heightmap.npy').astype(np.float64)    # rows = +y, cols = +x
+    phis = list(range(0, 180, 15))
+    rank = {}
+    for phi in phis:
+        dr = int(round(L / 2 * math.sin(math.radians(phi)) / 0.1))
+        dc = int(round(L / 2 * math.cos(math.radians(phi)) / 0.1))
+        b = np.abs(z - 0.5 * (shift(z, dr, dc) + shift(z, -dr, -dc))).ravel()
+        rank[phi] = b
+    out = {}
+    for h in H:
+        if h % 180 not in phis and h != 180:
+            continue
+        lg = np.minimum(d[f'rho_lg_h{h:03d}'], 3.39).astype(np.float64).ravel()
+        row = {}
+        for phi, b in rank.items():
+            idx = np.flatnonzero(np.isfinite(b))[::7]
+            rx = np.argsort(np.argsort(lg[idx]))
+            ry = np.argsort(np.argsort(b[idx]))
+            row[phi] = round(float(np.corrcoef(rx, ry)[0, 1]), 3)
+        out[h] = {'strongest_phi_deg_ccw_from_x': min(row, key=row.get), 'rank_corr_by_phi': row}
+    return out
 
 
 def main():
@@ -79,8 +116,12 @@ def main():
                  'solid white = h = yaw (CCW from +x), dashed blue = the brief\'s h = 90° − yaw', fontsize=10)
     fig.tight_layout()
     fig.savefig(HERE / 'footprint.png', dpi=90)
+    out['bending'] = bending_check(d, H, meta['L'])
+    for h, b in out['bending'].items():
+        print(f"h = {h:3d}: rho_lg tracks the bending along {b['strongest_phi_deg_ccw_from_x']:3d} deg from +x "
+              f"(rank r {b['rank_corr_by_phi'][b['strongest_phi_deg_ccw_from_x']]}); "
+              f"along the brief's 90 - h: {b['rank_corr_by_phi'].get((90 - h) % 180)}")
     (HERE / 'footprint.json').write_text(json.dumps(out, indent=1))
-    print(json.dumps(out, indent=1))
 
 
 if __name__ == '__main__':
