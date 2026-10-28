@@ -1,8 +1,61 @@
 # Results: PRMM state-lattice planner in the loop with Gazebo
 
-Status: **in progress** (overnight run, 2026-10-28). Gazebo installed and runs headless, so no
-bicycle-model stand-in is needed for Gazebo itself; the stand-in is used only to test the
-controller (stage 3), as the brief asks.
+Status: all five stages done (overnight, 2026-10-28). Gazebo ran headless in the cloud container, so the bicycle-model stand-in was used only to test the controller (stage 3), as the brief asks.
+
+**Summary**
+
+- **The lock-stepped loop runs end to end:** Gazebo Harmonic (paused) → ground-truth odometry → stepper → perception stub → planner (vendored `ssp`, imported, not copied) → pure pursuit → `/cmd_vel` → Gazebo, 50 physics steps per tick. Planning time never costs sim time.
+- **Without rocks, 6 of 6 runs reach the goal** (μ 0.7, 0.5, 0.3 × SW→NE, NW→SE).
+  - Driven lengths are within 0.22 m of the basic sim's on the same settings.
+  - Tracking error max 0.12–0.27 m, RMS 0.04–0.08 m.
+  - Planning 17–39 ms per replan on average, every tick; the longest single search took 1.0 s.
+- **With rocks, 6 of 6 runs stop on rocks** after 6–46 m. All stops are logged; the planner was not tuned around them.
+  - SW→NE: a 0.38–0.45 m spike under a wheel, where the PRMM's worst ρ is 3.39 (the suspected heightmap artifact).
+  - NW→SE: the front wheel, 2 m ahead in a turn, runs onto a 0.69 m rock that the PRMM marks lethal. ρ at the rear-axle reference point, the only point the planner checks, is 3.39.
+- **Search start:** the end node of the primitive the vehicle is on (`committed`). Snapped starts flicker between forward and back-up-first plans: 104 gear changes in 66 m in Gazebo.
+- **Changes beyond the brief:**
+  - The Gazebo runs use `steer_p_gain = 10`. With the plugin's default of 1 (about 1 s steering lag) the vehicle cannot follow the lattice's full-lock arcs at 20 km/h (stage 3).
+  - The controller tracks min(v_plan, v_target) and slows for tight arcs.
+  - The planner does not accept a gear change inside the stopping distance.
+  - Each is listed under Open questions.
+- **Vendored code:** `ssp` has 3 small changes; the MRZR xacro gains ground-truth odometry, WheelSlip, tire friction and a `steer_p_gain` arg. Defaults are unchanged except that ground-truth odometry is on. See "Changes to vendored code".
+
+## How to run
+
+```bash
+# once: ROS 2 Jazzy + Gazebo Harmonic on Ubuntu 24.04, with python3 = 3.12
+sudo apt install ros-jazzy-ros-base ros-jazzy-ros-gz ros-jazzy-xacro ros-jazzy-robot-state-publisher \
+    ros-jazzy-rosbag2-storage-mcap python3-colcon-common-extensions python3-scipy python3-matplotlib python3-rtree
+source /opt/ros/jazzy/setup.bash
+colcon build --symlink-install --base-paths src vendor/ros2_simulation/src
+source install/setup.bash
+src/lattice_loop_gz/scripts/make_worlds.sh        # worlds/terrain_0100{,_norocks}_mu{07,05,03} (gitignored, ~1.3 GB)
+
+# one lock-stepped Gazebo run -> results/runs/NAME/ (metrics.json, run.png, bag/, gzlog/)
+src/lattice_loop_gz/scripts/run_loop.sh swne_rocks_mu07 terrain_0100_sw_ne 0.7 true
+src/lattice_loop_gz/scripts/run_all.sh            # all 14 runs of stage 4, about 30 min
+python3 results/make_report.py > results/tables.md
+
+# the same loop on the bicycle stand-in, and the planner core with a scripted pose
+ros2 launch lattice_loop bicycle_loop.launch.py scenario:=terrain_0100_nw_se run_dir:=/tmp/bike
+(cd src/lattice_loop && python3 -m lattice_loop.scripted terrain_0100_sw_ne --start-mode committed)
+
+# replay a run
+ros2 bag play results/runs/NAME/bag               # /vehicle/state, /planner/path, ... (RViz: fixed frame map)
+GZ_SIM_RESOURCE_PATH=$PWD/worlds/terrain_0100_mu07 gz sim --playback results/runs/NAME/gzlog
+```
+
+- The bags use `lattice_loop_msgs` for the speed cap, status and controller debug, so source this workspace before `ros2 bag play`.
+- The Gazebo log needs its world folder on `GZ_SIM_RESOURCE_PATH`, for `heightmap.png` and `terrain.obj` (rebuild them with `make_worlds.sh`). The world name is in `results/runs/NAME/summary.json`.
+- The loop reads the PRMM from `vendor/prmm` and `ssp`'s lattice cache. The Nav2 generator is only needed on a cache miss: set `NAV2_DIR` to a navigation2 checkout.
+
+Packages (`src/`):
+
+| Package | Knows Gazebo? | Contents |
+|---|---|---|
+| `lattice_loop_msgs` | no | `LocalMap`, `SpeedCap`, `PlannerStatus`, `ControllerDebug` |
+| `lattice_loop` | no | perception stub, planner node (ssp), controller, bicycle stand-in, run monitor, analysis, scripted test |
+| `lattice_loop_gz` | yes | world builder, Gazebo + spawn + bridge launch, lock-step stepper, slide test, run scripts |
 
 ## Stage 0: environment
 
@@ -155,10 +208,137 @@ What these runs showed:
   - With gain 10, which leaves the 1 rad/s rate limit as the only constraint, tracking error is under 0.12 m.
   - **The Gazebo runs below use `steer_p_gain = 10`** (new xacro arg; the xacro default stays 1.0). Gazebo run "steering gain 1" in stage 4 shows the default.
 - **Stopping distance.** The sim's vehicle stops instantly; this one does not. A new plan that starts with reverse while the vehicle does 5.6 m/s forward overshoots the cusp.
-  - The planner now refuses a gear change closer than v²/(2·2 m/s²) + 0.3 m. Instead it commits the next primitive of the current plan and searches again from its end (open question 3).
+  - The planner now refuses a gear change closer than v²/(2·2 m/s²) + 0.3 m. Instead it commits the next primitive of the current plan and searches again from its end, as long as that end is within 3.5 m of the vehicle (open question 3).
+  - The 3.5 m limit matters: the stub's crop is centred on the vehicle with a 4 m margin around the 20 m window. In an earlier version, a start 7.5 m ahead put the goal inside the window but outside the crop. That search could end only at the goal, so it ran into `ssp`'s 60 s time cap; the speed-lowering retries then repeated it, and the run stalled.
+  - The retries now stop after a `time_cap` or `expansion_cap`. They are for "no plan exists", not "out of search budget".
   - In the 10 m-window, μ = 0.3 case this rule makes the vehicle cycle: it commits deeper into a pocket the planner wanted to back out of, then drives back in.
   - The run monitor now ends such runs as `no_progress` (not 1 m closer to the goal in 40 s), the counterpart of the sim's `loop`.
   - With the brief's 20 m window, the basic sim never reverses on these scenarios.
+
+## Stage 4: the full loop, lock-stepped with Gazebo
+
+```
+Gazebo (paused) --/ground_truth/odom--> gz_stepper --/vehicle/state--> perception_stub --/perception/local_map--> planner
+      ^                                     |  (ControlWorld multi_step 50)                                         |
+      |                                     +<-- /controller/ack <-- controller <-- /planner/path, /planner/speed_cap
+      +---------------------------------------- /cmd_vel (bridge) <-----+
+```
+
+- Gazebo stays paused. Only `gz_stepper` and the bridge (`vehicle_world.launch.py`) know about Gazebo.
+- Each tick (50 ms of sim time):
+  1. The stepper publishes the true state stamped t.
+  2. The perception stub, the planner and the controller each run once, on stamps.
+  3. The controller acks.
+  4. The stepper sleeps 5 ms of wall time so the bridge forwards `/cmd_vel`.
+  5. It calls `/world/<name>/control` (bridged `ros_gz_interfaces/srv/ControlWorld`, `multi_step = 50`, `pause = true`).
+  6. It waits for the ground-truth sample stamped t + 50 ms.
+- Before the first tick, the vehicle settles for 2 s with no command. The stepper does not step until the model exists, so the 100 Hz samples land on multiples of 10 ms.
+- Same-stamp messages are matched in each node, and every loop topic is reliable and transient-local. A node that starts late (the planner needs about 3 s for the heuristic) still gets the current tick.
+- Wall time: about 190 ms per tick (Gazebo 100 ms for 50 physics steps, nodes 80–100 ms). A 25 s run takes about 2 min.
+- Runs: `src/lattice_loop_gz/scripts/run_loop.sh NAME SCENARIO MU ROCKS [launch args]` for one run; `run_all.sh` for all 14, in order.
+- Settings:
+  - Planner: the brief's (heading map, reverse, 20 m window, model 1b, dynamic check), committed start.
+  - Controller: lookahead 1.5 m + 0.25 s·v, a_lat_max 2.5 m/s².
+  - Vehicle: WheelSlip on, `steer_p_gain` 10.
+  - μ as listed, the same value in Gazebo and the planner.
+
+Results are tabulated in stage 5. In short:
+
+- **No rocks: all six runs reach the goal** (μ 0.7, 0.5, 0.3 × both scenarios).
+  - Driven lengths match the basic sim's to within 0.22 m.
+  - Tracking error max 0.12–0.27 m, RMS 0.04–0.08 m.
+  - Planning: mean 17–39 ms per replan, 20 Hz, every tick. The longest single search was 1.0 s (NW→SE μ 0.3, near the goal); planning time never costs sim time.
+  - Sim time to goal 24.4–27.4 s. At a constant 20 km/h the basic sim needs 21.5–23.5 s; the loop adds the start from rest and the curvature speed limit.
+  - Lowest ρ along the driven path: ≥ 1.07 in four runs. Two runs cut briefly below 1: NW→SE μ 0.7 (0.94, for 0.1 m) and SW→NE μ 0.3 (0.49, for 0.1 m, at (11.9, 18.6)).
+- **With rocks: all six runs stop on rocks**, the case the brief anticipated:
+  - SW→NE after 6–7 m (μ 0.7, 0.5); NW→SE after about 14 m (all μ).
+  - SW→NE at μ 0.3 takes another route (the lattice's turns are wider at that friction) and stops after 46 m.
+  - Each stop is logged: position, ρ at the heading and worst, the heightmap around it (`stop_0.npz`, `stop_0.png`).
+  - A diagnostic (`results/stop_diagnostics.py` → `impact.png`, `impact.json`) finds the first impact (an uncommanded speed drop) and puts the wheel footprint over the rock heights and the PRMM.
+  - **SW→NE (μ 0.7, 0.5):** a 0.38–0.45 m rock spike under a right-hand wheel, on cells whose worst ρ is **3.39** at all four wheels. The PRMM rates a rock taller than the tire radius (0.32 m) as passable: the teammate's "thin spikes" finding, i.e. the suspected heightmap artifact.
+  - **NW→SE (all μ):** the rear-axle path, the planner's reference, stays on ρ = 3.39. In a turn the **front-right wheel, 2 m ahead, runs onto a 0.69 m rock** where worst ρ is 0.53–0.90 (lethal). The planner checks ρ only along the rear-axle path; which vehicle point ρ describes is open question 11.
+  - **SW→NE μ 0.3:** after tracking error up to 1.05 m in a turn, the rear-left wheel hits a 1.07 m rock where worst ρ is 0.43.
+  - The planner was not changed around these stops.
+- **Friction:**
+  - At μ 0.3 the lattice adds the dynamic radius at design μ 0.3 (10.5 m), and the slide check removes the tighter turns, so routes change.
+  - SW→NE: 130.6 m against the basic sim's 130.4 m.
+  - Downhill on SW→NE μ 0.3 the vehicle overshot to 6.1 m/s. v_plan followed, no lattice turn passed the slide check at that speed, and the planner found no plan for 3 ticks. The lowered cap (5 km/h) slowed the vehicle and planning resumed: the stretch goal at work.
+  - The same run has a short yaw slide (yaw rate 0.85 rad/s on a 0.097 1/m path, roll −6°) that the controller recovered from. v·r overstates a_lat there (3.95 m/s² peak against μ g = 2.94).
+- **Comparisons** (SW→NE, no rocks, μ 0.7):
+  - **Steering gain 1** (the plugin default; see stage 3): `no_progress` after 197 m. 57 m in reverse, 21 gear changes, tracking error max 4.0 m / RMS 0.87 m, and it crosses lethal cells (ρ 0.07).
+  - **Snapped starts:** `no_progress` after 66 m, with **104 gear changes** and 35 m in reverse: plans flicker between forward and back-up-first from one tick to the next. This confirms the scripted test's finding, so all other runs use committed starts.
+
+## Stage 5: results
+
+Per run, in `results/runs/<run>/`:
+- `run.png`: driven path and plans (every 5th tick) over worst ρ, with tracking error, speed / v_plan / v_target / v_cmd, lateral acceleration and planning time over time.
+- `metrics.json` and `summary.json`.
+- `run.npz`: every tick, and every published path.
+- `bag/`: rosbag, mcap, Git LFS.
+- `gzlog/state.tlog`: Gazebo state log at 50 Hz, Git LFS.
+- For stops: `stop_0.*`, `impact.*`.
+
+Definitions are in `src/lattice_loop/lattice_loop/analyze.py`:
+- **Tracking error:** distance from the true rear-axle position to the path published at the previous tick, i.e. the path the controller followed during that step.
+- **Lowest ρ:** heading-aware ρ (linear in ψ) along the driven path every 0.1 m, at the heading the vehicle faced.
+- **Peak a_lat:** max |v·r| of the true twist. It includes impacts and slides.
+- **Planning time:** the wall time of a tick's searches.
+- **Sim time to goal:** from the first tick to `goal_reached`.
+
+![paths](results/paths_overview.png)
+
+`results/paths_overview.png`: Gazebo driven paths (solid: no rocks; dotted: rocks; × = stop) against the basic sim's (dashed) at a 20 m window.
+
+### Loop runs (Gazebo, lock-stepped)
+
+| Run | Scenario | Rocks | μ | Outcome | Driven [m] | Track. err max / RMS [m] | Min ρ at heading | Peak a_lat [m/s²] | Plan time mean / p95 / max [s] | Sim time to goal [s] | Reverse [m] | Wall [s] |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| [nwse_norocks_mu03](results/runs/nwse_norocks_mu03/run.png) | NW→SE | no | 0.3 | **goal** | 120.87 | 0.27 / 0.081 | 1.624 | 3.57 | 0.0244 / 0.0565 / 1.0263 | 24.35 | 0.0 | 98 |
+| [nwse_norocks_mu05](results/runs/nwse_norocks_mu05/run.png) | NW→SE | no | 0.5 | **goal** | 120.18 | 0.137 / 0.045 | 1.373 | 2.68 | 0.0166 / 0.0389 / 0.0787 | 26.6 | 0.0 | 105 |
+| [nwse_norocks_mu07](results/runs/nwse_norocks_mu07/run.png) | NW→SE | no | 0.7 | **goal** | 120.28 | 0.149 / 0.049 | 0.942 | 2.79 | 0.0166 / 0.04 / 0.0683 | 27.0 | 0.0 | 103 |
+| [nwse_rocks_mu03](results/runs/nwse_rocks_mu03/run.png) | NW→SE | yes | 0.3 | **stuck** | 13.88 | 0.314 / 0.242 | 2.201 | 2.21 | 0.0084 / 0.0137 / 0.024 | — | 0.0 | 61 |
+| [nwse_rocks_mu05](results/runs/nwse_rocks_mu05/run.png) | NW→SE | yes | 0.5 | **stuck** | 14.26 | 0.289 / 0.245 | 2.201 | 1.47 | 0.0136 / 0.0213 / 0.029 | — | 0.0 | 68 |
+| [nwse_rocks_mu07](results/runs/nwse_rocks_mu07/run.png) | NW→SE | yes | 0.7 | **stuck** | 14.27 | 0.289 / 0.245 | 2.201 | 1.34 | 0.0117 / 0.0181 / 0.0297 | — | 0.0 | 64 |
+| [swne_norocks_mu03](results/runs/swne_norocks_mu03/run.png) | SW→NE | no | 0.3 | **goal** | 130.55 | 0.191 / 0.063 | 0.491 | 3.95 | 0.0206 / 0.07 / 0.1835 | 27.35 | 0.0 | 103 |
+| [swne_norocks_mu05](results/runs/swne_norocks_mu05/run.png) | SW→NE | no | 0.5 | **goal** | 119.64 | 0.119 / 0.041 | 1.659 | 2.68 | 0.0392 / 0.2236 / 0.4149 | 25.55 | 0.0 | 108 |
+| [swne_norocks_mu07](results/runs/swne_norocks_mu07/run.png) | SW→NE | no | 0.7 | **goal** | 119.4 | 0.146 / 0.048 | 1.069 | 2.72 | 0.0187 / 0.0675 / 0.1882 | 25.7 | 0.0 | 98 |
+| [swne_norocks_mu07_snapped](results/runs/swne_norocks_mu07_snapped/run.png) | SW→NE | no | 0.7 | **no_progress** | 66.06 | 0.241 / 0.066 | 0.102 | 1.85 | 0.0205 / 0.0405 / 0.0742 | — | 35.39 | 160 |
+| [swne_norocks_mu07_steergain1](results/runs/swne_norocks_mu07_steergain1/run.png) | SW→NE | no | 0.7 | **no_progress** | 197.49 | 4.007 / 0.866 | 0.065 | 3.67 | 0.0214 / 0.0584 / 0.2174 | — | 56.75 | 374 |
+| [swne_rocks_mu03](results/runs/swne_rocks_mu03/run.png) | SW→NE | yes | 0.3 | **stuck** | 45.7 | 1.054 / 0.228 | 0.159 | 6.03 | 0.02 / 0.087 / 0.6317 | — | 0.0 | 100 |
+| [swne_rocks_mu05](results/runs/swne_rocks_mu05/run.png) | SW→NE | yes | 0.5 | **stuck** | 6.83 | 0.801 / 0.602 | 3.023 | 2.25 | 0.0127 / 0.0195 / 0.0257 | — | 0.0 | 63 |
+| [swne_rocks_mu07](results/runs/swne_rocks_mu07/run.png) | SW→NE | yes | 0.7 | **stuck** | 6.27 | 0.476 / 0.379 | 2.879 | 1.37 | 0.0178 / 0.027 / 0.0373 | — | 0.0 | 54 |
+
+### Stops logged
+
+| Run | Kind | t [s] | x, y [m] | ψ [deg] | ρ at heading | ρ worst | Heightmap range [m] | Files |
+|---|---|---|---|---|---|---|---|---|
+| nwse_rocks_mu03 | stuck | 15.95 | 14.882, 75.613 | 146.4 | 3.39 | 3.39 | 0.046 … 1.232 | [npz](results/runs/nwse_rocks_mu03/stop_0.npz), [png](results/runs/nwse_rocks_mu03/stop_0.png) |
+| nwse_rocks_mu05 | stuck | 16.0 | 15.201, 75.296 | 149.0 | 3.39 | 3.39 | 0.046 … 1.232 | [npz](results/runs/nwse_rocks_mu05/stop_0.npz), [png](results/runs/nwse_rocks_mu05/stop_0.png) |
+| nwse_rocks_mu07 | stuck | 16.0 | 15.203, 75.294 | 149.0 | 3.39 | 3.39 | 0.046 … 1.232 | [npz](results/runs/nwse_rocks_mu07/stop_0.npz), [png](results/runs/nwse_rocks_mu07/stop_0.png) |
+| swne_norocks_mu07_snapped | no_progress | 45.8 | 15.366, 9.015 | 56.1 | 3.39 | 3.39 | 0.15 … 0.357 | [npz](results/runs/swne_norocks_mu07_snapped/stop_0.npz), [png](results/runs/swne_norocks_mu07_snapped/stop_0.png) |
+| swne_norocks_mu07_steergain1 | no_progress | 114.2 | 87.233, 80.499 | 335.0 | 3.39 | 3.39 | 0.012 … 0.18 | [npz](results/runs/swne_norocks_mu07_steergain1/stop_0.npz), [png](results/runs/swne_norocks_mu07_steergain1/stop_0.png) |
+| swne_rocks_mu03 | stuck | 24.25 | 23.297, 44.397 | 26.7 | 3.39 | 0.562 | 0.074 … 0.732 | [npz](results/runs/swne_rocks_mu03/stop_0.npz), [png](results/runs/swne_rocks_mu03/stop_0.png) |
+| swne_rocks_mu05 | stuck | 16.95 | 14.193, 9.401 | 83.7 | 3.39 | 3.39 | 0.15 … 1.211 | [npz](results/runs/swne_rocks_mu05/stop_0.npz), [png](results/runs/swne_rocks_mu05/stop_0.png) |
+| swne_rocks_mu07 | stuck | 14.9 | 14.198, 9.06 | 72.2 | 3.39 | 3.39 | 0.15 … 1.211 | [npz](results/runs/swne_rocks_mu07/stop_0.npz), [png](results/runs/swne_rocks_mu07/stop_0.png) |
+
+### Basic sim (`python -m ssp run`, same settings)
+
+| Scenario | μ | Window [m] | Outcome | Length [m] | Replans | Plan time mean / p95 / max [s] | Min ρ (true) | Max a_lat [m/s²] | Reverse [m] | Time at 20 km/h [s] |
+|---|---|---|---|---|---|---|---|---|---|---|
+| NW→SE | 0.3 | 10 | goal | 152.288 | 34 | 0.006 / 0.024 / 0.043 | 1.5249 | 2.937 | 41.103 | 27.41 |
+| NW→SE | 0.3 | 20 | goal | 120.762 | 28 | 0.006 / 0.011 / 0.055 | 1.6408 | 2.937 | 0.0 | 21.74 |
+| NW→SE | 0.5 | 10 | goal | 121.625 | 47 | 0.012 / 0.035 / 0.048 | 1.5461 | 4.858 | 0.0 | 21.89 |
+| NW→SE | 0.5 | 20 | goal | 120.397 | 45 | 0.011 / 0.025 / 0.039 | 1.5659 | 4.858 | 0.0 | 21.67 |
+| NW→SE | 0.7 | 10 | goal | 119.727 | 47 | 0.005 / 0.01 / 0.027 | 1.5447 | 5.113 | 0.0 | 21.55 |
+| NW→SE | 0.7 | 20 | goal | 120.327 | 49 | 0.015 / 0.045 / 0.053 | 1.6618 | 5.06 | 0.0 | 21.66 |
+| SW→NE | 0.3 | 10 | goal | 130.417 | 29 | 0.004 / 0.008 / 0.008 | 1.6806 | 2.915 | 0.0 | 23.48 |
+| SW→NE | 0.3 | 20 | goal | 130.417 | 29 | 0.004 / 0.008 / 0.008 | 1.6806 | 2.915 | 0.0 | 23.48 |
+| SW→NE | 0.5 | 10 | goal | 128.219 | 46 | 0.025 / 0.135 / 0.238 | 1.6971 | 4.858 | 5.011 | 23.08 |
+| SW→NE | 0.5 | 20 | goal | 119.628 | 43 | 0.026 / 0.155 / 0.234 | 1.6971 | 4.858 | 0.0 | 21.53 |
+| SW→NE | 0.7 | 10 | goal | 119.018 | 46 | 0.012 / 0.048 / 0.174 | 1.7236 | 5.113 | 0.0 | 21.42 |
+| SW→NE | 0.7 | 20 | goal | 119.42 | 45 | 0.011 / 0.047 / 0.092 | 1.6971 | 5.113 | 0.0 | 21.5 |
+
+The basic sim's 10 m-window runs are in `results/basic_sim/` (`run_basic_sim.sh`). All 12 reach the goal; NW→SE μ 0.3 at 10 m reverses 41 m.
 
 ## Changes to vendored code
 
@@ -212,3 +392,8 @@ Each item is meant to be ported back.
 8. **DART friction pyramid.** Without slip, the sliding plateau was 3 % above μ g; DART limits the two friction directions separately.
 9. **Local map not in the rosbags.** The local map is 4.1 MB per tick (281 × 281 cells × 13 float32 layers), about 2 GB per run. The bags therefore leave it out; it can be regenerated from the pose and the PRMM.
 10. **`ssp` test `test_deterministic`** fails on a wall-clock field (stage 0). Should the test exclude `plan_over_drive_ratio_max`?
+11. **Which vehicle point ρ describes.** The planner evaluates ρ along the rear-axle path, as the brief's frame contract says (`base_link` = rear-axle centre).
+    - On NW→SE with rocks, the front-right wheel, 2 m ahead in a turn, ran onto a 0.69 m rock where worst ρ is 0.90, while ρ at the rear axle was 3.39.
+    - If ρ describes the vehicle centre, or should be checked under each wheel, the planner's cell sampling has to move. This is the old package's open question 3.
+12. **Rock spikes rated passable.** 0.38–0.45 m spikes sit on cells with ρ = 3.39 (SW→NE start), and the MRZR cannot climb them in Gazebo. Heightmap artifact, or a PRMM issue?
+13. **Overspeed and the dynamic check at low μ.** At μ 0.3, a downhill overshoot to 6.1 m/s left no lattice turn feasible for 3 ticks. Should the controller hold a margin below v_target, or should the cap stay at v_target and the checks take the measured speed only up to a limit?

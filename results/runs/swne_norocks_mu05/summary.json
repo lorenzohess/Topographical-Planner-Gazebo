@@ -1,0 +1,16 @@
+{
+  "outcome": "goal",
+  "scenario": "terrain_0100_sw_ne",
+  "mu": 0.5,
+  "rocks": false,
+  "t_goal": 27.55,
+  "ticks": 518,
+  "stops": [],
+  "vehicle": "gazebo",
+  "world": "terrain_0100_norocks_mu05",
+  "window_m": 20.0,
+  "start_mode": "committed",
+  "wheel_slip": "true",
+  "slip_scale": 1.0,
+  "steer_p_gain": 10.0
+}

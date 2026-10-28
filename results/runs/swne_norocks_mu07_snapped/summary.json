@@ -1,0 +1,36 @@
+{
+  "outcome": "no_progress",
+  "scenario": "terrain_0100_sw_ne",
+  "mu": 0.7,
+  "rocks": false,
+  "t_goal": null,
+  "ticks": 877,
+  "stops": [
+    {
+      "kind": "no_progress",
+      "t": 45.8,
+      "x": 15.366,
+      "y": 9.015,
+      "psi_deg": 56.1,
+      "rho_at_heading": 3.39,
+      "rho_worst": 3.39,
+      "heightmap_file": "heightmap_base.npy",
+      "heightmap_origin_rc": [
+        60,
+        124
+      ],
+      "height_range_m": [
+        0.15,
+        0.357
+      ],
+      "file": "stop_0.npz"
+    }
+  ],
+  "vehicle": "gazebo",
+  "world": "terrain_0100_norocks_mu07",
+  "window_m": 20.0,
+  "start_mode": "snapped",
+  "wheel_slip": "true",
+  "slip_scale": 1.0,
+  "steer_p_gain": 10.0
+}

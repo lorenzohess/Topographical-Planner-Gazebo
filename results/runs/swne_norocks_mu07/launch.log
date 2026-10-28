@@ -1,0 +1,80 @@
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-10-28-08-26-51-811332-vm-22381
+[INFO] [launch]: Default logging verbosity is set to INFO
+[vehicle_world] world terrain_0100_norocks_mu07 (/home/user/Topographical-Planner-Gazebo/worlds/terrain_0100_norocks_mu07/terrain_0100_norocks_mu07_loop.sdf); mrzr_d4 at (9.60, 5.00, 0.394), yaw 45.0 deg; xacro {'wheel_slip': 'true', 'slip_scale': '1.0', 'wheel_mu': '1.0', 'gt_odom_rate': '100', 'steer_p_gain': '10.0', 'gt_odom': 'true'}
+[INFO] [gz-1]: process started with pid [22386]
+[INFO] [create-2]: process started with pid [22387]
+[INFO] [parameter_bridge-3]: process started with pid [22388]
+[INFO] [gz_stepper-4]: process started with pid [22389]
+[INFO] [perception_stub-5]: process started with pid [22390]
+[INFO] [planner-6]: process started with pid [22391]
+[INFO] [controller-7]: process started with pid [22392]
+[INFO] [run_monitor-8]: process started with pid [22393]
+[INFO] [ros2-9]: process started with pid [22395]
+[parameter_bridge-3] [INFO] [1793176012.682260533] [loop_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1793176012.687761111] [loop_bridge]: Creating GZ->ROS Bridge: [/ground_truth/odom (gz.msgs.Odometry) -> /ground_truth/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1793176012.695917622] [loop_bridge]: Creating ROS->GZ Bridge: [/cmd_vel (geometry_msgs/msg/Twist) -> /cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1793176012.701814948] [loop_bridge]: Creating ROS->GZ service bridge [/world/terrain_0100_norocks_mu07/control (ros_gz_interfaces/srv/ControlWorld -> /)]
+[controller-7] [INFO] [1793176013.346796395] [controller]: TrackerParams(wheelbase_m=2.04178, max_steer_deg=20.0, lookahead_min_m=1.5, lookahead_gain_s=0.25, lookahead_max_m=6.0, v_rev_max=2.0, a_brake=2.0, stop_tol_m=0.1, cusp_speed=0.25, a_lat_max=2.5, preview_m=15.0, steer_feedback=0.0, kappa_filter_s=0.1, kp=0.5, ki=0.4, i_max=2.0)
+[create-2] [INFO] [1793176013.430938896] [ros_gz_sim]: Entity creation successful.
+[ros2-9] stdin is not a terminal device. Keyboard handling disabled.[INFO] [1793176013.510016958] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[ros2-9] [INFO] [1793176013.510157002] [rosbag2_recorder]: Event publisher thread: Started
+[ros2-9] [INFO] [1793176013.530832644] [rosbag2_recorder]: Starting recording to '/home/user/Topographical-Planner-Gazebo/results/runs/swne_norocks_mu07/bag'
+[ros2-9] [INFO] [1793176013.542239435] [rosbag2_recorder]: Listening for topics...
+[ros2-9] [INFO] [1793176013.542370843] [rosbag2_recorder]: Recording...
+[ros2-9] [INFO] [1793176013.542877182] [rosbag2_recorder]: Topics discovery started.
+[ros2-9] [INFO] [1793176013.543329675] [rosbag2_recorder]: use_sim_time set, waiting for /clock before starting recording...
+[INFO] [create-2]: process has finished cleanly [pid 22387]
+[gz_stepper-4] [INFO] [1793176013.617977940] [gz_stepper]: waiting for /world/terrain_0100_norocks_mu07/control
+[perception_stub-5] [INFO] [1793176014.472894687] [perception_stub]: terrain_0100_sw_ne, mu 0.7: crop half-size 14.0 m
+[gz-1] [1;31m[Err] [Physics.cc:1906] [0m[1;31mAttempting to create a mimic constraint for joint [[0m[1;31msteering_wheel_joint[0m[1;31m] but the chosen physics engine does not support [0m[1;31mmimic constraints, so no constraint will be [0m[1;31mcreated.[0m[1;31m[0m
+[gz-1] [1;36mDbg[0m ODE Heightfield AABB: min = {-51.15, -51.15, -0.05} max = {51.15, 51.15, 0.7}
+[ros2-9] [INFO] [1793176016.321777163] [rosbag2_recorder]: Sim time /clock found, starting recording.
+[ros2-9] [INFO] [1793176016.326914874] [rosbag2_recorder]: Subscribed to topic '/clock'
+[ros2-9] [INFO] [1793176016.334922134] [rosbag2_recorder]: Subscribed to topic '/ground_truth/odom'
+[ros2-9] [INFO] [1793176016.339713603] [rosbag2_recorder]: Subscribed to topic '/cmd_vel'
+[ros2-9] [INFO] [1793176016.344322285] [rosbag2_recorder]: Subscribed to topic '/controller/ack'
+[ros2-9] [INFO] [1793176016.350012893] [rosbag2_recorder]: Subscribed to topic '/controller/debug'
+[ros2-9] [INFO] [1793176016.353915139] [rosbag2_recorder]: Subscribed to topic '/loop/done'
+[ros2-9] [INFO] [1793176016.357143496] [rosbag2_recorder]: Subscribed to topic '/vehicle/state'
+[planner-6] [INFO] [1793176017.364501829] [planner]: terrain_0100_sw_ne, mu 0.7, window 20.0 m, start committed; lattice ['lattice_e985823c93f3.json']; goal (92.4, 88.1), heuristic 2.80 s
+[ros2-9] [INFO] [1793176017.401757468] [rosbag2_recorder]: Subscribed to topic '/planner/path'
+[ros2-9] [INFO] [1793176017.405944588] [rosbag2_recorder]: Subscribed to topic '/planner/status'
+[ros2-9] [INFO] [1793176017.409110000] [rosbag2_recorder]: Subscribed to topic '/planner/speed_cap'
+[ros2-9] [INFO] [1793176017.409211802] [rosbag2_recorder]: All requested topics are subscribed. Stopping discovery...
+[ros2-9] [INFO] [1793176017.409221792] [rosbag2_recorder]: Topics discovery stopped.
+[gz_stepper-4] [INFO] [1793176018.741169918] [gz_stepper]: settled at t = 2.000 s; lock-step at 50 steps per tick
+[parameter_bridge-3] [INFO] [1793176018.800309141] [loop_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[gz_stepper-4] [INFO] [1793176034.685071601] [gz_stepper]: t = 7.00 s, 100 ticks, 159 ms/tick (Gazebo 95, nodes 64)
+[gz_stepper-4] [INFO] [1793176051.141307304] [gz_stepper]: t = 12.00 s, 200 ticks, 162 ms/tick (Gazebo 96, nodes 66)
+[gz_stepper-4] [INFO] [1793176068.391935310] [gz_stepper]: t = 17.00 s, 300 ticks, 165 ms/tick (Gazebo 98, nodes 67)
+[gz_stepper-4] [INFO] [1793176088.036935240] [gz_stepper]: t = 22.00 s, 400 ticks, 173 ms/tick (Gazebo 99, nodes 75)
+[gz_stepper-4] [INFO] [1793176105.623727806] [gz_stepper]: t = 27.00 s, 500 ticks, 174 ms/tick (Gazebo 100, nodes 74)
+[run_monitor-8] [INFO] [1793176107.757936734] [run_monitor]: goal reached at t = 27.70 s
+[run_monitor-8] [INFO] [1793176108.888120915] [run_monitor]: run finished: goal after 522 ticks -> /home/user/Topographical-Planner-Gazebo/results/runs/swne_norocks_mu07
+[gz_stepper-4] [INFO] [1793176108.896533792] [gz_stepper]: loop done: goal
+[gz_stepper-4] [ERROR] [1793176108.905011907] [gz_stepper]: no ground-truth odometry stamped 28.100 s; stopping
+[gz_stepper-4] [INFO] [1793176108.905830005] [gz_stepper]: stepper stops at t = 28.100 s after 521 ticks
+[gz_stepper-4] [INFO] [1793176108.906503521] [gz_stepper]: loop done: goal
+[gz_stepper-4] [INFO] [1793176108.909443638] [gz_stepper]: loop done: goal
+[INFO] [run_monitor-8]: process has finished cleanly [pid 22393]
+[INFO] [ros2-9]: sending signal 'SIGINT' to process[ros2-9]
+[INFO] [controller-7]: sending signal 'SIGINT' to process[controller-7]
+[INFO] [planner-6]: sending signal 'SIGINT' to process[planner-6]
+[INFO] [perception_stub-5]: sending signal 'SIGINT' to process[perception_stub-5]
+[INFO] [gz_stepper-4]: sending signal 'SIGINT' to process[gz_stepper-4]
+[INFO] [parameter_bridge-3]: sending signal 'SIGINT' to process[parameter_bridge-3]
+[INFO] [gz-1]: sending signal 'SIGINT' to process[gz-1]
+[ros2-9] [INFO] [1793176108.948735691] [rosbag2_recorder]: Pausing recording.
+[ros2-9] [INFO] [1793176108.950796178] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[parameter_bridge-3] [INFO] [1793176108.964221989] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ros2-9] [INFO] [1793176108.974610202] [rosbag2_recorder]: Recording stopped
+[ros2-9] [INFO] [1793176108.980967250] [rosbag2_recorder]: Event publisher thread: Exited
+[ERROR] [gz_stepper-4]: process has died [pid 22389, exit code -2, cmd '/home/user/Topographical-Planner-Gazebo/install/lattice_loop_gz/lib/lattice_loop_gz/gz_stepper --ros-args -r __node:=gz_stepper --params-file /tmp/launch_params_t0ifbj0q'].
+[INFO] [parameter_bridge-3]: process has finished cleanly [pid 22388]
+[INFO] [gz-1]: process has finished cleanly [pid 22386]
+[INFO] [launch]: process[gz-1] was required: shutting down launched system
+[INFO] [controller-7]: process has finished cleanly [pid 22392]
+[INFO] [ros2-9]: process has finished cleanly [pid 22395]
+[INFO] [planner-6]: process has finished cleanly [pid 22391]
+[INFO] [perception_stub-5]: process has finished cleanly [pid 22390]
+wall time 98 s

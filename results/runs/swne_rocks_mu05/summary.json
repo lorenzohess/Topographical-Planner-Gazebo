@@ -1,0 +1,36 @@
+{
+  "outcome": "stuck",
+  "scenario": "terrain_0100_sw_ne",
+  "mu": 0.5,
+  "rocks": true,
+  "t_goal": null,
+  "ticks": 300,
+  "stops": [
+    {
+      "kind": "stuck",
+      "t": 16.95,
+      "x": 14.193,
+      "y": 9.401,
+      "psi_deg": 83.7,
+      "rho_at_heading": 3.39,
+      "rho_worst": 3.39,
+      "heightmap_file": "heightmap.npy",
+      "heightmap_origin_rc": [
+        64,
+        112
+      ],
+      "height_range_m": [
+        0.15,
+        1.211
+      ],
+      "file": "stop_0.npz"
+    }
+  ],
+  "vehicle": "gazebo",
+  "world": "terrain_0100_mu05",
+  "window_m": 20.0,
+  "start_mode": "committed",
+  "wheel_slip": "true",
+  "slip_scale": 1.0,
+  "steer_p_gain": 10.0
+}

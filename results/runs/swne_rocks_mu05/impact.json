@@ -1,0 +1,27 @@
+{
+  "impact_tick": 30,
+  "t": 3.5,
+  "x": 11.78,
+  "y": 7.18,
+  "speed_before_mps": 3.79,
+  "speed_after_mps": 2.04,
+  "rock_height_near_wheels_at_impact_m": {
+    "rear_left": 0.0,
+    "rear_right": 0.0,
+    "front_left": 0.0,
+    "front_right": 0.449
+  },
+  "tallest_rock_under_wheel_tracks_m": {
+    "rear_left": 0.0,
+    "rear_right": 0.0,
+    "front_left": 0.0,
+    "front_right": 0.379
+  },
+  "worst_rho_at_wheels_at_impact": {
+    "rear_left": 3.39,
+    "rear_right": 3.39,
+    "front_left": 3.39,
+    "front_right": 3.39
+  },
+  "rho_worst_at_reference_point": 3.39
+}

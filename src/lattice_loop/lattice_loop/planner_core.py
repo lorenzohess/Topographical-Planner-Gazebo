@@ -11,7 +11,8 @@ check and reverse primitives. What is new here:
     committed  the end node of the primitive the vehicle is on (the sim's rule). If the new plan
                changes gear closer than the vehicle can stop, v^2 / (2 commit_decel) +
                commit_margin_m (the sim's vehicle stops instantly), the next primitive of the
-               current plan is committed too and the search repeated from its end node. The
+               current plan is committed too and the search repeated from its end node, as long as
+               that node is within commit_max_m of the vehicle (the window must stay inside the crop). The
                published path is the committed primitive(s) followed by the new plan. Falls back
                to snapped when there is no plan yet or the vehicle is farther than
                max_tracking_error_m from it.
@@ -216,7 +217,7 @@ class LoopPlanner:
                  max_tracking_error_m: float = 1.0, lower_speed: bool = True, v_step_kmh: float = 5.0,
                  v_min_kmh: float = 5.0, cusp_tolerance_m: float = 0.3, lookahead_m: float = 4.0,
                  reuse_same_start: bool = False, v_meas_tolerance: float = 0.1, commit_decel: float = 2.0,
-                 commit_margin_m: float = 0.3):
+                 commit_margin_m: float = 0.3, commit_max_m: float = 3.5):
         if start_mode not in ("snapped", "committed"):
             raise ValueError(f"start_mode must be snapped or committed, not {start_mode!r}")
         self.cfg = cfg
@@ -229,6 +230,8 @@ class LoopPlanner:
         self.v_tol = v_meas_tolerance           # measured speed up to v_target + v_tol counts as v_target
         self.commit_decel = commit_decel        # committed: no new gear change within the stopping distance
         self.commit_margin = commit_margin_m
+        self.commit_max = commit_max_m          # ... but the search start stays this close to the vehicle,
+                                                # so the window stays inside the stub's crop
         self.motion, self.lattice_paths = lattice.load(cfg)     # built once, at v_target
         self.res = self.motion.res
         self.full = CostField(prmm, cfg["costfield"], friction, cfg["vehicle"])
@@ -329,6 +332,8 @@ class LoopPlanner:
                 found = Path.from_plan(self.motion, r.nodes, r.prims, r.reverse)
                 self.cache_key, self.cache_path, self.cache_status = key, found, r.status
                 return found, vp, vt, r.status
+            if r.status in ("time_cap", "expansion_cap"):
+                break           # out of search budget, not "no plan": a slower retry would cost the same
         return None, None, self.targets[-1], status
 
     # -- one tick -----------------------------------------------------------------------------
@@ -389,7 +394,8 @@ class LoopPlanner:
             # A gear change closer than the vehicle can stop for: commit one more primitive of the
             # current plan and search again (the sim's vehicle stops instantly and needs no such rule).
             if (found is not None and mode == "committed" and p + 1 < len(rest.prims)
-                    and _first_gear_change(prefix, found) < reach):
+                    and _first_gear_change(prefix, found) < reach
+                    and rest.until_prim_end(p + 1).length() <= self.commit_max):
                 p += 1
                 continue
             break

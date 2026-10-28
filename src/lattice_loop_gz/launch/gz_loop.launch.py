@@ -17,7 +17,10 @@ import os
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, ExecuteProcess, IncludeLaunchDescription, OpaqueFunction
+from launch.actions import (DeclareLaunchArgument, EmitEvent, ExecuteProcess, IncludeLaunchDescription,
+                            OpaqueFunction, RegisterEventHandler)
+from launch.event_handlers import OnProcessExit
+from launch.events import Shutdown
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration as LC
 from launch_ros.actions import Node
@@ -57,6 +60,9 @@ def setup(context):
     meta.update(vehicle='gazebo', world=name, window_m=float(a['window_m']), start_mode=a['start_mode'],
                 wheel_slip=a['wheel_slip'], slip_scale=float(a['slip_scale']),
                 steer_p_gain=float(a['steer_p_gain']))
+    stepper = Node(package='lattice_loop_gz', executable='gz_stepper', name='gz_stepper', output='screen',
+                   parameters=[{'world': world_name(sdf), 'steps_per_tick': int(a['steps_per_tick']),
+                                'max_sim_time_s': float(a['max_sim_time_s']) + 10.0}])
     gz_share = get_package_share_directory('lattice_loop_gz')
     loop_share = get_package_share_directory('lattice_loop')
     actions = [
@@ -67,9 +73,10 @@ def setup(context):
                               'wheel_slip': a['wheel_slip'], 'slip_scale': a['slip_scale'], 'steer_p_gain': a['steer_p_gain'],
                               'record_path': os.path.join(run_dir, 'gzlog') if a['gzlog'].lower() in ('true', '1') else '',
                               }.items()),
-        Node(package='lattice_loop_gz', executable='gz_stepper', name='gz_stepper', output='screen',
-             parameters=[{'world': world_name(sdf), 'steps_per_tick': int(a['steps_per_tick']),
-                          'max_sim_time_s': float(a['max_sim_time_s']) + 10.0}]),
+        stepper,
+        # the stepper stops when the run is over, or when Gazebo or the nodes stop answering
+        RegisterEventHandler(OnProcessExit(target_action=stepper,
+                                           on_exit=[EmitEvent(event=Shutdown(reason='stepper stopped'))])),
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(os.path.join(loop_share, 'launch', 'nodes.launch.py')),
             launch_arguments={**{k: a[k] for k in ARGS}, 'meta_json': json.dumps(meta),

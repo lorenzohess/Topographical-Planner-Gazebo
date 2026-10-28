@@ -41,7 +41,7 @@ class Stepper(Node):
         self.steps = int(declare(self, 'steps_per_tick', 50))
         self.step_ns = int(round(declare(self, 'step_size', 0.001) * 1e9))
         self.settle_s = declare(self, 'settle_s', 2.0)
-        self.ack_timeout = declare(self, 'ack_timeout_s', 120.0)
+        self.ack_timeout = declare(self, 'ack_timeout_s', 300.0)
         self.settle_wall = declare(self, 'settle_wall_s', 0.005)
         self.max_sim = declare(self, 'max_sim_time_s', 600.0)
         self.model = declare(self, 'model', 'mrzr_d4')
