@@ -1,0 +1,5 @@
+numpy
+scipy
+matplotlib
+rtree        # Nav2 lattice generator
+pytest

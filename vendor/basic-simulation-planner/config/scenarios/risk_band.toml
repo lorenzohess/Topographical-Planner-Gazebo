@@ -1,0 +1,25 @@
+name = "risk_band"
+description = """A band at rho = 1.2 (below tau_safe = 1.5, above tau_min = 0.9) across most of the
+map, with a gap at the right edge. At lambda = 0 the band is lethal and the planner detours;
+once lambda admits 1.2 the planner should cross, trading margin for length."""
+
+[map]
+kind = "synthetic"
+size_m = [60.0, 60.0]
+[[map.region]]
+name = "band"
+x_m = [0.0, 52.0]
+y_m = [26.0, 34.0]
+rho = { all = 1.2 }
+
+[start]
+x_m = 10.0
+y_m = 10.0
+psi_deg = 0.0
+
+[goal]
+x_m = 10.0
+y_m = 50.0
+
+[friction]
+default_mu = 0.7

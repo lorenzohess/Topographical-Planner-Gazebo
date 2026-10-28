@@ -1,0 +1,32 @@
+name = "wall_door_diagonal"
+description = """Wall test 2. The 'door' is an obstacle at every data heading except one (psi = 60,
+up and to the right): a patch of wall that is passable only when crossed diagonally. Shows that
+heading enters the cost, so the vehicle lines up with the one passable heading to cross it.
+Linear interpolation widens 'one heading' to about 40-80 deg at tau_safe = 1.5."""
+
+[map]
+kind = "synthetic"
+size_m = [60.0, 60.0]
+[[map.region]]
+name = "wall"
+x_m = [0.0, 54.0]
+y_m = [29.5, 30.5]
+rho = { all = 0.5 }
+
+[[map.region]]
+name = "diagonal door"
+x_m = [13.0, 19.0]
+y_m = [29.5, 30.5]
+rho = { all = 0.5, h060 = "ceiling" }
+
+[start]
+x_m = 5.0
+y_m = 10.0
+psi_deg = 0.0
+
+[goal]
+x_m = 25.0
+y_m = 50.0
+
+[friction]
+default_mu = 0.7

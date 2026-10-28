@@ -1,0 +1,13 @@
+# How PRMM ratios become edge validity and edge cost (plan.md 4-5).
+map_source = "worst"         # "worst": min over headings and axes (Fan Eq. 11). "heading": interpolated in psi.
+heading_interp = "linear"    # "linear" or "conservative" (min of the two neighbouring data headings)
+tau_safe = 1.5               # rho >= tau_safe: no risk cost
+tau_min = 0.9                # lowest rho any risk setting may accept
+risk_lambda = 0.0            # 0 = no risk (binary at tau_safe); 1 = accept down to tau_min
+risk_weight = 4.0            # w: cost multiplier at rho = tau_min is (1 + w)
+risk_power = 1.0             # p: shape of the penalty between tau_min and tau_safe
+
+# Lateral feasibility checks on every cell an edge crosses (ssp/vehicle.py; slides.tex models 1a-3).
+geometric_check = true       # reject turns tighter than the vehicle can steer
+geometric_model = "kinematic"  # "kinematic" (model 1a, Ackermann) or "steady_state" (model 1b, at the vehicle speed)
+dynamic_check = true         # reject cells where v^2 kappa > min(mu g, a_y^T): slide (model 2) or roll over (model 3)

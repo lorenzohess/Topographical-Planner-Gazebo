@@ -1,0 +1,8 @@
+# Static simulation: no dynamics. The vehicle follows the plan exactly.
+step_m = 0.1                 # vehicle advance per sim step
+max_steps = 3000
+# Replanning: the vehicle commits to the primitive it is on and replans from that primitive's end
+# node (plan.md 7). The map is static, so replanning mid-primitive from the same node gives the
+# same plan; the sim therefore plans once per node and records every 0.1 m step.
+
+prmmviz_url = "http://localhost:8000"   # "Send to prmmviz" in the viewer (terrain scenarios only)

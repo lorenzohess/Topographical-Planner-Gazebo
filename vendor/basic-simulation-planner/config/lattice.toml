@@ -1,0 +1,15 @@
+# Inputs to Nav2's lattice_primitives generator (run unmodified).
+nav2_generator = "nav2_smac_planner.lattice_primitives"  # importable via .venv/.../ssp_external.pth
+grid_resolution = 0.1        # m; equals the PRMM cell size
+num_of_headings = 16
+motion_model = "ackermann"
+trajectory_distinctness_ratio = 0.9
+stopping_threshold = 8       # Nav2 ships 5; 5 gives no turns from 0/90 deg at R = 5.61 m (plan.md 6).
+                             # Raised automatically, per radius, if a set has no turn from some bin.
+# Turning radii (ssp/lattice.py turning_radii): the geometric check in costfield.toml picks them.
+# On: the selected model's R_min (1a or 1b). Off: free_turning_radius_m below, tighter than the vehicle
+# can steer. Both add v^2 / min(design_mu g, a_y^T) when that is larger. One Nav2 set per radius, merged.
+free_turning_radius_m = 3.0
+design_mu = 0.7              # friction for the dynamic radius above; per-cell friction is checked at plan time
+check_step_m = 0.01          # primitives are resampled this finely so every cell they cross is checked;
+                             # each crossed cell is weighted by the path length inside it

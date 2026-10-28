@@ -1,0 +1,33 @@
+# colcon build output
+build/
+install/
+log/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# generated terrain worlds (ros2 run stateLattice generate_terrain);
+# README.md lists the commands that recreate them exactly from their seed.
+# terrain_0100 (with rocks) is shared, minus its ~200 MB terrain.obj, which
+# world.launch.py rebuilds from heights.npy on first launch.
+/worlds/*
+!/worlds/terrain_0100/
+/worlds/*/terrain.obj
+src/stateLattice/worlds/
+
+# generated from mrzr_d4.urdf.xacro (launch files run xacro directly)
+src/stateLattice/urdf/mrzr_d4.urdf
+
+# local backup copies
+.backup/
+
+# editor swap files
+*.swp
+*~
+
+# separate repos cloned alongside (their own GitLab projects)
+/terrain/
+/passability-ratio-mobility-map-tools/

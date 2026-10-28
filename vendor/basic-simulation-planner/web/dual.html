@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Static Simulation Planner · dual pane</title>
+<link rel="icon" href="data:,">
+<style>
+  /* Two independent viewers. Each pane has its own settings and run; "Link view and playback"
+     (on by default here) keeps their pan, zoom and playback step together. */
+  html, body { margin: 0; height: 100%; }
+  body { display: flex; background: #888; }
+  iframe { flex: 1; min-width: 0; height: 100%; border: 0; }
+  iframe + iframe { margin-left: 3px; }
+</style>
+</head>
+<body>
+<iframe src="index.html?pane=A" title="Pane A"></iframe>
+<iframe src="index.html?pane=B" title="Pane B"></iframe>
+</body>
+</html>

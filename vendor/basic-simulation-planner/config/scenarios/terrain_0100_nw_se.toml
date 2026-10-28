@@ -1,0 +1,18 @@
+name = "terrain_0100_nw_se"
+description = "terrain_0100, north-west to south-east across the whole map."
+
+[map]
+kind = "prmm"
+dataset = "terrain_0100"   # under PRMM_DATA_DIR (setup.sh)
+
+[start]
+x_m = 5.0
+y_m = 85.1
+psi_deg = 135.0
+
+[goal]
+x_m = 94.9
+y_m = 10.6       # 2.0 m clearance at tau_safe = 1.5
+
+[friction]
+default_mu = 0.7

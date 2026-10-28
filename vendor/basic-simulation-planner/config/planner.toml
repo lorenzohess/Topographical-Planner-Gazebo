@@ -1,0 +1,16 @@
+# Lattice A* (behaviour ported from Nav2 smac_planner lattice; defaults from smac_planner_lattice_impl.hpp).
+non_straight_penalty = 1.05  # Nav2 default
+change_penalty = 0.05        # Nav2 default
+# Nav2's retrospective_penalty (0.015) is omitted: it makes edge cost < length, which breaks the heuristic's lower bound.
+allow_reverse = false        # Nav2 allow_reverse_expansion: opposite bin's primitives, driven backwards
+reverse_penalty = 2.0        # Nav2 default
+window_m = 60.0              # local search window, square, centred on the planning start.
+                             # 30 m dead-ends on terrain_0100 (worst map): the plan commits into
+                             # pockets a 5.6 m turning radius cannot leave; 60 m succeeds on all runs.
+goal_tolerance_m = 0.5       # position only; goal heading is free
+escape_check_m = 30.0        # dead-end check (ssp/search.py): a window-edge node becomes the local goal only if
+                             # the vehicle can get this far from it; otherwise it is in a pocket the vehicle
+                             # cannot turn around in, and the next-best exit is taken. 0 = off.
+escape_check_max_nodes = 20000   # past this, the check gives up and accepts the node
+max_expansions = 300000
+max_planning_time_s = 60.0

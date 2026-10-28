@@ -1,0 +1,35 @@
+name = "lateral_limits"
+description = """Open ground (no topographic obstacles) for the lateral feasibility checks. The vehicle
+starts facing +x and must turn left to reach the goal. Low-friction ground (mu = 0.3) covers the
+start and the direct turn: with the dynamic check on, the vehicle cannot turn there (at 20 km/h
+that needs R >= 10.5 m, wider than any primitive) and drives straight out of it first.
+A high-friction patch (mu = 1.0) on the far side is where rollover, not sliding, sets the limit:
+mu g = 9.81 m/s^2 exceeds the placeholder a_y^T = 8.41 m/s^2."""
+
+[map]
+kind = "synthetic"
+size_m = [60.0, 60.0]
+
+[start]
+x_m = 5.0
+y_m = 10.0
+psi_deg = 90.0
+
+[goal]
+x_m = 20.0
+y_m = 50.0
+
+[friction]
+default_mu = 0.7
+[[friction.patch]]
+name = "wet clay (demo)"
+shape = "rect"
+x_m = [0.0, 30.0]
+y_m = [0.0, 25.0]
+mu = 0.3
+[[friction.patch]]
+name = "dry rock (demo): rollover binds before sliding"
+shape = "rect"
+x_m = [30.0, 60.0]
+y_m = [0.0, 25.0]
+mu = 1.0

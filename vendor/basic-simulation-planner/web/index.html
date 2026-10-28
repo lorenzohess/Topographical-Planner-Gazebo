@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Static Simulation Planner</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Static Simulation Planner<span id="pane-label"></span></h1>
+  <span id="status" class="dim">Pick a scenario and press Run.</span>
+  <span class="spacer"></span>
+  <button id="toggle-side" title="Hide or show the settings panel">Panel</button>
+  <a id="pane-link" href="dual.html" target="_top" title="Two viewers side by side, to compare runs">Dual pane</a>
+</header>
+<div class="app">
+  <aside id="side">
+    <h2>Run</h2>
+    <label>Scenario <select id="scenario"></select></label>
+    <div id="scenario-desc" class="dim small"></div>
+
+    <label>Passability map the planner uses
+      <select id="source">
+        <option value="worst">Worst heading: safe whichever way you drive</option>
+        <option value="heading">Heading-aware: ρ at the heading actually driven</option>
+      </select></label>
+    <div id="source-note" class="note small"></div>
+
+    <label>Risk λ <b id="lam-val">0</b><input id="lam" type="range" min="0" max="1" step="0.05" value="0"></label>
+    <div class="dim small" id="lam-note"></div>
+    <label class="chk"><input id="compare" type="checkbox"> Compare with λ = 0</label>
+    <div class="dim small">Also runs the no-risk planner: its whole path (dashed purple), and at every replan the local plan it would pick from the same spot (solid purple).</div>
+    <label class="chk"><input id="reverse" type="checkbox"> Allow reverse (Nav2 allow_reverse_expansion, ×2 cost)</label>
+    <label>Search window (m) <input id="window" type="number" min="5" step="5"></label>
+    <label>Dead-end check (m, 0 = off) <input id="escape" type="number" min="0" step="5"></label>
+    <div class="dim small">A local goal on the window edge is accepted only if the vehicle can get this far from it. Otherwise it is in a pocket the vehicle cannot turn around in: it is rejected (grey ✕) and the next-best exit is taken.</div>
+
+    <h2>Lateral feasibility</h2>
+    <label class="chk"><input id="geom" type="checkbox"> Geometric check: reject turns tighter than the vehicle can steer</label>
+    <label>Turning-radius model
+      <select id="geom-model">
+        <option value="kinematic">1a kinematic (Ackermann)</option>
+        <option value="steady_state">1b steady-state (at the vehicle speed)</option>
+      </select></label>
+    <label class="chk"><input id="dyn" type="checkbox"> Dynamic check: reject turns that slide (2) or roll over (3)</label>
+    <div id="lat-note" class="note small"></div>
+    <button id="run" class="primary">Run</button>
+
+    <div id="metrics" class="card small" hidden></div>
+
+    <h2>Playback</h2>
+    <div class="row">
+      <button id="play">▶</button>
+      <button id="prev-plan" title="Previous replan">◀ plan</button>
+      <button id="next-plan" title="Next replan">plan ▶</button>
+      <select id="speed"><option value="1">1 step</option><option value="5" selected>5 steps</option><option value="20">20 steps</option></select>
+    </div>
+    <input id="step" type="range" min="0" max="0" value="0" aria-label="Simulation step">
+    <label class="chk"><input id="link" type="checkbox"> Link view and playback with other panes and tabs</label>
+    <div id="step-info" class="small"></div>
+
+    <h2>Search of the active plan</h2>
+    <label class="chk"><input id="show-tree" type="checkbox" checked> Search tree</label>
+    <div class="dim small">Each thin curve is one primitive the A* search expanded; dots are expanded lattice nodes. Dashed = reverse.</div>
+    <label>Expansions shown <b id="exp-val"></b><input id="exp" type="range" min="0" max="0" value="0"></label>
+    <label>Colour tree by <select id="tree-colour"><option value="order">expansion order</option><option value="g">cost-to-come g</option><option value="heading">heading of the node</option></select></label>
+    <label class="chk"><input id="show-plan" type="checkbox" checked> Local plan and local goal</label>
+    <label class="chk"><input id="show-trail" type="checkbox" checked> Executed trail</label>
+    <label class="chk"><input id="show-window" type="checkbox" checked> Search window</label>
+
+    <h2>Map layer</h2>
+    <label><select id="layer"></select></label>
+    <div id="layer-note" class="dim small"></div>
+    <label id="psi-row">ψ (deg, clockwise from up) <b id="psi-val">0</b><input id="psi" type="range" min="0" max="180" step="5" value="0"></label>
+    <label>Opacity <input id="opacity" type="range" min="0" max="1" step="0.05" value="0.85"></label>
+
+    <h2>Inspector</h2>
+    <div id="inspect" class="small dim">Click near an expanded node (a dot) in the search tree.</div>
+
+    <h2>Export</h2>
+    <button id="prmmviz">Send executed path to prmmviz</button>
+    <div id="prmmviz-out" class="small dim"></div>
+  </aside>
+  <main id="view">
+    <canvas id="canvas"></canvas>
+    <div id="legend" class="small"></div>
+    <div id="busy" hidden>Running…</div>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+name = "wall_door"
+description = """A wall impassable at every heading, with one door passable only when crossing
+perpendicular to the wall (psi = 0 or 180, i.e. straight up or down). The wall ends 6 m short
+of the right edge, so the worst-heading map still has a (long) way round."""
+
+[map]
+kind = "synthetic"
+size_m = [60.0, 60.0]
+# Regions are painted in order. rho applies to both channels (so the fused rho equals it).
+# Keys: "all", or "h000".."h180" for one data heading; "ceiling" = the censoring cap.
+[[map.region]]
+name = "wall"
+x_m = [0.0, 54.0]
+y_m = [29.5, 30.5]
+rho = { all = 0.5 }
+
+[[map.region]]
+name = "door"
+x_m = [15.0, 18.0]
+y_m = [29.5, 30.5]
+rho = { all = 0.5, h000 = "ceiling", h180 = "ceiling" }
+
+[start]
+x_m = 5.0
+y_m = 10.0
+psi_deg = 0.0
+
+[goal]
+x_m = 16.5
+y_m = 50.0
+
+[friction]
+default_mu = 0.7
+[[friction.patch]]
+name = "gravel (demo, off the route)"
+shape = "rect"
+x_m = [35.0, 55.0]
+y_m = [5.0, 20.0]
+mu = 0.4

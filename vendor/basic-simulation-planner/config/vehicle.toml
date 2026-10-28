@@ -1,0 +1,21 @@
+# MRZR. Values mirror README.md, which is ground truth. Derived quantities
+# (turning radii, lateral limits) are computed by ssp/vehicle.py, never entered here.
+name = "MRZR"
+wheelbase_m = 2.04178      # L
+tire_radius_m = 0.318853   # r
+tire_width_m = 0.22319     # w_t
+track_width_m = 1.2        # t_b (s in Rill), placeholder (README)
+max_steer_deg = 20.0       # delta_max
+max_steer_is = "bicycle"   # what max_steer_deg measures, unconfirmed: "bicycle" (single-track equivalent,
+                           # as in R = L / tan delta_max) or "inner_wheel" (Ackermann inner front wheel)
+speed_kmh = 20.0           # v, constant: lateral acceleration v^2 kappa, model 1b, and time metrics
+gravity_mps2 = 9.81
+
+# Lateral dynamics (lit-review/vehicle-dynamics/presentation/slides.tex). PLACEHOLDERS: the MRZR
+# values are unknown. mass, CG position and cornering stiffness are Wong's Example 5.1 passenger car
+# (20.105 kN, 53.5 % on the front axle, 38.92 / 38.25 kN/rad per tire), which gives K_us = 0.016 rad.
+cg_height_m = 0.7                          # h, CG height above ground (model 3): placeholder
+mass_kg = 2049.5                           # m (model 1b): placeholder, Wong Ex. 5.1
+cg_to_front_axle_m = 0.94943               # l_1 = 0.465 L (model 1b): placeholder, Wong Ex. 5.1 split
+cornering_stiffness_front_n_per_rad = 38920.0   # C_af, each front tire (model 1b): placeholder, Wong Ex. 5.1
+cornering_stiffness_rear_n_per_rad = 38250.0    # C_ar, each rear tire (model 1b): placeholder, Wong Ex. 5.1
