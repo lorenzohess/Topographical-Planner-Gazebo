@@ -1,0 +1,376 @@
+"""Replanning for a vehicle in the loop, without ROS: ssp's lattice search, every tick, on the
+perception stub's crop of the map, from the vehicle's measured pose.
+
+What comes from ssp unchanged: the lattice (built once, at v_target), the cost field, the
+heuristic (cost-to-go from the goal over the whole map), the search with its window, dead-end
+check and reverse primitives. What is new here:
+
+- Start of each search, `start_mode`:
+    snapped    the pose snapped to the nearest lattice node: x, y to the cell, heading to the
+               nearest of the 16 bins (at most 11.25 deg off).
+    committed  the end node of the primitive the vehicle is on (the sim's rule); the published
+               path is the rest of that primitive followed by the new plan. Falls back to
+               snapped when there is no plan yet or the vehicle is farther than
+               max_tracking_error_m from it.
+- The map: edges are evaluated on the crop only (cells outside it are invalid), so the search
+  stays inside the crop. The heuristic and the dead-end check read the whole map (prior knowledge).
+- Speed: v_plan = max(v_measured, v_target). The cost field's speed is set to v_plan before each
+  search, so model 1b's radius and the slide/rollover check use it. If no plan exists, v_target is
+  lowered in steps of v_step and the search repeated (stretch goal); the cap sent is the
+  v_plan of the plan found, or the lowest v_target when none was found.
+- Goal-plan following (as the sim): once a search reaches the goal, that plan is followed to its
+  end without searching, unless the vehicle gets farther than max_tracking_error_m from it.
+- No plan: the published path is the rest of the primitive the vehicle is on, ending in a stop.
+"""
+
+from __future__ import annotations
+
+import math
+import time
+from dataclasses import dataclass, field
+from typing import Any
+
+import numpy as np
+
+from .maps import LocalMap, psi_to_yaw
+from .vendor import add_paths
+
+add_paths()
+
+from ssp import lattice, vehicle  # noqa: E402
+from ssp.costfield import CostField  # noqa: E402
+from ssp.heuristic import cost_to_go  # noqa: E402
+from ssp.search import plan as ssp_plan  # noqa: E402
+from ssp.sim import prim_poses  # noqa: E402
+
+
+# ---- paths ----------------------------------------------------------------------------------
+def first_local_min(d: np.ndarray, slack: float = 0.05) -> int:
+    """Index of the first local minimum of the distances d along a path (within slack of the
+    smallest value seen so far), not the global one: a path can come back near the vehicle
+    later (a parallel lane, a reverse stretch retracing it), and the vehicle is where the path
+    first passes it."""
+    k = int(d.argmin())
+    best = 0
+    for i in range(1, len(d)):
+        if d[i] < d[best]:
+            best = i
+        elif d[i] > d[best] + slack:
+            return best
+    return k
+@dataclass
+class Path:
+    """Poses along a chain of primitives. xy (n, 2) m; yaw (n,) the way the vehicle faces, rad;
+    seg_prim (n - 1,) index into prims of each segment; nodes[p] -> nodes[p + 1] is prims[p]."""
+    xy: np.ndarray
+    yaw: np.ndarray
+    seg_prim: np.ndarray
+    nodes: list
+    prims: list
+    reverse: list
+
+    @staticmethod
+    def empty() -> "Path":
+        return Path(np.zeros((0, 2)), np.zeros(0), np.zeros(0, int), [], [], [])
+
+    @staticmethod
+    def from_plan(motion, nodes, prims, reverse) -> "Path":
+        xy, yaw, seg = [], [], []
+        for n, (node, prim, rev) in enumerate(zip(nodes, prims, reverse)):
+            poses = prim_poses(motion, node, prim, rev)          # x, y, psi (facing)
+            if n > 0:
+                poses = poses[1:]                                 # shared with the previous end
+            xy.append(poses[:, :2])
+            yaw.append(psi_to_yaw(poses[:, 2]))
+            seg += [n] * (len(poses) - (1 if n == 0 else 0))
+        xy, yaw = np.concatenate(xy), np.concatenate(yaw)
+        return Path(xy, yaw, np.array(seg, int), list(nodes), list(prims), list(reverse)).dedup()
+
+    def dedup(self) -> "Path":
+        """Drop zero-length segments (a primitive's first pose can repeat its start)."""
+        if len(self.xy) < 2:
+            return self
+        keep = np.r_[True, np.hypot(*np.diff(self.xy, axis=0).T) > 1e-6]
+        seg_keep = keep[1:]
+        return Path(self.xy[keep], self.yaw[keep], self.seg_prim[seg_keep], self.nodes, self.prims, self.reverse)
+
+    def __len__(self) -> int:
+        return len(self.xy)
+
+    def length(self) -> float:
+        return float(np.hypot(*np.diff(self.xy, axis=0).T).sum()) if len(self) > 1 else 0.0
+
+    def project(self, x: float, y: float, i0: int = 0, i1: int | None = None):
+        """Closest point on segments [i0, i1): (distance, segment index, point xy)."""
+        if len(self) < 2:
+            if len(self) == 1:
+                return float(math.hypot(x - self.xy[0, 0], y - self.xy[0, 1])), 0, self.xy[0].copy()
+            return math.inf, 0, np.array([x, y])
+        i1 = len(self) - 1 if i1 is None else min(i1, len(self) - 1)
+        i0 = min(i0, i1 - 1)
+        a, b = self.xy[i0:i1], self.xy[i0 + 1:i1 + 1]
+        ab = b - a
+        t = np.clip(((np.array([x, y]) - a) * ab).sum(1) / np.maximum((ab ** 2).sum(1), 1e-12), 0.0, 1.0)
+        pts = a + t[:, None] * ab
+        d = np.hypot(pts[:, 0] - x, pts[:, 1] - y)
+        k = first_local_min(d)
+        return float(d[k]), i0 + k, pts[k]
+
+    def tail(self, seg: int, point: np.ndarray) -> "Path":
+        """The path from `point` (on segment seg) onward."""
+        return Path(np.vstack([point, self.xy[seg + 1:]]), np.r_[self.yaw[seg], self.yaw[seg + 1:]],
+                    self.seg_prim[seg:], self.nodes, self.prims, self.reverse).dedup()
+
+    def until_prim_end(self, p: int) -> "Path":
+        """The path up to the end of primitive p."""
+        n_seg = int((self.seg_prim <= p).sum())
+        return Path(self.xy[:n_seg + 1], self.yaw[:n_seg + 1], self.seg_prim[:n_seg],
+                    self.nodes[:p + 2], self.prims[:p + 1], self.reverse[:p + 1])
+
+    def then(self, other: "Path") -> "Path":
+        """This path followed by `other`, which starts at this path's last node."""
+        if len(self) == 0:
+            return other
+        off = len(self.prims)
+        return Path(np.vstack([self.xy, other.xy[1:]]), np.r_[self.yaw, other.yaw[1:]],
+                    np.r_[self.seg_prim, other.seg_prim + off], self.nodes + other.nodes[1:],
+                    self.prims + other.prims, self.reverse + other.reverse)
+
+    def gear_run_end(self, seg: int) -> int:
+        """Last segment index (inclusive) of the run of equal gear that contains segment seg."""
+        if len(self.seg_prim) == 0:
+            return seg
+        rev = np.array([self.reverse[p] for p in self.seg_prim])
+        change = np.flatnonzero(rev[seg:] != rev[seg])
+        return int(seg + change[0] - 1) if len(change) else len(rev) - 1
+
+
+# ---- the cropped cost field -------------------------------------------------------------------
+class CropCostField(CostField):
+    """The full cost field's settings over the perception stub's crop. Node indices stay global
+    (PRMM columns, rows); cells outside the crop are invalid, so edges cannot leave it."""
+
+    def __init__(self, full: CostField, lm: LocalMap):  # noqa: D107 (no super().__init__: no PRMM)
+        self.__dict__.update(full.__dict__)
+        self.oi, self.oj = lm.origin_col, lm.origin_row
+        self.LG, self.LR = lm.rho_lg, lm.rho_lr
+        self.rows, self.cols = lm.shape
+        if self.LG.size:
+            self.worst = np.minimum(self.LG.min(0), self.LR.min(0))
+            self.best_ub = np.minimum(self.LG.max(0), self.LR.max(0))
+        else:
+            self.worst = self.best_ub = np.zeros(lm.shape, np.float32)
+        self.mu = lm.mu
+        self.a_lim = vehicle.lateral_accel_limit(self.vehicle, self.mu).astype(np.float32)
+
+    def evaluate(self, i, j, b):
+        return super().evaluate(i - self.oi, j - self.oj, b)
+
+    def node_ok(self, i, j, psi_deg) -> bool:
+        return super().node_ok(i - self.oi, j - self.oj, psi_deg)
+
+    def in_bounds(self, i, j) -> bool:
+        return super().in_bounds(i - self.oi, j - self.oj)
+
+
+# ---- the planner ------------------------------------------------------------------------------
+@dataclass
+class TickResult:
+    status: str
+    path: Path
+    v_plan: float
+    v_target: float
+    v_measured: float
+    stop_at_end: bool
+    start: tuple = (-1, -1, -1)
+    start_mode: str = ""
+    plan_time_s: float = 0.0
+    searches: int = 0
+    expansions: int = 0
+    rejected: int = 0
+    tracking_error_m: float = math.nan
+    goal_distance_m: float = math.nan
+    extra: dict = field(default_factory=dict)
+
+
+class LoopPlanner:
+    def __init__(self, cfg: dict[str, Any], prmm, friction, start_mode: str = "snapped",
+                 max_tracking_error_m: float = 1.0, lower_speed: bool = True, v_step_kmh: float = 5.0,
+                 v_min_kmh: float = 5.0, cusp_tolerance_m: float = 0.3, lookahead_m: float = 4.0,
+                 reuse_same_start: bool = False):
+        if start_mode not in ("snapped", "committed"):
+            raise ValueError(f"start_mode must be snapped or committed, not {start_mode!r}")
+        self.cfg = cfg
+        self.pc = cfg["planner"]
+        self.start_mode = start_mode
+        self.max_err = max_tracking_error_m
+        self.cusp_tol = cusp_tolerance_m
+        self.lookahead = lookahead_m
+        self.reuse = reuse_same_start           # committed: skip the search while the start node is unchanged
+        self.motion, self.lattice_paths = lattice.load(cfg)     # built once, at v_target
+        self.res = self.motion.res
+        self.full = CostField(prmm, cfg["costfield"], friction, cfg["vehicle"])
+        self.full.prepare(self.motion)
+        self.speed = vehicle.speed_mps(cfg["vehicle"])          # speed the bins are prepared for
+        self.v_target = self.speed
+        v_min = v_min_kmh / 3.6
+        steps = [self.v_target]
+        while lower_speed and steps[-1] - v_step_kmh / 3.6 >= v_min - 1e-9:
+            steps.append(steps[-1] - v_step_kmh / 3.6)
+        self.targets = steps
+        self.crop: CostField | None = None
+        self.trapped: dict[float, tuple[set, set]] = {}         # per check speed (sets valid for one cost field)
+        self.goal_m = None
+        self.goal_ij = None
+        self.h2d = None
+        self.reset_plans()
+
+    # -- goal ---------------------------------------------------------------------------------
+    def set_goal(self, x: float, y: float) -> float:
+        """Whole-map cost-to-go from the goal; returns the time it took."""
+        t0 = time.perf_counter()
+        gi, gj = int(round(x / self.res)), int(round(y / self.res))
+        if not self.full.in_bounds(gi, gj):
+            raise ValueError(f"goal ({x}, {y}) is outside the PRMM")
+        self.goal_m, self.goal_ij = (x, y), (gi, gj)
+        self.h2d = cost_to_go(self.full, self.goal_ij)
+        self.trapped.clear()
+        self.reset_plans()
+        return time.perf_counter() - t0
+
+    def reset_plans(self) -> None:
+        self.published: Path | None = None     # path sent at the previous tick
+        self.plan: Path | None = None          # last searched plan, for committed starts
+        self.plan_seg = 0                      # vehicle progress on self.plan (segment index)
+        self.goal_plan: Path | None = None
+        self.goal_plan_v = None
+        self.goal_seg = 0
+        self.cache_key = None
+        self.cache_path: Path | None = None
+        self.cache_status = None
+        self.cache_v = None
+        self.done = False
+
+    # -- helpers ------------------------------------------------------------------------------
+    def snap(self, x: float, y: float, yaw: float) -> tuple[int, int, int]:
+        diff = np.abs(np.angle(np.exp(1j * (self.motion.angles - yaw))))
+        return int(round(x / self.res)), int(round(y / self.res)), int(diff.argmin())
+
+    def set_local_map(self, lm: LocalMap) -> None:
+        self.crop = CropCostField(self.full, lm)
+
+    def _set_speed(self, v: float) -> None:
+        if abs(v - self.speed) > 1e-9:
+            self.full.set_speed(v, self.motion)      # also re-prepares the shared bins
+            self.speed = v
+        if self.crop is not None:                    # the crop carries the full field's settings
+            self.crop.v2, self.crop.R_geom = self.full.v2, self.full.R_geom
+
+    def _search(self, start, v_check):
+        self._set_speed(v_check)
+        trapped, trapped_fwd = self.trapped.setdefault(round(v_check, 3), (set(), set()))
+        return ssp_plan(self.motion, self.crop, self.h2d, start, self.goal_ij, self.pc, trace=False,
+                        trapped=trapped, trapped_fwd=trapped_fwd, escape_cf=self.full)
+
+    def _advance(self, path: Path, seg: int, x: float, y: float):
+        """Monotone progress along a path: search the segments from seg up to lookahead metres on,
+        within the current gear run; enter the next run only within cusp_tolerance of the cusp."""
+        run_end = path.gear_run_end(seg)
+        seg_len = np.hypot(*np.diff(path.xy, axis=0).T)
+        far = seg + int(np.searchsorted(np.cumsum(seg_len[seg:]), self.lookahead)) + 1
+        d, k, pt = path.project(x, y, seg, min(run_end, far) + 1)
+        if k == run_end and run_end + 1 < len(path.seg_prim):
+            cusp = path.xy[run_end + 1]
+            if math.hypot(x - cusp[0], y - cusp[1]) <= self.cusp_tol:
+                d, k, pt = path.project(x, y, run_end + 1, path.gear_run_end(run_end + 1) + 1)
+        return d, k, pt
+
+    # -- one tick -----------------------------------------------------------------------------
+    def tick(self, x: float, y: float, yaw: float, v: float, lm: LocalMap | None = None) -> TickResult:
+        if lm is not None:
+            self.set_local_map(lm)
+        v_meas = abs(v)
+        gx, gy = self.goal_m
+        goal_d = math.hypot(x - gx, y - gy)
+        err = self.published.project(x, y)[0] if self.published is not None and len(self.published) else math.nan
+        base = dict(v_measured=v_meas, tracking_error_m=err, goal_distance_m=goal_d)
+
+        if self.done or goal_d <= self.pc["goal_tolerance_m"]:
+            self.done = True
+            self.published = Path.empty()
+            return TickResult("goal_reached", self.published, 0.0, self.v_target, stop_at_end=True, **base)
+
+        if self.goal_plan is not None:
+            d, k, pt = self._advance(self.goal_plan, self.goal_seg, x, y)
+            if d <= self.max_err:
+                self.goal_seg = k
+                path = self.goal_plan.tail(k, pt)
+                if path.length() < 0.05 and v_meas < 0.1:      # stopped at the end of the goal plan
+                    self.done = True
+                    self.published = Path.empty()
+                    return TickResult("goal_reached", self.published, 0.0, self.v_target, stop_at_end=True, **base)
+                self.published = path
+                return TickResult("goal_plan", path, self.goal_plan_v, self.v_target, stop_at_end=True,
+                                  start_mode=self.start_mode, **base)
+            self.goal_plan = None
+
+        # where the search starts, and what is driven before it
+        prefix, mode = None, "snapped"
+        if self.start_mode == "committed" and self.plan is not None:
+            d, k, pt = self._advance(self.plan, self.plan_seg, x, y)
+            if d <= self.max_err:
+                self.plan_seg = k
+                p = int(self.plan.seg_prim[k])
+                prefix = self.plan.tail(k, pt).until_prim_end(p)
+                start = tuple(self.plan.nodes[p + 1])
+                mode = "committed"
+        if prefix is None:
+            start = self.snap(x, y, yaw)
+            self.plan = None
+
+        v_floor = math.ceil(v_meas * 10.0) / 10.0                # 0.1 m/s steps: fewer re-preparations
+        t0 = time.perf_counter()
+        searches = expansions = rejected = 0
+        found, v_plan, v_tgt, status = None, None, self.targets[-1], "no_path"
+        key = (start, mode)
+        tried = set()
+        for vt in self.targets:
+            vp = max(v_floor, vt)
+            if round(vp, 3) in tried:
+                continue
+            tried.add(round(vp, 3))
+            if self.reuse and mode == "committed" and self.cache_key == (key, round(vp, 3)):
+                found, v_plan, v_tgt, status = self.cache_path, vp, vt, self.cache_status
+                break
+            r = self._search(start, vp)
+            searches += 1
+            expansions += r.stats["expansions"]
+            rejected += r.stats["rejected"]
+            status = r.status
+            if r.status in ("goal", "frontier") and r.prims:
+                found, v_plan, v_tgt = Path.from_plan(self.motion, r.nodes, r.prims, r.reverse), vp, vt
+                self.cache_key, self.cache_path, self.cache_status = (key, round(vp, 3)), found, r.status
+                break
+        dt = time.perf_counter() - t0
+        stats = dict(start=start, start_mode=mode, plan_time_s=dt, searches=searches,
+                     expansions=expansions, rejected=rejected)
+
+        if found is not None:
+            path = prefix.then(found) if prefix is not None else found
+            if mode == "committed" or self.start_mode == "committed":
+                self.plan, self.plan_seg = path, 0
+            if status == "goal":
+                self.goal_plan, self.goal_plan_v, self.goal_seg = path, v_plan, 0
+            self.published = path
+            return TickResult(status, path, v_plan, v_tgt, stop_at_end=(status == "goal"), **stats, **base)
+
+        # No plan: finish the primitive the vehicle is on, then stop.
+        if prefix is not None:
+            path = prefix
+        elif self.published is not None and len(self.published) > 1:
+            _, k, pt = self.published.project(x, y, 0, None)
+            path = self.published.tail(k, pt).until_prim_end(int(self.published.seg_prim[k]))
+        else:
+            path = Path.empty()
+        self.published = path
+        return TickResult(status, path, self.targets[-1], self.targets[-1], stop_at_end=True, **stats, **base)

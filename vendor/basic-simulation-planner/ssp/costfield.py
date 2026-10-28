@@ -54,6 +54,7 @@ class CostField:
         self.mu = friction.mu
         if self.mu.shape != (self.rows, self.cols):
             raise ValueError("friction map does not match the PRMM grid")
+        self.vehicle = v
         self.v2 = vehicle.speed_mps(v) ** 2
         self.g = v["gravity_mps2"]
 
@@ -110,6 +111,16 @@ class CostField:
     def too_tight(self, kappa):
         """Curvature beyond the geometric model's radius (0.1 % slack for the polyline estimate of kappa)."""
         return np.asarray(kappa) > (1.0 + 1e-3) / self.R_geom
+
+    def set_speed(self, speed_mps: float, motion: MotionTable | None = None) -> None:
+        """Check edges at another speed: v^2 for the dynamic check and, for model 1b, R_geom.
+        The lattice is unchanged (built at vehicle.speed_kmh). Call prepare(motion) afterwards,
+        or pass motion here."""
+        self.v2 = float(speed_mps) ** 2
+        self.R_geom = vehicle.geometric_radius({**self.vehicle, "speed_kmh": float(speed_mps) * 3.6},
+                                               self.geometric_model)
+        if motion is not None:
+            self.prepare(motion)
 
     def checks(self) -> dict[str, Any]:
         return {"geometric_check": self.geometric, "geometric_model": self.geometric_model,

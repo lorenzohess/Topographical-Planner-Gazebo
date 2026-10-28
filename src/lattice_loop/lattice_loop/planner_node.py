@@ -1,0 +1,124 @@
+"""Planner node: ssp's lattice search in the loop (lattice_loop.planner_core), once per tick.
+
+    sub /vehicle/state          nav_msgs/Odometry (pose and twist of base_link, frame map)
+    sub /perception/local_map   lattice_loop_msgs/LocalMap
+    sub /goal_pose              geometry_msgs/PoseStamped (optional; default: the scenario's goal)
+    pub /planner/path           nav_msgs/Path, frame map, orientation = the way the vehicle faces
+    pub /planner/speed_cap      lattice_loop_msgs/SpeedCap (v_plan, stop_at_end)
+    pub /planner/status         lattice_loop_msgs/PlannerStatus
+
+A tick runs when the state and the local map with the same stamp have both arrived, and every
+output carries that stamp. Settings: ssp's config files plus the loop overrides (maps.py); the
+parameters below change the window, the friction and the replanning policy.
+"""
+
+from __future__ import annotations
+
+import math
+
+import rclpy
+from geometry_msgs.msg import PoseStamped
+from nav_msgs.msg import Odometry
+from nav_msgs.msg import Path as PathMsg
+from rclpy.node import Node
+
+from lattice_loop_msgs.msg import LocalMap as LocalMapMsg
+from lattice_loop_msgs.msg import PlannerStatus, SpeedCap
+
+from .maps import friction_map, load_config, load_prmm
+from .planner_core import LoopPlanner
+from .ros_conv import LATCHED, RELIABLE, local_map_from_msg, path_to_msg, stamp_ns, state_of, declare
+
+
+class PlannerNode(Node):
+    def __init__(self):
+        super().__init__('planner')
+        scenario = declare(self, 'scenario', 'terrain_0100_sw_ne')
+        mu = declare(self, 'mu', 0.7)
+        window = declare(self, 'window_m', 20.0)
+        start_mode = declare(self, 'start_mode', 'committed')
+        lower = declare(self, 'lower_speed', True)
+        v_step = declare(self, 'v_step_kmh', 5.0)
+        v_min = declare(self, 'v_min_kmh', 5.0)
+        max_err = declare(self, 'max_tracking_error_m', 1.0)
+        reuse = declare(self, 'reuse_same_start', False)
+        cfg = load_config(scenario, mu, {'planner.window_m': float(window)})
+        prmm = load_prmm(cfg)
+        self.core = LoopPlanner(cfg, prmm, friction_map(cfg, prmm), start_mode=start_mode,
+                                max_tracking_error_m=max_err, lower_speed=lower, v_step_kmh=v_step,
+                                v_min_kmh=v_min, reuse_same_start=reuse)
+        gx = declare(self, 'goal_x', math.nan)
+        gy = declare(self, 'goal_y', math.nan)
+        if math.isnan(gx) or math.isnan(gy):
+            gx, gy = cfg['scenario']['goal']['x_m'], cfg['scenario']['goal']['y_m']
+        t_h = self.core.set_goal(gx, gy)
+        self.get_logger().info(
+            f'{scenario}, mu {mu}, window {window} m, start {start_mode}; lattice '
+            f'{[p.name for p in self.core.lattice_paths]}; goal ({gx}, {gy}), heuristic {t_h:.2f} s')
+        self.states: dict[int, Odometry] = {}
+        self.maps: dict[int, LocalMapMsg] = {}
+        self.last_ns = -1
+        self.pub_path = self.create_publisher(PathMsg, '/planner/path', RELIABLE)
+        self.pub_cap = self.create_publisher(SpeedCap, '/planner/speed_cap', RELIABLE)
+        self.pub_status = self.create_publisher(PlannerStatus, '/planner/status', RELIABLE)
+        self.create_subscription(Odometry, '/vehicle/state', self.on_state, LATCHED)
+        self.create_subscription(LocalMapMsg, '/perception/local_map', self.on_map, RELIABLE)
+        self.create_subscription(PoseStamped, '/goal_pose', self.on_goal, RELIABLE)
+
+    def on_goal(self, m: PoseStamped):
+        t = self.core.set_goal(m.pose.position.x, m.pose.position.y)
+        self.get_logger().info(f'new goal ({m.pose.position.x:.2f}, {m.pose.position.y:.2f}), heuristic {t:.2f} s')
+
+    def on_state(self, m: Odometry):
+        ns = stamp_ns(m.header.stamp)
+        if ns > self.last_ns:
+            self.states[ns] = m
+            self.try_tick(ns)
+
+    def on_map(self, m: LocalMapMsg):
+        ns = stamp_ns(m.header.stamp)
+        if ns > self.last_ns:
+            self.maps[ns] = m
+            self.try_tick(ns)
+
+    def try_tick(self, ns: int):
+        if ns not in self.states or ns not in self.maps:
+            return
+        state, lm = self.states.pop(ns), self.maps.pop(ns)
+        for d in (self.states, self.maps):
+            for k in [k for k in d if k <= ns]:
+                del d[k]
+        self.last_ns = ns
+        s = state_of(state)
+        r = self.core.tick(s['x'], s['y'], s['yaw'], s['v'], local_map_from_msg(lm))
+        header = state.header
+        header.frame_id = 'map'
+        cap = SpeedCap(header=header, v_plan=float(r.v_plan), v_target=float(r.v_target),
+                       v_measured=float(r.v_measured), stop_at_end=bool(r.stop_at_end))
+        st = PlannerStatus(header=header, status=r.status, start_mode=r.start_mode,
+                           start_i=int(r.start[0]), start_j=int(r.start[1]), start_k=int(r.start[2]),
+                           plan_time_s=float(r.plan_time_s), searches=int(r.searches),
+                           expansions=int(r.expansions), rejected=int(r.rejected), v_plan=float(r.v_plan),
+                           v_target=float(r.v_target), v_measured=float(r.v_measured),
+                           tracking_error_m=float(r.tracking_error_m), goal_distance_m=float(r.goal_distance_m))
+        self.pub_status.publish(st)
+        self.pub_cap.publish(cap)
+        self.pub_path.publish(path_to_msg(r.path.xy, r.path.yaw, header))
+        if r.status not in ('frontier', 'goal', 'goal_plan', 'goal_reached'):
+            self.get_logger().warn(f't = {s["t"]:.2f} s: {r.status} from {r.start} at ({s["x"]:.2f}, {s["y"]:.2f})',
+                                   throttle_duration_sec=1.0)
+
+
+def main():
+    rclpy.init()
+    node = PlannerNode()
+    try:
+        rclpy.spin(node)
+    except (KeyboardInterrupt, rclpy.executors.ExternalShutdownException):
+        pass
+    node.destroy_node()
+    rclpy.try_shutdown()
+
+
+if __name__ == '__main__':
+    main()

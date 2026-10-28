@@ -110,11 +110,14 @@ def escapes(motion: MotionTable, cf: CostField, node: Node, reach_m: float, allo
 
 def plan(motion: MotionTable, cf: CostField, h2d: np.ndarray, start: Node,
          goal_ij: tuple[int, int], pc: dict[str, Any], trace: bool = True,
-         trapped: set[Node] | None = None, trapped_fwd: set[Node] | None = None) -> PlanResult:
+         trapped: set[Node] | None = None, trapped_fwd: set[Node] | None = None,
+         escape_cf: CostField | None = None) -> PlanResult:
     """trapped: nodes proven to have no way out with the allowed moves; never expanded.
     trapped_fwd: nodes proven to have no way out driving forward; refused as window exits, and
     grown here. Without reverse the two are one set. Both are valid for one map and cost field,
-    and the first also for one allow_reverse setting (see the module docstring)."""
+    and the first also for one allow_reverse setting (see the module docstring).
+    escape_cf: cost field for the dead-end check (default cf). The loop searches on a cropped
+    map but checks dead ends on the whole map, as prior knowledge."""
     t0 = time.perf_counter()
     res = motion.res
     si, sj, sk = start
@@ -134,7 +137,7 @@ def plan(motion: MotionTable, cf: CostField, h2d: np.ndarray, start: Node,
     n_checks, t_checks = 0, 0.0
 
     def heuristic(i, j):
-        if not (0 <= j < cf.rows and 0 <= i < cf.cols):
+        if not (0 <= j < h2d.shape[0] and 0 <= i < h2d.shape[1]):
             return math.inf
         return max(float(h2d[j, i]), math.hypot(i - gi, j - gj) * res)
 
@@ -165,7 +168,8 @@ def plan(motion: MotionTable, cf: CostField, h2d: np.ndarray, start: Node,
             ok = True
             if reach > 0:
                 tc = time.perf_counter()
-                ok = escapes(motion, cf, node, reach, False, goal_ij, tol, trapped_fwd, pc["escape_check_max_nodes"])
+                ok = escapes(motion, escape_cf or cf, node, reach, False, goal_ij, tol, trapped_fwd,
+                             pc["escape_check_max_nodes"])
                 n_checks, t_checks = n_checks + 1, t_checks + time.perf_counter() - tc
             if ok:
                 status, terminal = "frontier", node

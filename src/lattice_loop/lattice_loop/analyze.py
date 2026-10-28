@@ -1,0 +1,227 @@
+"""Metrics and plots of loop runs (the run monitor's run.npz and summary.json).
+
+    python3 -m lattice_loop.analyze RUN_DIR [RUN_DIR ...] [--table results/table.md]
+
+Per run, writes RUN_DIR/metrics.json and RUN_DIR/run.png: driven path and plans over the PRMM,
+tracking error, speed and v_plan over time.
+
+Metrics:
+    driven length        sum of the distances between consecutive ticks (20 Hz) of the true pose
+    tracking error       distance from the vehicle to the path published at the previous tick, i.e.
+                         the path the controller was following during the step (max, RMS)
+    lowest rho           heading-aware rho (linear in psi, as ssp's metrics) along the driven path,
+                         sampled every 0.1 m, at the heading the vehicle faced
+    peak lateral accel.  max of |v * yaw rate| over the ticks (true twist; a 10 ms average)
+    planning time        wall time of the searches of a tick (ticks without a search left out)
+    sim time to goal     from the first tick to the planner's goal_reached
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import math
+from pathlib import Path
+
+import numpy as np
+
+from .maps import friction_map, load_config, load_prmm, yaw_to_psi
+from .vendor import add_paths
+
+add_paths()
+from ssp.costfield import CostField  # noqa: E402
+
+_CF_CACHE: dict = {}
+
+
+def cost_field(scenario: str, mu: float) -> CostField:
+    key = (scenario, mu)
+    if key not in _CF_CACHE:
+        cfg = load_config(scenario, mu)
+        prmm = load_prmm(cfg)
+        _CF_CACHE[key] = (CostField(prmm, cfg['costfield'], friction_map(cfg, prmm), cfg['vehicle']), cfg)
+    return _CF_CACHE[key]
+
+
+def load_run(run_dir: Path):
+    d = np.load(run_dir / 'run.npz', allow_pickle=False)
+    cols = [str(c) for c in d['columns']]
+    ticks = {c: d['ticks'][:, i] for i, c in enumerate(cols)} if len(d['ticks']) else {c: np.zeros(0) for c in cols}
+    return ticks, [str(s) for s in d['status']], d['paths'], json.loads((run_dir / 'summary.json').read_text())
+
+
+def resample_path(x, y, yaw, step=0.1):
+    seg = np.hypot(np.diff(x), np.diff(y))
+    s = np.r_[0.0, np.cumsum(seg)]
+    if s[-1] <= 0:
+        return x[:1], y[:1], yaw[:1]
+    q = np.arange(0.0, s[-1], step)
+    yu = np.unwrap(yaw)
+    return np.interp(q, s, x), np.interp(q, s, y), np.interp(q, s, yu)
+
+
+def metrics(run_dir: Path) -> dict:
+    T, status, paths, summ = load_run(run_dir)
+    cf, cfg = cost_field(summ['scenario'], float(summ['mu']))
+    n = len(T['t'])
+    out = {'run': run_dir.name, 'outcome': summ['outcome'], 'scenario': summ['scenario'], 'mu': summ['mu'],
+           'rocks': summ.get('rocks'), **{k: summ[k] for k in ('vehicle', 'start_mode', 'window_m') if k in summ}}
+    if n < 2:
+        return out
+    x, y, yaw, v, wz = T['x'], T['y'], T['yaw'], T['v'], T['wz']
+    step = np.hypot(np.diff(x), np.diff(y))
+    err = T['tracking_error_m'][1:]
+    err = err[np.isfinite(err)]
+    xs, ys, yws = resample_path(x, y, yaw)
+    rho_h, rho_w = cf.truth(xs, ys, yaw_to_psi(yws))
+    i_min = int(np.argmin(rho_h))
+    a_lat = np.abs(v * wz)
+    searched = T['searches'] > 0
+    pt = T['plan_time_s'][searched]
+    t0 = T['t'][0]
+    gx, gy = cfg['scenario']['goal']['x_m'], cfg['scenario']['goal']['y_m']
+    rev = T['gear'] < 0
+    out.update({
+        'driven_m': round(float(step.sum()), 2),
+        'reverse_m': round(float(step[rev[1:]].sum()), 2),
+        'gear_changes': int(np.sum(np.abs(np.diff(T['gear'][T['gear'] != 0])) > 0)),
+        'tracking_error_max_m': round(float(err.max()), 3) if len(err) else None,
+        'tracking_error_rms_m': round(float(np.sqrt(np.mean(err ** 2))), 3) if len(err) else None,
+        'cross_track_max_m': round(float(np.abs(T['cross_track_m']).max()), 3),
+        'min_rho_heading': round(float(rho_h[i_min]), 3),
+        'min_rho_at': [round(float(xs[i_min]), 2), round(float(ys[i_min]), 2)],
+        'length_rho_lt_1_m': round(float((rho_h < 1.0).sum() * 0.1), 1),
+        'length_rho_lt_tau_safe_m': round(float((rho_h < cf.tau_safe).sum() * 0.1), 1),
+        'min_rho_worst': round(float(rho_w.min()), 3),
+        'peak_lat_accel_mps2': round(float(a_lat.max()), 2),
+        'p99_lat_accel_mps2': round(float(np.percentile(a_lat, 99)), 2),
+        'max_speed_mps': round(float(np.abs(v).max()), 2),
+        'max_v_plan_mps': round(float(T['v_plan'].max()), 2),
+        'max_over_cap_mps': round(float(np.max(np.abs(T['v_cmd']) - T['v_plan'])), 3),
+        'replans': int(searched.sum()),
+        'searches': int(T['searches'].sum()),
+        'plan_time_mean_s': round(float(pt.mean()), 4) if len(pt) else None,
+        'plan_time_p95_s': round(float(np.percentile(pt, 95)), 4) if len(pt) else None,
+        'plan_time_max_s': round(float(pt.max()), 4) if len(pt) else None,
+        'no_plan_ticks': int(sum(s not in ('goal', 'frontier', 'goal_plan', 'goal_reached') for s in status)),
+        'lowered_target_ticks': int(np.sum(T['v_target'] < T['v_target'].max() - 1e-6)),
+        'sim_time_to_goal_s': round(summ['t_goal'] - t0, 2) if summ.get('t_goal') else None,
+        'sim_time_s': round(float(T['t'][-1] - t0), 2),
+        'final_goal_distance_m': round(float(math.hypot(x[-1] - gx, y[-1] - gy)), 2),
+        'stops': summ.get('stops', []),
+    })
+    return out
+
+
+def plot(run_dir: Path, m: dict) -> Path:
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    from matplotlib.gridspec import GridSpec
+    T, status, paths, summ = load_run(run_dir)
+    cf, cfg = cost_field(summ['scenario'], float(summ['mu']))
+    fig = plt.figure(figsize=(15, 8.5))
+    gs = GridSpec(3, 2, width_ratios=[1.15, 1], figure=fig)
+    ax = fig.add_subplot(gs[:, 0])
+    res = cf.cell_m
+    ext = [-res / 2, (cf.cols - 0.5) * res, -res / 2, (cf.rows - 0.5) * res]
+    ax.imshow(np.clip(cf.worst, 0, 2.0), origin='lower', extent=ext, cmap='RdYlGn', vmin=0.5, vmax=2.0,
+              interpolation='nearest')
+    if len(paths):
+        ticks = paths[:, 0].astype(int)
+        for k in np.unique(ticks)[::5]:
+            sel = ticks == k
+            ax.plot(paths[sel, 1], paths[sel, 2], '-', color='tab:blue', lw=0.5, alpha=0.35)
+    ax.plot([], [], '-', color='tab:blue', lw=0.8, label='plans (every 5th tick)')
+    if len(T['x']):
+        ax.plot(T['x'], T['y'], 'k-', lw=1.6, label='driven (true pose)')
+        rev = T['gear'] < 0
+        ax.plot(T['x'][rev], T['y'][rev], '.', color='tab:purple', ms=3, label='reverse')
+    sc = cfg['scenario']
+    ax.plot(sc['start']['x_m'], sc['start']['y_m'], 'bs', ms=8, label='start')
+    ax.plot(sc['goal']['x_m'], sc['goal']['y_m'], 'r*', ms=14, label='goal')
+    for st in summ.get('stops', []):
+        ax.plot(st['x'], st['y'], 'mx', ms=12, mew=2.5, label=f"{st['kind']} ({st['x']:.1f}, {st['y']:.1f})")
+    if m.get('min_rho_at'):
+        ax.plot(*m['min_rho_at'], 'o', mfc='none', mec='m', ms=10, label=f"lowest rho {m['min_rho_heading']}")
+    ax.set_xlim(0, cf.cols * res)
+    ax.set_ylim(0, cf.rows * res)
+    ax.set_xlabel('x [m]')
+    ax.set_ylabel('y [m]')
+    ax.set_title(f"{run_dir.name}: {m.get('outcome')}  (background: worst rho, red < 1 < green)", fontsize=10)
+    ax.legend(loc='upper left', fontsize=7)
+    t = T['t'] - (T['t'][0] if len(T['t']) else 0)
+    a1 = fig.add_subplot(gs[0, 1])
+    a1.plot(t[1:], T['tracking_error_m'][1:], label='distance to previous plan')
+    a1.plot(t, np.abs(T['cross_track_m']), lw=0.8, alpha=0.7, label='|cross-track| to current plan')
+    a1.set_ylabel('tracking error [m]')
+    a1.legend(fontsize=7)
+    a1.grid(alpha=0.3)
+    a2 = fig.add_subplot(gs[1, 1], sharex=a1)
+    a2.plot(t, np.abs(T['v']), label='|v| true')
+    a2.plot(t, T['v_plan'], label='v_plan (cap)')
+    a2.plot(t, np.abs(T['v_cmd']), lw=0.8, alpha=0.7, label='|v_cmd|')
+    a2.plot(t, T['v_target'], ':', label='v_target')
+    a2.set_ylabel('speed [m/s]')
+    a2.legend(fontsize=7)
+    a2.grid(alpha=0.3)
+    a3 = fig.add_subplot(gs[2, 1], sharex=a1)
+    a3.plot(t, np.abs(T['v'] * T['wz']), label='|a_lat| = |v r|')
+    a3.plot(t, T['plan_time_s'] * 100, lw=0.8, label='planning time x 100 [s]')
+    a3.set_ylabel('[m/s^2]')
+    a3.set_xlabel('sim time [s]')
+    a3.legend(fontsize=7)
+    a3.grid(alpha=0.3)
+    txt = (f"driven {m.get('driven_m')} m, tracking err max {m.get('tracking_error_max_m')} / "
+           f"RMS {m.get('tracking_error_rms_m')} m, min rho {m.get('min_rho_heading')}, "
+           f"peak a_lat {m.get('peak_lat_accel_mps2')}, goal at {m.get('sim_time_to_goal_s')} s")
+    fig.suptitle(txt, fontsize=9)
+    fig.tight_layout()
+    out = run_dir / 'run.png'
+    fig.savefig(out, dpi=100)
+    plt.close(fig)
+    return out
+
+
+TABLE_COLS = [('run', 'run'), ('outcome', 'outcome'), ('driven_m', 'driven [m]'),
+              ('tracking_error_max_m', 'track err max [m]'), ('tracking_error_rms_m', 'track err RMS [m]'),
+              ('min_rho_heading', 'min ρ (heading)'), ('peak_lat_accel_mps2', 'peak a_lat [m/s²]'),
+              ('plan_time_mean_s', 'plan mean [s]'), ('plan_time_p95_s', 'plan p95 [s]'),
+              ('plan_time_max_s', 'plan max [s]'), ('sim_time_to_goal_s', 'sim time to goal [s]'),
+              ('reverse_m', 'reverse [m]'), ('no_plan_ticks', 'no-plan ticks')]
+
+
+def table(rows: list[dict]) -> str:
+    head = '| ' + ' | '.join(h for _, h in TABLE_COLS) + ' |'
+    sep = '|' + '---|' * len(TABLE_COLS)
+    lines = [head, sep]
+    for r in rows:
+        lines.append('| ' + ' | '.join('' if r.get(k) is None else str(r.get(k)) for k, _ in TABLE_COLS) + ' |')
+    return '\n'.join(lines)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument('runs', nargs='+')
+    ap.add_argument('--table', default=None)
+    ap.add_argument('--no-plot', action='store_true')
+    a = ap.parse_args(argv)
+    rows = []
+    for r in a.runs:
+        d = Path(r)
+        if not (d / 'run.npz').exists():
+            print(f'{d}: no run.npz')
+            continue
+        m = metrics(d)
+        (d / 'metrics.json').write_text(json.dumps(m, indent=2))
+        if not a.no_plot:
+            plot(d, m)
+        rows.append(m)
+        print(json.dumps({k: v for k, v in m.items() if k != 'stops'}))
+    if a.table:
+        Path(a.table).write_text(table(rows) + '\n')
+    return rows
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,70 @@
+"""Perception stub ("option A"): hands the planner the PRMM and the friction map cut to a square
+around the vehicle, once per vehicle state. Ground truth, no noise and no sensing model; a stricter
+stub can replace this node as long as it publishes lattice_loop_msgs/LocalMap.
+
+    sub /vehicle/state         nav_msgs/Odometry
+    pub /perception/local_map  lattice_loop_msgs/LocalMap (same stamp as the state)
+
+Crop half-size: crop_half_m, default window_m / 2 + margin_m. The margin covers the primitives that
+leave the search window (up to 3.7 m long) and the offset between the pose and its lattice node.
+"""
+
+from __future__ import annotations
+
+import time
+
+import rclpy
+from nav_msgs.msg import Odometry
+from rclpy.node import Node
+
+from lattice_loop_msgs.msg import LocalMap as LocalMapMsg
+
+from .maps import MapSource, friction_map, load_config, load_prmm
+from .ros_conv import LATCHED, RELIABLE, local_map_to_msg, stamp_ns, state_of, declare
+
+
+class PerceptionStub(Node):
+    def __init__(self):
+        super().__init__('perception_stub')
+        scenario = declare(self, 'scenario', 'terrain_0100_sw_ne')
+        mu = declare(self, 'mu', 0.7)
+        window = declare(self, 'window_m', 20.0)
+        margin = declare(self, 'margin_m', 4.0)
+        self.half = declare(self, 'crop_half_m', 0.0) or window / 2.0 + margin
+        cfg = load_config(scenario, mu)
+        prmm = load_prmm(cfg)
+        self.src = MapSource(prmm, friction_map(cfg, prmm))
+        self.last_ns = -1
+        self.pub = self.create_publisher(LocalMapMsg, '/perception/local_map', RELIABLE)
+        self.create_subscription(Odometry, '/vehicle/state', self.on_state, LATCHED)
+        self.get_logger().info(f'{scenario}, mu {mu}: crop half-size {self.half:.1f} m')
+
+    def on_state(self, m: Odometry):
+        ns = stamp_ns(m.header.stamp)
+        if ns <= self.last_ns:
+            return
+        self.last_ns = ns
+        s = state_of(m)
+        t0 = time.perf_counter()
+        lm = self.src.crop(s['x'], s['y'], self.half, s['t'])
+        msg = local_map_to_msg(lm, m.header)
+        msg.header.frame_id = 'map'
+        self.pub.publish(msg)
+        dt = time.perf_counter() - t0
+        if dt > 0.05:
+            self.get_logger().warn(f'crop + publish took {dt * 1e3:.0f} ms')
+
+
+def main():
+    rclpy.init()
+    node = PerceptionStub()
+    try:
+        rclpy.spin(node)
+    except (KeyboardInterrupt, rclpy.executors.ExternalShutdownException):
+        pass
+    node.destroy_node()
+    rclpy.try_shutdown()
+
+
+if __name__ == '__main__':
+    main()
