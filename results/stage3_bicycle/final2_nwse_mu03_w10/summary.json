@@ -1,0 +1,32 @@
+{
+  "outcome": "no_progress",
+  "scenario": "terrain_0100_nw_se",
+  "mu": 0.3,
+  "rocks": true,
+  "t_goal": null,
+  "ticks": 1093,
+  "stops": [
+    {
+      "kind": "no_progress",
+      "t": 56.6,
+      "x": 59.385,
+      "y": 41.108,
+      "psi_deg": 116.5,
+      "rho_at_heading": 3.39,
+      "rho_worst": 3.39,
+      "heightmap_file": "heightmap.npy",
+      "heightmap_origin_rc": [
+        381,
+        564
+      ],
+      "height_range_m": [
+        0.27,
+        0.7
+      ],
+      "file": "stop_0.npz"
+    }
+  ],
+  "vehicle": "bicycle",
+  "window_m": 10,
+  "start_mode": "committed"
+}

@@ -1,0 +1,60 @@
+{
+  "run": "final2_nwse_mu03_w10",
+  "outcome": "no_progress",
+  "scenario": "terrain_0100_nw_se",
+  "mu": 0.3,
+  "rocks": true,
+  "vehicle": "bicycle",
+  "start_mode": "committed",
+  "window_m": 10,
+  "driven_m": 131.3,
+  "reverse_m": 32.14,
+  "gear_changes": 17,
+  "tracking_error_max_m": 0.853,
+  "tracking_error_rms_m": 0.106,
+  "cross_track_max_m": 0.115,
+  "min_rho_heading": 2.142,
+  "min_rho_at": [
+    31.25,
+    63.43
+  ],
+  "length_rho_lt_1_m": 0.0,
+  "length_rho_lt_tau_safe_m": 0.0,
+  "min_rho_worst": 0.059,
+  "peak_lat_accel_mps2": 2.5,
+  "p99_lat_accel_mps2": 2.14,
+  "max_speed_mps": 5.56,
+  "max_v_plan_mps": 5.56,
+  "max_over_cap_mps": 0.0,
+  "replans": 1093,
+  "searches": 1093,
+  "plan_time_mean_s": 0.008,
+  "plan_time_p95_s": 0.02,
+  "plan_time_max_s": 0.0367,
+  "no_plan_ticks": 0,
+  "lowered_target_ticks": 0,
+  "sim_time_to_goal_s": null,
+  "sim_time_s": 54.6,
+  "final_goal_distance_m": 46.82,
+  "stops": [
+    {
+      "kind": "no_progress",
+      "t": 56.6,
+      "x": 59.385,
+      "y": 41.108,
+      "psi_deg": 116.5,
+      "rho_at_heading": 3.39,
+      "rho_worst": 3.39,
+      "heightmap_file": "heightmap.npy",
+      "heightmap_origin_rc": [
+        381,
+        564
+      ],
+      "height_range_m": [
+        0.27,
+        0.7
+      ],
+      "file": "stop_0.npz"
+    }
+  ]
+}

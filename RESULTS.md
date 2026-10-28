@@ -146,9 +146,9 @@ Package `src/lattice_loop` (no Gazebo). The planner core imports `ssp` and `prmm
   - Lattice: built once, at v_target = 20 km/h, and taken from `ssp`'s cache.
   - Settings: `ssp`'s `config/*.toml` plus the brief's overrides (heading map, reverse, window 20 m, model 1b, dynamic check on).
 - Speed:
-  - v_plan = max(v_measured, v_target), with v_measured rounded up to 0.1 m/s.
+  - v_plan = max(v_measured, v_target). A measured speed up to v_target + 0.1 m/s counts as v_target (open question 2); above that it is rounded up to 0.05 m/s.
   - Before each search, `CostField.set_speed(v_plan)`, a new `ssp` method, re-prepares the bins: model 1b's radius and v² for the slide/rollover check.
-  - Stretch, implemented: if no plan exists, v_target is lowered in 5 km/h steps down to 5 km/h. The cap sent is that plan's v_plan, or the lowest target when none is found.
+  - Stretch, implemented: if no plan exists, v_target is lowered in 5 km/h steps down to 5 km/h. The cap sent is that plan's v_plan, or the lowest target when none is found. There is no retry after a search ran out of its time or expansion budget.
 - Goal-plan following and the dead-end memo (`trapped` sets, kept per check speed) work as in the sim.
 - No plan: the published path is the rest of the primitive the vehicle is on, ending in a stop.
 - Perception stub (`perception_stub_node.py`, option A):
@@ -194,7 +194,7 @@ A perfect follower moves the pose along each published path by v·dt (dt = 0.05 
 | SW→NE μ 0.7, no steering lag, no curvature limit (early version) | goal | 118.93 | 0 / 0 | 0.229 / 0.052 | 1.697 | 5.25 | 23.45 |
 | SW→NE μ 0.7, steering gain 10 (final controller) | goal | 119.12 | 0 / 0 | 0.115 / 0.028 | 1.697 | 2.64 | 25.35 |
 | NW→SE μ 0.7, steering gain 10 (final controller) | goal | 120.03 | 0 / 0 | 0.098 / 0.030 | 1.492 | 2.37 | 26.70 |
-| NW→SE μ 0.3, **window 10 m**, steering gain 10 | timeout (cycles at (90, 40)) | 296.65 | 100.3 / 51 | 0.169 / 0.023 | 1.431 | 3.93 | — |
+| NW→SE μ 0.3, **window 10 m**, steering gain 10 | no_progress (cycles near a pocket) | 131.30 | 32.1 / 17 | 0.853 / 0.106 | 2.142 | 2.50 | — |
 | SW→NE μ 0.7, **steering gain 1** (plugin default) | goal | 207.09 | 58.8 / 23 | 1.721 / 0.455 | **0.11** | 3.10 | 81.0 |
 | SW→NE μ 0.7, steering gain 1, curvature feedback K = 4 | goal | 184.58 | 32.3 / 19 | 1.68 / 0.419 | 0.155 | 4.82 | 70.2 |
 
@@ -211,9 +211,10 @@ What these runs showed:
   - The planner now refuses a gear change closer than v²/(2·2 m/s²) + 0.3 m. Instead it commits the next primitive of the current plan and searches again from its end, as long as that end is within 3.5 m of the vehicle (open question 3).
   - The 3.5 m limit matters: the stub's crop is centred on the vehicle with a 4 m margin around the 20 m window. In an earlier version, a start 7.5 m ahead put the goal inside the window but outside the crop. That search could end only at the goal, so it ran into `ssp`'s 60 s time cap; the speed-lowering retries then repeated it, and the run stalled.
   - The retries now stop after a `time_cap` or `expansion_cap`. They are for "no plan exists", not "out of search budget".
-  - In the 10 m-window, μ = 0.3 case this rule makes the vehicle cycle: it commits deeper into a pocket the planner wanted to back out of, then drives back in.
-  - The run monitor now ends such runs as `no_progress` (not 1 m closer to the goal in 40 s), the counterpart of the sim's `loop`.
-  - With the brief's 20 m window, the basic sim never reverses on these scenarios.
+  - **Limitation: small windows.** With a 10 m window (5 m ahead of the start) at μ 0.3, pockets come into view closer than the vehicle can stop. The vehicle cycles: forward into a pocket, back out, forward again. The basic sim, whose vehicle stops instantly, reaches the goal with 41 m of reverse.
+    - An earlier version of the rule (no 3.5 m limit) made it worse: 297 m driven, 51 gear changes.
+    - The run monitor ends such runs as `no_progress` (not 1 m closer to the goal in 40 s), the counterpart of the sim's `loop`.
+  - With the brief's 20 m window none of the Gazebo runs reversed, and the basic sim never reverses on these scenarios. The window did not need shrinking: searches took 17–39 ms on average.
 
 ## Stage 4: the full loop, lock-stepped with Gazebo
 
