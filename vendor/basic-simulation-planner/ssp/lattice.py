@@ -131,8 +131,11 @@ def merge(outputs: list[dict[str, Any]]) -> dict[str, Any]:
     return {"lattice_metadata": meta, "primitives": [{**p, "trajectory_id": n} for n, p in enumerate(prims)]}
 
 
-def trace_cells(pts: np.ndarray, res: float, step_m: float) -> tuple[np.ndarray, ...]:
+def trace_cells(pts: np.ndarray, res: float, step_m: float, offset_m: float = 0.0) -> tuple[np.ndarray, ...]:
     """Every cell a polyline passes through, in order, with the path length inside each.
+
+    offset_m: trace the point offset_m ahead of the polyline along its direction instead (the
+    leading edge of the vehicle). Lengths and curvatures stay those of the polyline itself.
 
     pts: (n, 3) of x, y in cells and theta (rad, unwrapped). The polyline is resampled every
     step_m; consecutive samples in the same cell are merged. Returns cell indices (ci, cj),
@@ -152,6 +155,9 @@ def trace_cells(pts: np.ndarray, res: float, step_m: float) -> tuple[np.ndarray,
     th = np.interp(mid, s, pts[:, 2])
     kap = seg_kappa[np.clip(np.searchsorted(s, mid, side="right") - 1, 0, max(len(seg_kappa) - 1, 0))] \
         if len(seg_kappa) else np.zeros(n)
+    if offset_m:
+        x = x + offset_m / res * np.cos(th)
+        y = y + offset_m / res * np.sin(th)
     ci, cj = np.rint(x).astype(np.int32), np.rint(y).astype(np.int32)
     new = np.r_[True, (ci[1:] != ci[:-1]) | (cj[1:] != cj[:-1])]
     grp = np.cumsum(new) - 1
@@ -193,9 +199,17 @@ class BinBatch:
 
 
 class MotionTable:
-    def __init__(self, output: dict[str, Any], check_step_m: float = 0.01):
+    """bins[k]: the primitives starting at bin k, with the cells they cross. Those cells are traced
+    for the point front_m ahead of the reference point (rear-axle centre) along the direction of
+    travel; rev_bins[k] holds the same primitives traced rear_m ahead along the direction of travel,
+    for driving them in reverse (the vehicle's rear leads). With both 0 (the default) every cell is
+    the reference point's own and rev_bins is bins."""
+
+    def __init__(self, output: dict[str, Any], check_step_m: float = 0.01, front_m: float = 0.0,
+                 rear_m: float = 0.0):
         meta = output["lattice_metadata"]
         self.check_step = check_step_m
+        self.front_m, self.rear_m = float(front_m), float(rear_m)
         self.meta = meta
         self.res = float(meta["grid_resolution"])
         self.angles = np.array(meta["heading_angles"], dtype=float)  # theta per bin
@@ -204,7 +218,9 @@ class MotionTable:
         by_bin: list[list[Prim]] = [[] for _ in range(self.N)]
         for p in output["primitives"]:
             by_bin[p["start_angle_index"]].append(self._prim(p))
-        self.bins = [self._batch(prims) for prims in by_bin]
+        self.bins = [self._batch(prims, self.front_m) for prims in by_bin]
+        self.rev_bins = self.bins if self.rear_m == self.front_m else \
+            [self._batch(prims, self.rear_m) for prims in by_bin]
         self.prims = {p.id: p for b in self.bins for p in b.prims}
 
     def _prim(self, p: dict[str, Any]) -> Prim:
@@ -225,15 +241,18 @@ class MotionTable:
             left_turn=bool(p["left_turn"]), radius_m=float(p["trajectory_radius"]), pts=pts,
         )
 
-    def _cells(self, p: Prim) -> tuple[np.ndarray, ...]:
-        return trace_cells(p.pts, self.res, self.check_step)
+    def _cells(self, p: Prim, offset_m: float = 0.0) -> tuple[np.ndarray, ...]:
+        return trace_cells(p.pts, self.res, self.check_step, offset_m)
 
-    def _batch(self, prims: list[Prim]) -> BinBatch:
+    def all_batches(self) -> list[BinBatch]:
+        return self.bins if self.rev_bins is self.bins else self.bins + self.rev_bins
+
+    def _batch(self, prims: list[Prim], offset_m: float = 0.0) -> BinBatch:
         di, dj, th, ds, kap, owner, starts = [], [], [], [], [], [], []
         n = 0
         for idx, p in enumerate(prims):
             starts.append(n)
-            a, b, c, d, e = self._cells(p)
+            a, b, c, d, e = self._cells(p, offset_m)
             di.append(a); dj.append(b); th.append(c); ds.append(d); kap.append(e)
             owner.append(np.full(len(a), idx))
             n += len(a)
@@ -269,4 +288,7 @@ class MotionTable:
 
 def load(cfg: dict[str, Any]) -> tuple[MotionTable, list[Path]]:
     sets = [generate(cfg, R) for R in turning_radii(cfg)]
-    return MotionTable(merge([s[0] for s in sets]), cfg["lattice"]["check_step_m"]), [s[1] for s in sets]
+    cf = cfg["costfield"]
+    return (MotionTable(merge([s[0] for s in sets]), cfg["lattice"]["check_step_m"],
+                        front_m=cf.get("rho_point_front_m", 0.0), rear_m=cf.get("rho_point_rear_m", 0.0)),
+            [s[1] for s in sets])

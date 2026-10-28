@@ -11,3 +11,10 @@ risk_power = 1.0             # p: shape of the penalty between tau_min and tau_s
 geometric_check = true       # reject turns tighter than the vehicle can steer
 geometric_model = "kinematic"  # "kinematic" (model 1a, Ackermann) or "steady_state" (model 1b, at the vehicle speed)
 dynamic_check = true         # reject cells where v^2 kappa > min(mu g, a_y^T): slide (model 2) or roll over (model 3)
+
+# Where along the vehicle rho is read (ssp/lattice.py MotionTable). 0 = the reference point, the
+# rear-axle centre, in both directions. The leading edge instead: front_m = wheelbase + tire radius
+# (2.36 m, the footprint's front) for forward primitives, rear_m = tire radius (0.32 m) for reverse
+# ones. Costs and curvature checks stay those of the rear-axle path.
+rho_point_front_m = 0.0
+rho_point_rear_m = 0.0

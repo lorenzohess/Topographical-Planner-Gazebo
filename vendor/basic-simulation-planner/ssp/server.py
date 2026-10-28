@@ -168,7 +168,7 @@ class Handler(SimpleHTTPRequestHandler):
         src_bin = (k + w.motion.N // 2) % w.motion.N if rev else k   # reverse uses the opposite bin
         if prim.sk != src_bin:
             raise ValueError(f"primitive {pid} starts at bin {prim.sk}, not {src_bin}")
-        batch = w.motion.bins[src_bin]
+        batch = (w.motion.rev_bins if rev else w.motion.bins)[src_bin]
         rows = w.cf.edge_detail(i, j, prim, batch)
         valid, cost = w.cf.evaluate(i, j, batch)
         n = batch.prims.index(prim)

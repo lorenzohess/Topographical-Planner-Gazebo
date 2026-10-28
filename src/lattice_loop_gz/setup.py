@@ -24,6 +24,8 @@ setup(
         'console_scripts': [
             'gz_stepper = lattice_loop_gz.stepper:main',
             'slide_test = lattice_loop_gz.slide_test:main',
+            'rock_cases = lattice_loop_gz.rock_cases:main',
+            'rock_survey = lattice_loop_gz.rock_survey:main',
         ],
     },
 )

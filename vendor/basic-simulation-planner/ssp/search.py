@@ -70,7 +70,7 @@ def successors(motion: MotionTable, cf: CostField, node: Node, allow_rev: bool):
     half_turn = motion.N // 2
     options = [(motion.bins[k], False)]
     if allow_rev:
-        options.append((motion.bins[(k + half_turn) % motion.N], True))
+        options.append((motion.rev_bins[(k + half_turn) % motion.N], True))
     for batch, rev in options:
         valid, cost = cf.evaluate(i, j, batch)
         for n, prim in enumerate(batch.prims):

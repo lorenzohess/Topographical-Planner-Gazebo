@@ -127,7 +127,7 @@ class CostField:
                 "R_geom_m": self.R_geom, "dynamic_check": self.dynamic, "a_rollover_mps2": self.a_rollover}
 
     def prepare(self, motion: MotionTable) -> None:
-        for b in motion.bins:
+        for b in motion.all_batches():
             b.extra["interp"] = self.interp_params(b.psi)
             b.extra["a_lat"] = self.v2 * b.kappa
             b.extra["too_tight"] = self.too_tight(b.kappa)
