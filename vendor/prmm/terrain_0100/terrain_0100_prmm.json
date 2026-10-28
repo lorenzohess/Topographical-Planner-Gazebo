@@ -1,0 +1,20 @@
+{
+  "terrain": "../simran-data/terrain_0100",
+  "headings": [
+    0,
+    30,
+    60,
+    90,
+    150,
+    180
+  ],
+  "cell_m": 0.1,
+  "r": 0.318853,
+  "w_t": 0.22319,
+  "L": 2.04178,
+  "t_b": 1.2,
+  "R_v_lg": 1.4748946324654308,
+  "R_v_lr": 0.5334851477546079,
+  "R_ceiling": 5.0,
+  "track_width_is_placeholder": true
+}

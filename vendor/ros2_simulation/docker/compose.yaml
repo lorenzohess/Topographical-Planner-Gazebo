@@ -1,0 +1,28 @@
+# Basic setup: works on any Linux / WSL2 machine with an X11 display.
+# Gazebo and RViz render on the CPU here. For GPU rendering on Windows + WSL2
+# with an NVIDIA GPU, add compose.wsl-nvidia.yaml (see README.md).
+#
+#   cd docker
+#   docker compose up -d --build      # first time: builds the image
+#   docker exec -it rbe550 bash
+name: rbe550
+services:
+  rbe550:
+    build: .                           # Dockerfile in this folder
+    image: rbe550-ros2-sim
+    container_name: rbe550
+    tty: true
+    stdin_open: true
+    command: /bin/bash
+    #devices:
+    #  - /dev/ttyUSB0:/dev/ttyUSB0  # USB access (e.g. to control a real robot)
+    environment:
+      - XDG_CONFIG_HOME=/root/.config
+      - ZSH_DISABLE_COMPFIX=true
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1             # avoids blank RViz windows over X11
+    volumes:
+      - ..:/ros_ws                     # the repository root
+      - /tmp/.X11-unix:/tmp/.X11-unix  # X11 socket for GUI windows (Gazebo, RViz)
+    network_mode: host  # host networking (needed for X11 and ROS 2 discovery)
+    restart: 'unless-stopped'

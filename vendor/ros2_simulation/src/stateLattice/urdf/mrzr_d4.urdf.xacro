@@ -1,0 +1,534 @@
+<?xml version="1.0"?>
+<!--
+  Polaris MRZR D4 (4-seat, diesel, 4x4) - detailed primitive-geometry model
+  ==========================================================================
+  Built only from boxes / cylinders (no CAD meshes).
+  Vehicle parameters (project parameter table):
+    r      Tire radius          0.318853 m
+    w_t    Tire width           0.22319 m
+    L      Wheelbase            2.04178 m
+    t_b    Track width          1.2 m      (placeholder)
+    δ_max  Max steering angle   20 deg
+  Not used by this model (planner-side quantities): h_g, s, a_lg, a_lr,
+  R_min, R_v_*. The suspension travel below is a simulation value.
+  The body is laid out relative to the axles, so it follows L and t_b:
+  front-end parts are placed from the front axle, rear-end parts from the
+  rear axle. Approximate values for things the table does not give:
+    Overall length      ~3.3 m
+    Overall height      ~1.86 m   (roll cage, excluding antenna)
+    Curb mass           ~1250 kg
+    Top speed           ~27 m/s   (~60 mph)
+    Suspension travel   +/-0.12 m per corner
+
+  Frames:
+    base_footprint : on the ground, below the rear axle center
+    base_link      : rear axle center at ride height (bicycle-model reference)
+    x forward, y left, z up
+
+  Kinematic tree (per corner):
+    base_link -> <corner>_suspension   (prismatic z, travel limits)
+              -> <front>_steer         (revolute z, steering limits, front only)
+              -> <corner>_wheel        (continuous y, speed / torque limits)
+  The two front steer joints are independent so the Gazebo AckermannSteering
+  plugin can set true Ackermann angles (inner wheel turning more).
+  steering_wheel_joint is cosmetic: it mimics front_left_steer_joint at
+  steering_ratio in RViz, and stays centered in Gazebo (no mimic support).
+  Steering limit: max_steer (δ_max = 20°) is the bicycle-model angle (a
+  virtual centre front wheel), so the tightest turn about the rear-axle
+  centre is r_min = L / tan(δ_max) = 5.61 m, the planner's R_min. With
+  Ackermann geometry the inner wheel turns further there (max_inner_steer
+  ≈ 22.2°, outer ≈ 18.2°), so the steer joints are limited to that.
+  The plugin's <steering_limit> caps the turn at R = L / sin(limit), so it
+  gets asin(tan(δ_max)) ≈ 21.3° to make that radius exactly r_min.
+
+  Gazebo drive (rear-wheel drive, front wheels roll freely):
+    /cmd_vel  (geometry_msgs/Twist: linear.x [m/s], angular.z [rad/s]) in
+    /odom     (nav_msgs/Odometry, odom -> base_footprint) out
+    /tf       (odom -> base_footprint) out
+  The topics are bridged to ROS by sim.launch.py.
+
+  Regenerate the plain URDF with:
+    xacro mrzr_d4.urdf.xacro > mrzr_d4.urdf
+-->
+<robot name="mrzr_d4" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ===================== Parameters ===================== -->
+  <xacro:property name="wheel_radius" value="0.318853"/>    <!-- r -->
+  <xacro:property name="wheel_width" value="0.22319"/>      <!-- w_t -->
+  <xacro:property name="wheel_mass" value="35.0"/>
+  <xacro:property name="wheelbase" value="2.04178"/>        <!-- L -->
+  <xacro:property name="track_width" value="1.2"/>          <!-- t_b (placeholder) -->
+  <xacro:property name="half_track" value="${track_width / 2}"/>
+  <!-- z offset of the ground in base_link frame -->
+  <xacro:property name="gz" value="${-wheel_radius}"/>
+
+  <xacro:property name="max_steer" value="${radians(20)}"/> <!-- δ_max, bicycle model -->
+  <!-- tightest turn about the rear-axle centre, and the inner front wheel's angle there -->
+  <xacro:property name="r_min" value="${wheelbase / tan(max_steer)}"/>
+  <xacro:property name="max_inner_steer" value="${atan(wheelbase / (r_min - half_track))}"/>
+  <xacro:property name="steer_rate" value="1.0"/>
+  <xacro:property name="steering_ratio" value="12.0"/>
+  <xacro:property name="top_speed" value="27.0"/>
+  <xacro:property name="max_wheel_speed" value="${top_speed / wheel_radius}"/>
+  <xacro:property name="max_wheel_torque" value="1500.0"/>
+  <xacro:property name="susp_travel" value="0.12"/>
+  <!-- Gazebo suspension spring [N/m]; ~1.6 Hz ride frequency per corner -->
+  <xacro:property name="susp_stiffness" value="25000.0"/>
+  <xacro:property name="susp_damping" value="3000.0"/>
+
+  <!-- Sprung mass (chassis + roll cage + steering wheel) and its CoM x -->
+  <xacro:property name="chassis_mass" value="960.0"/>
+  <xacro:property name="cage_mass" value="70.0"/>
+  <xacro:property name="sprung_mass" value="${chassis_mass + cage_mass + 2.0}"/>
+  <!-- Body layout anchors [m, base_link x]: front axle, B-pillar (behind the
+       front seats), C-pillar (behind the rear seats), rear seat row -->
+  <xacro:property name="fx" value="${wheelbase}"/>
+  <xacro:property name="b_x" value="0.48"/>
+  <xacro:property name="c_x" value="-0.40"/>
+  <xacro:property name="rear_seat_x" value="0.0"/>
+  <!-- Front cabin opening: from the rear tire to the steered front tire
+       (tire x half-extent at full steer, plus 0.04 m margin) -->
+  <xacro:property name="tire_sweep" value="${wheel_radius * cos(max_inner_steer) + wheel_width / 2 * sin(max_inner_steer) + 0.04}"/>
+  <xacro:property name="cabin_x0" value="${wheel_radius + 0.04}"/>
+  <xacro:property name="cabin_x1" value="${fx - tire_sweep}"/>
+  <xacro:property name="cabin_cx" value="${(cabin_x0 + cabin_x1) / 2}"/>
+  <xacro:property name="cabin_len" value="${cabin_x1 - cabin_x0}"/>
+  <!-- engine at the rear biases the CoM backward (46 % of L from the rear axle) -->
+  <xacro:property name="chassis_cg_x" value="${0.46 * wheelbase}"/>
+  <xacro:property name="cage_cg_x" value="${(c_x + fx - 0.72) / 2}"/>
+  <xacro:property name="sprung_cg_x" value="${(chassis_mass * chassis_cg_x + cage_mass * cage_cg_x) / (chassis_mass + cage_mass)}"/>
+  <!-- static load per corner [N]: front / rear split by CoM position -->
+  <xacro:property name="front_corner_load" value="${9.81 * sprung_mass * sprung_cg_x / wheelbase / 2}"/>
+  <xacro:property name="rear_corner_load" value="${9.81 * sprung_mass * (1 - sprung_cg_x / wheelbase) / 2}"/>
+
+  <xacro:property name="n_lugs" value="18"/>
+  <xacro:property name="cage_y" value="0.68"/>
+  <xacro:property name="cage_top" value="${gz + 1.855}"/>
+
+  <!-- ===================== Materials ===================== -->
+  <material name="od_green"><color rgba="0.29 0.33 0.22 1.0"/></material>
+  <material name="canvas"><color rgba="0.36 0.38 0.26 1.0"/></material>
+  <material name="black"><color rgba="0.06 0.06 0.06 1.0"/></material>
+  <material name="seat"><color rgba="0.13 0.13 0.12 1.0"/></material>
+  <material name="gunmetal"><color rgba="0.20 0.20 0.22 1.0"/></material>
+  <material name="steel"><color rgba="0.50 0.50 0.52 1.0"/></material>
+  <material name="chrome"><color rgba="0.82 0.82 0.85 1.0"/></material>
+  <material name="lamp"><color rgba="1.0 1.0 0.85 1.0"/></material>
+  <material name="tail_red"><color rgba="0.80 0.05 0.05 1.0"/></material>
+
+  <!-- ===================== Helper macros ===================== -->
+  <xacro:macro name="vbox" params="x y z sx sy sz mat r:=0 p:=0 yaw:=0">
+    <visual>
+      <origin xyz="${x} ${y} ${z}" rpy="${r} ${p} ${yaw}"/>
+      <geometry><box size="${sx} ${sy} ${sz}"/></geometry>
+      <material name="${mat}"/>
+    </visual>
+  </xacro:macro>
+
+  <xacro:macro name="vcyl" params="x y z rad length mat r:=0 p:=0 yaw:=0">
+    <visual>
+      <origin xyz="${x} ${y} ${z}" rpy="${r} ${p} ${yaw}"/>
+      <geometry><cylinder radius="${rad}" length="${length}"/></geometry>
+      <material name="${mat}"/>
+    </visual>
+  </xacro:macro>
+
+  <!-- Tube between (x1,z1) and (x2,z2) in the plane y = const -->
+  <xacro:macro name="tube" params="x1 z1 x2 z2 y rad:=0.025 mat:=black">
+    <xacro:vcyl x="${(x1 + x2) / 2}" y="${y}" z="${(z1 + z2) / 2}"
+                rad="${rad}" length="${sqrt((x2 - x1)**2 + (z2 - z1)**2)}"
+                mat="${mat}" p="${atan2(x2 - x1, z2 - z1)}"/>
+  </xacro:macro>
+
+  <!-- Tube along y from y1 to y2 at (x, z) -->
+  <xacro:macro name="ybar" params="x z y1 y2 rad:=0.025 mat:=black">
+    <xacro:vcyl x="${x}" y="${(y1 + y2) / 2}" z="${z}"
+                rad="${rad}" length="${fabs(y2 - y1)}" mat="${mat}" r="${pi / 2}"/>
+  </xacro:macro>
+
+  <xacro:macro name="box_inertial" params="m sx sy sz x:=0 y:=0 z:=0">
+    <inertial>
+      <origin xyz="${x} ${y} ${z}" rpy="0 0 0"/>
+      <mass value="${m}"/>
+      <inertia ixx="${m * (sy*sy + sz*sz) / 12}" ixy="0" ixz="0"
+               iyy="${m * (sx*sx + sz*sz) / 12}" iyz="0"
+               izz="${m * (sx*sx + sy*sy) / 12}"/>
+    </inertial>
+  </xacro:macro>
+
+  <!-- Tread blocks around the tire (recursive) -->
+  <xacro:macro name="tread_lugs" params="i">
+    <xacro:if value="${i &lt; n_lugs}">
+      <xacro:vbox x="${(wheel_radius + 0.005) * sin(2 * pi * i / n_lugs)}" y="0"
+                  z="${(wheel_radius + 0.005) * cos(2 * pi * i / n_lugs)}"
+                  sx="0.07" sy="${wheel_width - 0.02}" sz="0.03"
+                  mat="black" p="${2 * pi * i / n_lugs}"/>
+      <xacro:tread_lugs i="${i + 1}"/>
+    </xacro:if>
+  </xacro:macro>
+
+  <!-- Steering wheel rim segments (recursive), in the wheel's local xy plane -->
+  <xacro:macro name="sw_ring" params="i n:=12 rad:=0.18">
+    <xacro:if value="${i &lt; n}">
+      <xacro:vbox x="${rad * cos(2 * pi * i / n)}" y="${rad * sin(2 * pi * i / n)}" z="0"
+                  sx="${2 * pi * rad / n + 0.005}" sy="0.025" sz="0.025"
+                  mat="black" yaw="${2 * pi * i / n + pi / 2}"/>
+      <xacro:sw_ring i="${i + 1}" n="${n}" rad="${rad}"/>
+    </xacro:if>
+  </xacro:macro>
+
+  <!-- Seat: pedestal, cushion, reclined backrest, headrest -->
+  <!-- dz raises the seat (rear row sits on top of the engine housing) -->
+  <xacro:macro name="seat" params="x y dz:=0">
+    <xacro:vbox x="${x}" y="${y}" z="${gz + dz + 0.595}" sx="0.45" sy="0.45" sz="0.25" mat="gunmetal"/>
+    <xacro:vbox x="${x}" y="${y}" z="${gz + dz + 0.77}" sx="0.50" sy="0.48" sz="0.10" mat="seat"/>
+    <xacro:vbox x="${x - 0.26}" y="${y}" z="${gz + dz + 1.08}" sx="0.08" sy="0.48" sz="0.55" mat="seat" p="-0.18"/>
+    <xacro:vbox x="${x - 0.31}" y="${y}" z="${gz + dz + 1.43}" sx="0.08" sy="0.28" sz="0.15" mat="seat" p="-0.18"/>
+  </xacro:macro>
+
+  <!-- Coil-over shock upper body, fixed to the chassis, above the shock shaft -->
+  <xacro:macro name="shock_top" params="x reflect">
+    <xacro:vcyl x="${x}" y="${reflect * (half_track - 0.22)}" z="${gz + 0.66}" rad="0.035" length="0.26" mat="gunmetal"/>
+    <xacro:vcyl x="${x}" y="${reflect * (half_track - 0.22)}" z="${gz + 0.68}" rad="0.045" length="0.18" mat="steel"/>
+  </xacro:macro>
+
+  <!-- ===================== Wheel ===================== -->
+  <xacro:macro name="wheel_link" params="name reflect">
+    <link name="${name}">
+      <!-- tire -->
+      <xacro:vcyl x="0" y="0" z="0" rad="${wheel_radius}" length="${wheel_width}" mat="black" r="${pi / 2}"/>
+      <xacro:tread_lugs i="0"/>
+      <!-- rim, beadlock ring, hub -->
+      <xacro:vcyl x="0" y="0" z="0" rad="0.22" length="${wheel_width + 0.01}" mat="gunmetal" r="${pi / 2}"/>
+      <xacro:vcyl x="0" y="${reflect * (wheel_width / 2 + 0.005)}" z="0" rad="0.235" length="0.01" mat="steel" r="${pi / 2}"/>
+      <xacro:vcyl x="0" y="${reflect * (wheel_width / 2 + 0.01)}" z="0" rad="0.08" length="0.03" mat="steel" r="${pi / 2}"/>
+      <collision>
+        <origin xyz="0 0 0" rpy="${pi / 2} 0 0"/>
+        <geometry><cylinder radius="${wheel_radius}" length="${wheel_width}"/></geometry>
+      </collision>
+      <inertial>
+        <mass value="${wheel_mass}"/>
+        <inertia ixx="${wheel_mass * (3 * wheel_radius**2 + wheel_width**2) / 12}" ixy="0" ixz="0"
+                 iyy="${wheel_mass * wheel_radius**2 / 2}" iyz="0"
+                 izz="${wheel_mass * (3 * wheel_radius**2 + wheel_width**2) / 12}"/>
+      </inertial>
+    </link>
+  </xacro:macro>
+
+  <!-- ===================== Corner: suspension (+ steer) + wheel ===================== -->
+  <!-- Hub carrier / steering knuckle: sits just inboard of the tire -->
+  <xacro:macro name="hub_carrier" params="reflect">
+    <xacro:vbox x="0" y="${-reflect * 0.145}" z="0" sx="0.08" sy="0.04" sz="0.22" mat="gunmetal"/>
+  </xacro:macro>
+
+  <!-- Corner load [N] sets the Gazebo spring preload so the corner rests at q = 0 -->
+  <xacro:macro name="corner" params="prefix x reflect steer load">
+    <!-- Unsprung assembly: moves vertically with the wheel.
+         Everything here stays >= 0.18 m inboard of the wheel center so the
+         steered tire (solid primitive) never sweeps through it. -->
+    <link name="${prefix}_suspension">
+      <!-- shock shaft (slides into the shock body on the chassis) -->
+      <xacro:vcyl x="0" y="${-reflect * 0.22}" z="0.13" rad="0.015" length="0.38" mat="chrome"/>
+      <!-- lower A-arm (two links, inner pivots at 0.30 m, ball joint at 0.18 m) -->
+      <xacro:vbox x="0.075" y="${-reflect * 0.24}" z="-0.08" sx="0.192" sy="0.04" sz="0.04"
+                  mat="gunmetal" yaw="${atan2(reflect * 0.12, -0.15)}"/>
+      <xacro:vbox x="-0.075" y="${-reflect * 0.24}" z="-0.08" sx="0.192" sy="0.04" sz="0.04"
+                  mat="gunmetal" yaw="${atan2(reflect * 0.12, 0.15)}"/>
+      <!-- upper A-arm -->
+      <xacro:vbox x="0" y="${-reflect * 0.245}" z="0.06" sx="0.12" sy="0.11" sz="0.03" mat="gunmetal"/>
+      <!-- CV half-shaft to the differential -->
+      <xacro:vcyl x="0" y="${-reflect * 0.34}" z="0" rad="0.025" length="0.32" mat="steel" r="${pi / 2}"/>
+      <xacro:unless value="${steer}">
+        <xacro:hub_carrier reflect="${reflect}"/>
+      </xacro:unless>
+      <xacro:box_inertial m="15.0" sx="0.3" sy="0.4" sz="0.3" y="${-reflect * 0.2}"/>
+    </link>
+
+    <joint name="${prefix}_suspension_joint" type="prismatic">
+      <parent link="base_link"/>
+      <child link="${prefix}_suspension"/>
+      <origin xyz="${x} ${reflect * half_track} 0" rpy="0 0 0"/>
+      <axis xyz="0 0 1"/>
+      <!-- travel [m]; effort [N]; velocity [m/s] -->
+      <limit lower="${-susp_travel}" upper="${susp_travel}" effort="10000.0" velocity="2.0"/>
+      <dynamics damping="${susp_damping}" friction="50.0"/>
+    </joint>
+
+    <!-- URDF has no joint springs; Gazebo (sdformat) reads these.
+         springReference = -load/k so the static equilibrium is at q = 0. -->
+    <gazebo reference="${prefix}_suspension_joint">
+      <springStiffness>${susp_stiffness}</springStiffness>
+      <springReference>${-load / susp_stiffness}</springReference>
+    </gazebo>
+
+    <xacro:wheel_link name="${prefix}_wheel" reflect="${reflect}"/>
+
+    <xacro:if value="${steer}">
+      <link name="${prefix}_steer">
+        <!-- steering knuckle + tie-rod arm (steer with the wheel) -->
+        <xacro:hub_carrier reflect="${reflect}"/>
+        <xacro:vbox x="-0.10" y="${-reflect * 0.145}" z="0.02" sx="0.14" sy="0.03" sz="0.03" mat="steel"/>
+        <xacro:box_inertial m="5.0" sx="0.1" sy="0.1" sz="0.2"/>
+      </link>
+
+      <joint name="${prefix}_steer_joint" type="revolute">
+        <parent link="${prefix}_suspension"/>
+        <child link="${prefix}_steer"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <axis xyz="0 0 1"/>
+        <!-- steering angle [rad]; steering rate [rad/s] -->
+        <limit lower="${-max_inner_steer}" upper="${max_inner_steer}" effort="500.0" velocity="${steer_rate}"/>
+        <dynamics damping="5.0" friction="2.0"/>
+      </joint>
+    </xacro:if>
+
+    <joint name="${prefix}_wheel_joint" type="continuous">
+      <parent link="${prefix}_${'steer' if steer else 'suspension'}"/>
+      <child link="${prefix}_wheel"/>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <axis xyz="0 1 0"/>
+      <!-- torque [N*m]; wheel speed [rad/s] (top_speed / wheel_radius ~ 85 rad/s) -->
+      <limit effort="${max_wheel_torque}" velocity="${max_wheel_speed}"/>
+      <dynamics damping="0.5" friction="1.0"/>
+    </joint>
+  </xacro:macro>
+
+  <!-- ===================== Base frames ===================== -->
+  <link name="base_footprint"/>
+  <link name="base_link"/>
+
+  <joint name="base_footprint_to_base_link" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base_link"/>
+    <origin xyz="0 0 ${wheel_radius}" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ===================== Chassis / body (sprung mass) ===================== -->
+  <!-- All visuals below are expressed in base_link coordinates; gz = ground -->
+  <link name="chassis">
+    <!-- frame, skid plate, floor tub, rocker panels (between the axles) -->
+    <xacro:vbox x="${cabin_cx}" y="0" z="${gz + 0.29}" sx="${cabin_len}" sy="0.90" sz="0.02" mat="steel"/>
+    <xacro:vbox x="${cabin_cx}" y="0.34" z="${gz + 0.36}" sx="${cabin_len}" sy="0.08" sz="0.12" mat="black"/>
+    <xacro:vbox x="${cabin_cx}" y="-0.34" z="${gz + 0.36}" sx="${cabin_len}" sy="0.08" sz="0.12" mat="black"/>
+    <xacro:vbox x="${cabin_cx}" y="0" z="${gz + 0.45}" sx="${cabin_len}" sy="1.40" sz="0.04" mat="od_green"/>
+    <xacro:vbox x="${cabin_cx}" y="0.70" z="${gz + 0.56}" sx="${cabin_len}" sy="0.04" sz="0.22" mat="od_green"/>
+    <xacro:vbox x="${cabin_cx}" y="-0.70" z="${gz + 0.56}" sx="${cabin_len}" sy="0.04" sz="0.22" mat="od_green"/>
+
+    <!-- nose (narrow: leaves wheel wells for the steered tires), hood,
+         front fenders, firewall, dashboard - placed from the front axle -->
+    <xacro:vbox x="${fx - 0.03}" y="0" z="${gz + 0.75}" sx="0.78" sy="0.48" sz="0.40" mat="od_green"/>
+    <xacro:vbox x="${fx - 0.02}" y="0" z="${gz + 0.97}" sx="0.80" sy="1.30" sz="0.04" mat="od_green" p="0.10"/>
+    <xacro:vbox x="${fx}" y="${half_track + 0.01}" z="${gz + 0.86}" sx="0.80" sy="0.30" sz="0.03" mat="od_green"/>
+    <xacro:vbox x="${fx}" y="${-half_track - 0.01}" z="${gz + 0.86}" sx="0.80" sy="0.30" sz="0.03" mat="od_green"/>
+    <xacro:vbox x="${fx - 0.42}" y="0" z="${gz + 0.72}" sx="0.03" sy="1.30" sz="0.50" mat="black"/>
+    <xacro:vbox x="${fx - 0.50}" y="0" z="${gz + 0.99}" sx="0.25" sy="1.30" sz="0.22" mat="black"/>
+
+    <!-- grille, headlights, brush guard -->
+    <xacro:vbox x="${fx + 0.365}" y="0" z="${gz + 0.70}" sx="0.02" sy="0.26" sz="0.25" mat="black"/>
+    <xacro:vcyl x="${fx + 0.365}" y="0.17" z="${gz + 0.86}" rad="0.06" length="0.03" mat="lamp" p="${pi / 2}"/>
+    <xacro:vcyl x="${fx + 0.365}" y="-0.17" z="${gz + 0.86}" rad="0.06" length="0.03" mat="lamp" p="${pi / 2}"/>
+    <xacro:ybar x="${fx + 0.43}" z="${gz + 0.50}" y1="-0.60" y2="0.60" rad="0.035"/>
+    <xacro:ybar x="${fx + 0.40}" z="${gz + 0.95}" y1="-0.35" y2="0.35" rad="0.03"/>
+    <xacro:tube x1="${fx + 0.43}" z1="${gz + 0.50}" x2="${fx + 0.40}" z2="${gz + 0.95}" y="0.35" rad="0.03"/>
+    <xacro:tube x1="${fx + 0.43}" z1="${gz + 0.50}" x2="${fx + 0.40}" z2="${gz + 0.95}" y="-0.35" rad="0.03"/>
+    <xacro:vbox x="${fx + 0.39}" y="0.25" z="${gz + 0.72}" sx="0.08" sy="0.03" sz="0.03" mat="black"/>
+    <xacro:vbox x="${fx + 0.39}" y="-0.25" z="${gz + 0.72}" sx="0.08" sy="0.03" sz="0.03" mat="black"/>
+
+    <!-- mirrors on the A-pillars -->
+    <xacro:vbox x="${fx - 0.47}" y="0.73" z="${gz + 1.20}" sx="0.02" sy="0.12" sz="0.02" mat="black"/>
+    <xacro:vbox x="${fx - 0.47}" y="0.80" z="${gz + 1.20}" sx="0.04" sy="0.14" sz="0.10" mat="black"/>
+    <xacro:vbox x="${fx - 0.47}" y="-0.73" z="${gz + 1.20}" sx="0.02" sy="0.12" sz="0.02" mat="black"/>
+    <xacro:vbox x="${fx - 0.47}" y="-0.80" z="${gz + 1.20}" sx="0.04" sy="0.14" sz="0.10" mat="black"/>
+
+    <!-- cabin: center console, front seats (driver front-left), steering column;
+         rear seats sit raised on the engine housing over the rear axle -->
+    <xacro:vbox x="${fx - 1.12}" y="0" z="${gz + 0.62}" sx="0.50" sy="0.22" sz="0.30" mat="black"/>
+    <xacro:seat x="${fx - 1.17}" y="0.36"/>
+    <xacro:seat x="${fx - 1.17}" y="-0.36"/>
+    <xacro:seat x="${rear_seat_x}" y="0.36" dz="0.30"/>
+    <xacro:seat x="${rear_seat_x}" y="-0.36" dz="0.30"/>
+    <xacro:vcyl x="${fx - 0.61}" y="0.36" z="${gz + 1.105}" rad="0.025" length="0.30" mat="black" p="-1.05"/>
+
+    <!-- rear: engine / transmission housing, cargo bed (behind the C-pillar),
+         taillights, hitch, exhaust -->
+    <xacro:vbox x="0.0" y="0" z="${gz + 0.58}" sx="0.70" sy="0.70" sz="0.28" mat="gunmetal"/>
+    <xacro:vbox x="${c_x - 0.21}" y="0" z="${gz + 0.84}" sx="0.46" sy="1.30" sz="0.04" mat="od_green"/>
+    <xacro:vbox x="${c_x}" y="0" z="${gz + 0.96}" sx="0.04" sy="1.30" sz="0.24" mat="od_green"/>
+    <xacro:vbox x="${c_x - 0.21}" y="0.63" z="${gz + 0.96}" sx="0.42" sy="0.04" sz="0.24" mat="od_green"/>
+    <xacro:vbox x="${c_x - 0.21}" y="-0.63" z="${gz + 0.96}" sx="0.42" sy="0.04" sz="0.24" mat="od_green"/>
+    <xacro:vbox x="${c_x - 0.42}" y="0" z="${gz + 0.96}" sx="0.04" sy="1.30" sz="0.24" mat="od_green"/>
+    <xacro:vbox x="${c_x - 0.445}" y="0.55" z="${gz + 0.96}" sx="0.02" sy="0.10" sz="0.06" mat="tail_red"/>
+    <xacro:vbox x="${c_x - 0.445}" y="-0.55" z="${gz + 0.96}" sx="0.02" sy="0.10" sz="0.06" mat="tail_red"/>
+    <xacro:vbox x="${c_x - 0.41}" y="0" z="${gz + 0.45}" sx="0.12" sy="0.06" sz="0.06" mat="black"/>
+    <xacro:vcyl x="${c_x - 0.05}" y="-0.28" z="${gz + 0.48}" rad="0.06" length="0.30" mat="steel" p="${pi / 2}"/>
+
+    <!-- drivetrain: front / rear differentials, driveshaft -->
+    <xacro:vbox x="${fx}" y="0" z="0" sx="0.25" sy="0.30" sz="0.22" mat="gunmetal"/>
+    <xacro:vbox x="0.0" y="0" z="0" sx="0.25" sy="0.30" sz="0.22" mat="gunmetal"/>
+    <xacro:vcyl x="${fx / 2}" y="0" z="${gz + 0.36}" rad="0.035" length="${fx - 0.24}" mat="steel" p="${pi / 2}"/>
+
+    <!-- coil-over shock bodies -->
+    <xacro:shock_top x="${fx}" reflect="1"/>
+    <xacro:shock_top x="${fx}" reflect="-1"/>
+    <xacro:shock_top x="0" reflect="1"/>
+    <xacro:shock_top x="0" reflect="-1"/>
+
+    <!-- Simplified collision. Shaped so no box touches a wheel over the full
+         steering and suspension (+/-0.12 m) range: cabin between the tires
+         (cabin_x0..cabin_x1), narrow nose / engine between the wheels,
+         hood and bed above the fully compressed tire top. -->
+    <collision>  <!-- cabin -->
+      <origin xyz="${cabin_cx} 0 ${gz + 0.55}" rpy="0 0 0"/>
+      <geometry><box size="${cabin_len} 1.40 0.50"/></geometry>
+    </collision>
+    <collision>  <!-- nose, between steered front wheels -->
+      <origin xyz="${fx} 0 ${gz + 0.60}" rpy="0 0 0"/>
+      <geometry><box size="0.80 0.50 0.40"/></geometry>
+    </collision>
+    <collision>  <!-- hood / dash, above the front wheels -->
+      <origin xyz="${fx - 0.10} 0 ${gz + 0.94}" rpy="0 0 0"/>
+      <geometry><box size="1.00 1.30 0.22"/></geometry>
+    </collision>
+    <collision>  <!-- engine, between rear wheels -->
+      <origin xyz="0.0 0 ${gz + 0.58}" rpy="0 0 0"/>
+      <geometry><box size="0.80 ${2 * half_track - wheel_width - 0.06} 0.30"/></geometry>
+    </collision>
+    <collision>  <!-- cargo bed, behind the rear wheels -->
+      <origin xyz="${c_x - 0.21} 0 ${gz + 0.95}" rpy="0 0 0"/>
+      <geometry><box size="0.46 1.30 0.24"/></geometry>
+    </collision>
+
+    <xacro:box_inertial m="${chassis_mass}" sx="3.30" sy="1.40" sz="0.70" x="${chassis_cg_x}" z="${gz + 0.62}"/>
+  </link>
+
+  <joint name="base_link_to_chassis" type="fixed">
+    <parent link="base_link"/>
+    <child link="chassis"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ===================== Roll cage ===================== -->
+  <link name="roll_cage">
+    <!-- pillar tops: A (front, from the front axle), C (rear) -->
+    <xacro:property name="a_top" value="${fx - 0.72}"/>
+    <xacro:property name="c_top" value="${c_x + 0.10}"/>
+    <!-- A, B, C pillars (both sides) -->
+    <xacro:tube x1="${fx - 0.39}" z1="${gz + 0.98}" x2="${a_top}" z2="${cage_top}" y="${cage_y}"/>
+    <xacro:tube x1="${fx - 0.39}" z1="${gz + 0.98}" x2="${a_top}" z2="${cage_top}" y="${-cage_y}"/>
+    <xacro:tube x1="${b_x}" z1="${gz + 0.67}" x2="${b_x}" z2="${cage_top}" y="${cage_y}"/>
+    <xacro:tube x1="${b_x}" z1="${gz + 0.67}" x2="${b_x}" z2="${cage_top}" y="${-cage_y}"/>
+    <xacro:tube x1="${c_x}" z1="${gz + 0.84}" x2="${c_top}" z2="${cage_top}" y="${cage_y}"/>
+    <xacro:tube x1="${c_x}" z1="${gz + 0.84}" x2="${c_top}" z2="${cage_top}" y="${-cage_y}"/>
+    <!-- top side rails -->
+    <xacro:tube x1="${c_top}" z1="${cage_top}" x2="${a_top}" z2="${cage_top}" y="${cage_y}"/>
+    <xacro:tube x1="${c_top}" z1="${cage_top}" x2="${a_top}" z2="${cage_top}" y="${-cage_y}"/>
+    <!-- hip bars -->
+    <xacro:tube x1="${c_x + 0.02}" z1="${gz + 1.00}" x2="${b_x}" z2="${gz + 1.00}" y="${cage_y}" rad="0.02"/>
+    <xacro:tube x1="${c_x + 0.02}" z1="${gz + 1.00}" x2="${b_x}" z2="${gz + 1.00}" y="${-cage_y}" rad="0.02"/>
+    <xacro:tube x1="${b_x}" z1="${gz + 1.00}" x2="${fx - 0.40}" z2="${gz + 1.00}" y="${cage_y}" rad="0.02"/>
+    <xacro:tube x1="${b_x}" z1="${gz + 1.00}" x2="${fx - 0.40}" z2="${gz + 1.00}" y="${-cage_y}" rad="0.02"/>
+    <!-- cross bars -->
+    <xacro:ybar x="${a_top}" z="${cage_top}" y1="${-cage_y}" y2="${cage_y}"/>
+    <xacro:ybar x="${b_x}" z="${cage_top}" y1="${-cage_y}" y2="${cage_y}"/>
+    <xacro:ybar x="${c_top}" z="${cage_top}" y1="${-cage_y}" y2="${cage_y}"/>
+    <xacro:ybar x="${c_x + 0.04}" z="${gz + 1.05}" y1="${-cage_y}" y2="${cage_y}"/>
+    <!-- canvas roof -->
+    <xacro:vbox x="${(c_top + a_top) / 2}" y="0" z="${cage_top + 0.03}" sx="${a_top - c_top + 0.02}" sy="1.36" sz="0.015" mat="canvas"/>
+    <!-- LED light bar -->
+    <xacro:vbox x="${a_top + 0.02}" y="0" z="${cage_top + 0.06}" sx="0.07" sy="0.90" sz="0.07" mat="black"/>
+    <xacro:vbox x="${a_top + 0.06}" y="0" z="${cage_top + 0.06}" sx="0.01" sy="0.85" sz="0.04" mat="lamp"/>
+    <!-- antenna (rear right) -->
+    <xacro:vcyl x="${c_top + 0.02}" y="${-cage_y}" z="${cage_top + 0.06}" rad="0.03" length="0.06" mat="black"/>
+    <xacro:vcyl x="${c_top + 0.02}" y="${-cage_y}" z="${cage_top + 0.39}" rad="0.005" length="0.60" mat="black"/>
+
+    <collision>
+      <origin xyz="${(c_top + a_top) / 2} 0 ${cage_top + 0.01}" rpy="0 0 0"/>
+      <geometry><box size="${a_top - c_top + 0.05} 1.40 0.06"/></geometry>
+    </collision>
+    <xacro:box_inertial m="${cage_mass}" sx="${a_top - c_x}" sy="1.40" sz="1.20" x="${cage_cg_x}" z="${gz + 1.40}"/>
+  </link>
+
+  <joint name="chassis_to_roll_cage" type="fixed">
+    <parent link="chassis"/>
+    <child link="roll_cage"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ===================== Steering wheel (master steering input) ===================== -->
+  <link name="steering_wheel">
+    <xacro:sw_ring i="0"/>
+    <!-- three spokes: left, right, bottom -->
+    <xacro:vbox x="0" y="0.09" z="0" sx="0.03" sy="0.18" sz="0.015" mat="black"/>
+    <xacro:vbox x="0" y="-0.09" z="0" sx="0.03" sy="0.18" sz="0.015" mat="black"/>
+    <xacro:vbox x="-0.09" y="0" z="0" sx="0.18" sy="0.03" sz="0.015" mat="black"/>
+    <xacro:vcyl x="0" y="0" z="0" rad="0.04" length="0.04" mat="gunmetal"/>
+    <xacro:box_inertial m="2.0" sx="0.36" sy="0.36" sz="0.04"/>
+  </link>
+
+  <joint name="steering_wheel_joint" type="revolute">
+    <parent link="chassis"/>
+    <child link="steering_wheel"/>
+    <!-- wheel plane tilted toward the driver (local z points at the driver) -->
+    <origin xyz="${fx - 0.74} 0.36 ${gz + 1.18}" rpy="0 -1.05 0"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="${-max_inner_steer * steering_ratio}" upper="${max_inner_steer * steering_ratio}"
+           effort="50.0" velocity="${steer_rate * steering_ratio}"/>
+    <dynamics damping="1.0"/>
+    <mimic joint="front_left_steer_joint" multiplier="${steering_ratio}" offset="0"/>
+  </joint>
+
+  <!-- Gazebo's physics engine (dartsim) ignores mimic, so in simulation the
+       steering wheel would swing freely; a spring holds it centered there.
+       RViz (joint_state_publisher) still applies the mimic. -->
+  <gazebo reference="steering_wheel_joint">
+    <springStiffness>20.0</springStiffness>
+    <springReference>0</springReference>
+  </gazebo>
+
+  <!-- ===================== Gazebo ===================== -->
+  <!-- Publish all joint positions on /joint_states (bridged to ROS by sim.launch.py) -->
+  <gazebo>
+    <plugin filename="gz-sim-joint-state-publisher-system"
+            name="gz::sim::systems::JointStatePublisher">
+      <topic>/joint_states</topic>
+    </plugin>
+  </gazebo>
+
+  <!-- Ackermann drive: /cmd_vel in, /odom + /tf (odom -> base_footprint) out.
+       Rear wheels are driven; the front ones only steer and roll (all four
+       at one speed would make the steered front tires slip). -->
+  <gazebo>
+    <plugin filename="gz-sim-ackermann-steering-system"
+            name="gz::sim::systems::AckermannSteering">
+      <left_joint>rear_left_wheel_joint</left_joint>
+      <right_joint>rear_right_wheel_joint</right_joint>
+      <left_steering_joint>front_left_steer_joint</left_steering_joint>
+      <right_steering_joint>front_right_steer_joint</right_steering_joint>
+      <!-- steer pivots are at the wheel centers, so kingpin width = track -->
+      <kingpin_width>${track_width}</kingpin_width>
+      <wheel_separation>${track_width}</wheel_separation>
+      <wheel_base>${wheelbase}</wheel_base>
+      <wheel_radius>${wheel_radius}</wheel_radius>
+      <!-- caps the turn at L / sin(limit) = r_min (see the header) -->
+      <steering_limit>${asin(tan(max_steer))}</steering_limit>
+      <!-- linear speed [m/s] and acceleration [m/s^2]; accel is a placeholder -->
+      <min_velocity>-5.0</min_velocity>
+      <max_velocity>${top_speed}</max_velocity>
+      <min_acceleration>-3.0</min_acceleration>
+      <max_acceleration>3.0</max_acceleration>
+      <topic>/cmd_vel</topic>
+      <odom_topic>/odom</odom_topic>
+      <tf_topic>/tf</tf_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_footprint</child_frame_id>
+      <odom_publish_frequency>50</odom_publish_frequency>
+    </plugin>
+  </gazebo>
+
+  <!-- ===================== Corners ===================== -->
+  <xacro:corner prefix="front_left" x="${wheelbase}" reflect="1" steer="true" load="${front_corner_load}"/>
+  <xacro:corner prefix="front_right" x="${wheelbase}" reflect="-1" steer="true" load="${front_corner_load}"/>
+  <xacro:corner prefix="rear_left" x="0" reflect="1" steer="false" load="${rear_corner_load}"/>
+  <xacro:corner prefix="rear_right" x="0" reflect="-1" steer="false" load="${rear_corner_load}"/>
+
+</robot>

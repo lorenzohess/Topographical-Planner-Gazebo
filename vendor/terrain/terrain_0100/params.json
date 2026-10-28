@@ -1,0 +1,90 @@
+{
+  "terrain_id": 100,
+  "config": "MRZR",
+  "tier": "hard",
+  "seed": 10700,
+  "res": 1000,
+  "scale_map": 0.1,
+  "headings_deg": [
+    0,
+    30,
+    60,
+    90,
+    150,
+    180
+  ],
+  "L": 600.0,
+  "gamma": 1.5,
+  "n_max": 10,
+  "size": 586.0,
+  "D1": 2.51,
+  "D2": 2.78,
+  "D3": 2.89,
+  "G1": 1e-06,
+  "G2": 8e-08,
+  "G3": 1e-08,
+  "M1": 311,
+  "M2": 312,
+  "M3": 373,
+  "layer_2_scale": 0.7,
+  "blur_sigma": 3.2,
+  "terrain_size_m": "99.9 x 99.9",
+  "disable_rocks": false,
+  "n_rocks_req": 391,
+  "max_slope_deg": 11.0,
+  "min_spacing_m": 0.0,
+  "rock_scale_min": 8.7,
+  "rock_scale_max": 10.8,
+  "rock_min_radius": 0.0,
+  "rock_max_radius": 10.0,
+  "n_rocks_placed": 391,
+  "rock_bump_max_m": 1.2931396961212158,
+  "rocky_z_min": 0.0,
+  "rocky_z_max": 1.6387598514556885,
+  "heading_stats": {
+    "0": {
+      "pass_rate": 96.1,
+      "coverage_pct": 100.0,
+      "num_evaluated": 1000000,
+      "num_passable": 961375,
+      "num_failed": 38625
+    },
+    "30": {
+      "pass_rate": 95.8,
+      "coverage_pct": 100.0,
+      "num_evaluated": 1000000,
+      "num_passable": 957890,
+      "num_failed": 42110
+    },
+    "60": {
+      "pass_rate": 95.8,
+      "coverage_pct": 100.0,
+      "num_evaluated": 1000000,
+      "num_passable": 958142,
+      "num_failed": 41858
+    },
+    "90": {
+      "pass_rate": 96.2,
+      "coverage_pct": 100.0,
+      "num_evaluated": 1000000,
+      "num_passable": 961755,
+      "num_failed": 38245
+    },
+    "150": {
+      "pass_rate": 95.9,
+      "coverage_pct": 100.0,
+      "num_evaluated": 1000000,
+      "num_passable": 958530,
+      "num_failed": 41470
+    },
+    "180": {
+      "pass_rate": 96.2,
+      "coverage_pct": 100.0,
+      "num_evaluated": 1000000,
+      "num_passable": 961518,
+      "num_failed": 38482
+    }
+  },
+  "pass_rate": 96.0,
+  "coverage_pct": 100.0
+}

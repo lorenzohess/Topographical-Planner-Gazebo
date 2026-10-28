@@ -1,0 +1,54 @@
+{
+ "params": {
+  "name": "terrain_0100",
+  "source": "/ros_ws/terrain/terrain/terrain_0100",
+  "prmm": "/ros_ws/terrain/prmm/terrain_0100",
+  "size": [
+   102.4,
+   102.4
+  ],
+  "origin": [
+   0.0,
+   0.0
+  ],
+  "cell_m": 0.1,
+  "data_extent_m": [
+   99.9,
+   99.9
+  ],
+  "pad_cells": 25,
+  "friction": 0.9,
+  "texture_size": 2048,
+  "source_params": {
+   "terrain_id": 100,
+   "config": "MRZR",
+   "tier": "hard",
+   "seed": 10700,
+   "max_slope_deg": 11.0,
+   "n_rocks_placed": 391,
+   "terrain_size_m": "99.9 x 99.9"
+  }
+ },
+ "grid": {
+  "pixels": 1025,
+  "cell_x": 0.1,
+  "cell_y": 0.1,
+  "row0": "+y (north)",
+  "col0": "x = 0 (west)",
+  "height_min": 0.0,
+  "height_max": 1.6387598514556885
+ },
+ "prmm_coverage_pct": {
+  "pass_all_headings_pct": 80.05,
+  "heading_dependent_pct": 15.27,
+  "fail_all_headings_pct": 4.68
+ },
+ "prmm_headings": [
+  0,
+  30,
+  60,
+  90,
+  150,
+  180
+ ]
+}

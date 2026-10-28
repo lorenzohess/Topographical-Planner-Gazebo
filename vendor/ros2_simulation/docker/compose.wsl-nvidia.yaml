@@ -1,0 +1,26 @@
+# Add-on for Windows + WSL2 with an NVIDIA GPU: CUDA (nvidia-smi) and GPU
+# rendering for Gazebo / RViz through WSLg. Requires the NVIDIA Windows
+# driver and the NVIDIA Container Toolkit in Docker.
+#
+#   cd docker
+#   docker compose -f compose.yaml -f compose.wsl-nvidia.yaml up -d --build
+services:
+  rbe550:
+    devices:
+      - /dev/dxg:/dev/dxg  # WSL2 GPU bridge (OpenGL via Mesa d3d12)
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]  # CUDA / nvidia-smi
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - LD_LIBRARY_PATH=/usr/lib/wsl/lib
+      - GALLIUM_DRIVER=d3d12                     # force the Mesa GPU path (otherwise llvmpipe CPU)
+      - MESA_D3D12_DEFAULT_ADAPTER_NAME=NVIDIA  # render on the NVIDIA GPU, not the iGPU
+    volumes:
+      - /usr/lib/wsl:/usr/lib/wsl:ro   # WSL2 GPU driver libraries (libd3d12, libdxcore)
+      - /mnt/wslg:/mnt/wslg            # WSLg display server
