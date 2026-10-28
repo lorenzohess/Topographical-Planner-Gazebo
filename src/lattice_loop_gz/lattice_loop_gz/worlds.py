@@ -1,0 +1,91 @@
+"""World files for the loop: run copies of terrain worlds, a flat test world, spawn height."""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+
+import numpy as np
+
+
+def world_name(sdf_path: str) -> str:
+    m = re.search(r'<world\s+name\s*=\s*"([^"]+)"', open(sdf_path).read())
+    if not m:
+        raise ValueError(f'no <world name=...> in {sdf_path}')
+    return m.group(1)
+
+
+def loop_copy(sdf_path: str, real_time_factor: float = 0.0, sensors: bool = False) -> str:
+    """Copy of a world next to it (relative URIs keep working), for lock-stepped runs:
+    real_time_factor 0 (no wall-clock throttling of the steps), and without the Sensors and IMU
+    systems when `sensors` is false (the MRZR has no sensors; the Sensors system starts a
+    renderer). Returns the copy's path. The world name is unchanged."""
+    text = open(sdf_path).read()
+    text = re.sub(r'<real_time_factor>[^<]*</real_time_factor>',
+                  f'<real_time_factor>{real_time_factor:g}</real_time_factor>', text)
+    if not sensors:
+        text = re.sub(r'\s*<plugin filename="gz-sim-sensors-system".*?</plugin>', '', text, flags=re.S)
+        text = re.sub(r'\s*<plugin filename="gz-sim-imu-system"[^>]*/>', '', text)
+    out = sdf_path[:-4] + '_loop.sdf'
+    with open(out, 'w') as f:
+        f.write(text)
+    return out
+
+
+def flat_world(path: str, mu: float, name: str = 'flat', real_time_factor: float = 0.0) -> str:
+    """A flat ground plane with friction mu, the terrain worlds' physics (1 ms, dartsim)."""
+    sdf = f'''<?xml version="1.0"?>
+<sdf version="1.9">
+  <world name="{name}">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>{real_time_factor:g}</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <gravity>0 0 -9.81</gravity>
+    <light type="directional" name="sun">
+      <pose>0 0 100 0 0 0</pose>
+      <direction>-0.5 0.3 -0.8</direction>
+    </light>
+    <model name="ground">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>2000 2000</size></plane></geometry>
+          <surface><friction><ode><mu>{mu:g}</mu><mu2>{mu:g}</mu2></ode></friction></surface>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>2000 2000</size></plane></geometry>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>
+'''
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, 'w') as f:
+        f.write(sdf)
+    return path
+
+
+def terrain_height(sdf_path: str, x: float, y: float, reach_m: float = 2.0):
+    """Highest ground within reach_m of (x, y) from the world's heights.npy (as stateLattice's
+    spawn.launch.py), or None for worlds without one."""
+    folder = os.path.dirname(sdf_path)
+    hpath, mpath = os.path.join(folder, 'heights.npy'), os.path.join(folder, 'metadata.json')
+    if not (os.path.exists(hpath) and os.path.exists(mpath)):
+        return None
+    z = np.load(hpath)
+    params = json.load(open(mpath))['params']
+    sx, sy = params['size']
+    x0, y0 = params.get('origin', [-sx / 2, -sy / 2])
+    n = z.shape[0]
+    col = int(round((x - x0) / sx * (n - 1)))
+    row = int(round((y0 + sy - y) / sy * (n - 1)))
+    if not (0 <= col < n and 0 <= row < n):
+        return None
+    r = int(np.ceil(reach_m / (sx / (n - 1))))
+    return float(z[max(row - r, 0):row + r + 1, max(col - r, 0):col + r + 1].max())

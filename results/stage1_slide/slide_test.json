@@ -1,0 +1,671 @@
+{
+ "noslip_mu07_R10": {
+  "label": "ground 0.7, tire 1.0, no slip",
+  "radius_at_low_speed_m": 10.0,
+  "grip_a_lat_max_mps2": 6.265,
+  "grip_v_max_mps": 7.944,
+  "slide_v_first_mps": 8.862,
+  "slide_a_lat_mean_mps2": 7.15,
+  "slide_a_lat_over_g": 0.729,
+  "mu_g_mps2": 6.867,
+  "v_slide_expected_mps": 8.287,
+  "max_abs_roll_deg": 7.1,
+  "bins": [
+   {
+    "v_cmd": 3.0,
+    "v": 3.091,
+    "R": 10.0,
+    "a_lat": 0.956,
+    "beta_deg": -0.02,
+    "roll_deg": 0.0
+   },
+   {
+    "v_cmd": 3.5,
+    "v": 3.464,
+    "R": 10.0,
+    "a_lat": 1.2,
+    "beta_deg": -0.02,
+    "roll_deg": 0.0
+   },
+   {
+    "v_cmd": 4.0,
+    "v": 3.959,
+    "R": 10.0,
+    "a_lat": 1.567,
+    "beta_deg": -0.02,
+    "roll_deg": 0.0
+   },
+   {
+    "v_cmd": 4.5,
+    "v": 4.452,
+    "R": 10.0,
+    "a_lat": 1.982,
+    "beta_deg": -0.03,
+    "roll_deg": 0.17
+   },
+   {
+    "v_cmd": 5.0,
+    "v": 4.948,
+    "R": 10.0,
+    "a_lat": 2.449,
+    "beta_deg": -0.04,
+    "roll_deg": 0.83
+   },
+   {
+    "v_cmd": 5.5,
+    "v": 5.446,
+    "R": 10.0,
+    "a_lat": 2.965,
+    "beta_deg": -0.04,
+    "roll_deg": 1.63
+   },
+   {
+    "v_cmd": 6.0,
+    "v": 5.943,
+    "R": 10.001,
+    "a_lat": 3.532,
+    "beta_deg": -0.04,
+    "roll_deg": 2.52
+   },
+   {
+    "v_cmd": 6.5,
+    "v": 6.441,
+    "R": 10.002,
+    "a_lat": 4.148,
+    "beta_deg": -0.05,
+    "roll_deg": 3.5
+   },
+   {
+    "v_cmd": 7.0,
+    "v": 6.94,
+    "R": 10.003,
+    "a_lat": 4.815,
+    "beta_deg": -0.05,
+    "roll_deg": 4.57
+   },
+   {
+    "v_cmd": 7.5,
+    "v": 7.44,
+    "R": 10.021,
+    "a_lat": 5.523,
+    "beta_deg": -0.05,
+    "roll_deg": 5.72
+   },
+   {
+    "v_cmd": 8.0,
+    "v": 7.944,
+    "R": 10.072,
+    "a_lat": 6.265,
+    "beta_deg": -0.89,
+    "roll_deg": 6.78
+   },
+   {
+    "v_cmd": 8.5,
+    "v": 8.862,
+    "R": 10.604,
+    "a_lat": 7.406,
+    "beta_deg": -15.8,
+    "roll_deg": 7.06
+   },
+   {
+    "v_cmd": 9.0,
+    "v": 10.14,
+    "R": 14.353,
+    "a_lat": 7.163,
+    "beta_deg": -29.29,
+    "roll_deg": 6.98
+   },
+   {
+    "v_cmd": 9.5,
+    "v": 10.587,
+    "R": 15.777,
+    "a_lat": 7.104,
+    "beta_deg": -28.6,
+    "roll_deg": 6.97
+   },
+   {
+    "v_cmd": 10.0,
+    "v": 11.066,
+    "R": 17.292,
+    "a_lat": 7.081,
+    "beta_deg": -28.24,
+    "roll_deg": 6.97
+   },
+   {
+    "v_cmd": 10.5,
+    "v": 11.549,
+    "R": 18.888,
+    "a_lat": 7.061,
+    "beta_deg": -27.93,
+    "roll_deg": 6.97
+   },
+   {
+    "v_cmd": 11.0,
+    "v": 11.991,
+    "R": 20.296,
+    "a_lat": 7.085,
+    "beta_deg": -27.88,
+    "roll_deg": 6.96
+   }
+  ],
+  "radius_cmd_m": 10.0,
+  "mu": 0.7,
+  "ramp_mps2": 0.1
+ },
+ "minrule_ground07_wheel05": {
+  "label": "ground 0.7, tire 0.5, no slip",
+  "radius_at_low_speed_m": 10.0,
+  "grip_a_lat_max_mps2": 4.836,
+  "grip_v_max_mps": 6.954,
+  "slide_v_first_mps": 8.064,
+  "slide_a_lat_mean_mps2": 5.28,
+  "slide_a_lat_over_g": 0.538,
+  "mu_g_mps2": 6.867,
+  "v_slide_expected_mps": 8.287,
+  "max_abs_roll_deg": 4.77,
+  "bins": [
+   {
+    "v_cmd": 3.0,
+    "v": 3.09,
+    "R": 10.0,
+    "a_lat": 0.955,
+    "beta_deg": -0.02,
+    "roll_deg": 0.0
+   },
+   {
+    "v_cmd": 3.5,
+    "v": 3.459,
+    "R": 10.0,
+    "a_lat": 1.197,
+    "beta_deg": -0.02,
+    "roll_deg": 0.0
+   },
+   {
+    "v_cmd": 4.0,
+    "v": 3.953,
+    "R": 10.0,
+    "a_lat": 1.562,
+    "beta_deg": -0.02,
+    "roll_deg": 0.0
+   },
+   {
+    "v_cmd": 4.5,
+    "v": 4.448,
+    "R": 10.0,
+    "a_lat": 1.979,
+    "beta_deg": -0.03,
+    "roll_deg": 0.17
+   },
+   {
+    "v_cmd": 5.0,
+    "v": 4.948,
+    "R": 10.0,
+    "a_lat": 2.448,
+    "beta_deg": -0.04,
+    "roll_deg": 0.88
+   },
+   {
+    "v_cmd": 5.5,
+    "v": 5.446,
+    "R": 10.0,
+    "a_lat": 2.965,
+    "beta_deg": -0.04,
+    "roll_deg": 1.72
+   },
+   {
+    "v_cmd": 6.0,
+    "v": 5.943,
+    "R": 9.993,
+    "a_lat": 3.534,
+    "beta_deg": -0.06,
+    "roll_deg": 2.67
+   },
+   {
+    "v_cmd": 6.5,
+    "v": 6.44,
+    "R": 9.953,
+    "a_lat": 4.167,
+    "beta_deg": -0.11,
+    "roll_deg": 3.75
+   },
+   {
+    "v_cmd": 7.0,
+    "v": 6.954,
+    "R": 10.0,
+    "a_lat": 4.836,
+    "beta_deg": -2.7,
+    "roll_deg": 4.59
+   },
+   {
+    "v_cmd": 7.5,
+    "v": 8.064,
+    "R": 11.347,
+    "a_lat": 5.73,
+    "beta_deg": -21.93,
+    "roll_deg": 4.74
+   },
+   {
+    "v_cmd": 8.0,
+    "v": 8.872,
+    "R": 15.126,
+    "a_lat": 5.204,
+    "beta_deg": -28.14,
+    "roll_deg": 4.71
+   },
+   {
+    "v_cmd": 8.5,
+    "v": 9.357,
+    "R": 16.701,
+    "a_lat": 5.243,
+    "beta_deg": -27.76,
+    "roll_deg": 4.71
+   },
+   {
+    "v_cmd": 9.0,
+    "v": 9.84,
+    "R": 18.52,
+    "a_lat": 5.228,
+    "beta_deg": -27.4,
+    "roll_deg": 4.71
+   },
+   {
+    "v_cmd": 9.5,
+    "v": 10.326,
+    "R": 20.45,
+    "a_lat": 5.214,
+    "beta_deg": -27.1,
+    "roll_deg": 4.71
+   },
+   {
+    "v_cmd": 10.0,
+    "v": 10.814,
+    "R": 22.484,
+    "a_lat": 5.201,
+    "beta_deg": -26.82,
+    "roll_deg": 4.71
+   },
+   {
+    "v_cmd": 10.5,
+    "v": 11.304,
+    "R": 24.622,
+    "a_lat": 5.189,
+    "beta_deg": -26.58,
+    "roll_deg": 4.71
+   },
+   {
+    "v_cmd": 11.0,
+    "v": 11.754,
+    "R": 26.43,
+    "a_lat": 5.227,
+    "beta_deg": -26.62,
+    "roll_deg": 4.71
+   }
+  ],
+  "radius_cmd_m": 10.0,
+  "mu": 0.7,
+  "ramp_mps2": 0.1
+ },
+ "slip_mu07_R10": {
+  "label": "ground 0.7, WheelSlip",
+  "radius_at_low_speed_m": 10.045,
+  "grip_a_lat_max_mps2": 4.177,
+  "grip_v_max_mps": 6.362,
+  "slide_v_first_mps": 6.845,
+  "slide_a_lat_mean_mps2": 5.833,
+  "slide_a_lat_over_g": 0.595,
+  "mu_g_mps2": 6.867,
+  "v_slide_expected_mps": 8.305,
+  "max_abs_roll_deg": 6.73,
+  "bins": [
+   {
+    "v_cmd": 3.0,
+    "v": 3.082,
+    "R": 10.045,
+    "a_lat": 0.946,
+    "beta_deg": -0.77,
+    "roll_deg": 0.01
+   },
+   {
+    "v_cmd": 3.5,
+    "v": 3.452,
+    "R": 10.219,
+    "a_lat": 1.166,
+    "beta_deg": -0.74,
+    "roll_deg": 0.01
+   },
+   {
+    "v_cmd": 4.0,
+    "v": 3.945,
+    "R": 10.364,
+    "a_lat": 1.502,
+    "beta_deg": -0.84,
+    "roll_deg": 0.01
+   },
+   {
+    "v_cmd": 4.5,
+    "v": 4.431,
+    "R": 10.076,
+    "a_lat": 1.949,
+    "beta_deg": -1.62,
+    "roll_deg": 0.17
+   },
+   {
+    "v_cmd": 5.0,
+    "v": 4.92,
+    "R": 9.914,
+    "a_lat": 2.442,
+    "beta_deg": -2.3,
+    "roll_deg": 0.97
+   },
+   {
+    "v_cmd": 5.5,
+    "v": 5.408,
+    "R": 9.83,
+    "a_lat": 2.975,
+    "beta_deg": -2.89,
+    "roll_deg": 1.88
+   },
+   {
+    "v_cmd": 6.0,
+    "v": 5.883,
+    "R": 9.645,
+    "a_lat": 3.589,
+    "beta_deg": -3.68,
+    "roll_deg": 2.9
+   },
+   {
+    "v_cmd": 6.5,
+    "v": 6.362,
+    "R": 9.69,
+    "a_lat": 4.177,
+    "beta_deg": -4.31,
+    "roll_deg": 3.92
+   },
+   {
+    "v_cmd": 7.0,
+    "v": 6.845,
+    "R": 10.069,
+    "a_lat": 4.654,
+    "beta_deg": -5.17,
+    "roll_deg": 4.7
+   },
+   {
+    "v_cmd": 7.5,
+    "v": 7.308,
+    "R": 10.13,
+    "a_lat": 5.273,
+    "beta_deg": -6.88,
+    "roll_deg": 5.52
+   },
+   {
+    "v_cmd": 8.0,
+    "v": 7.764,
+    "R": 10.319,
+    "a_lat": 5.842,
+    "beta_deg": -8.5,
+    "roll_deg": 6.25
+   },
+   {
+    "v_cmd": 8.5,
+    "v": 8.228,
+    "R": 11.337,
+    "a_lat": 5.971,
+    "beta_deg": -9.12,
+    "roll_deg": 6.48
+   },
+   {
+    "v_cmd": 9.0,
+    "v": 8.693,
+    "R": 12.475,
+    "a_lat": 6.058,
+    "beta_deg": -9.52,
+    "roll_deg": 6.51
+   },
+   {
+    "v_cmd": 9.5,
+    "v": 9.161,
+    "R": 13.722,
+    "a_lat": 6.116,
+    "beta_deg": -9.83,
+    "roll_deg": 6.57
+   },
+   {
+    "v_cmd": 10.0,
+    "v": 9.631,
+    "R": 15.047,
+    "a_lat": 6.164,
+    "beta_deg": -10.09,
+    "roll_deg": 6.62
+   },
+   {
+    "v_cmd": 10.5,
+    "v": 10.1,
+    "R": 16.439,
+    "a_lat": 6.206,
+    "beta_deg": -10.32,
+    "roll_deg": 6.67
+   },
+   {
+    "v_cmd": 11.0,
+    "v": 10.523,
+    "R": 17.813,
+    "a_lat": 6.216,
+    "beta_deg": -10.45,
+    "roll_deg": 6.71
+   }
+  ],
+  "radius_cmd_m": 10.0,
+  "mu": 0.7,
+  "ramp_mps2": 0.1
+ },
+ "slip_mu05_R10": {
+  "label": "ground 0.5, WheelSlip",
+  "radius_at_low_speed_m": 10.004,
+  "grip_a_lat_max_mps2": 4.076,
+  "grip_v_max_mps": 6.367,
+  "slide_v_first_mps": 6.84,
+  "slide_a_lat_mean_mps2": 4.745,
+  "slide_a_lat_over_g": 0.484,
+  "mu_g_mps2": 4.905,
+  "v_slide_expected_mps": 7.005,
+  "max_abs_roll_deg": 4.74,
+  "bins": [
+   {
+    "v_cmd": 3.0,
+    "v": 3.081,
+    "R": 10.004,
+    "a_lat": 0.949,
+    "beta_deg": -0.83,
+    "roll_deg": 0.01
+   },
+   {
+    "v_cmd": 3.5,
+    "v": 3.452,
+    "R": 10.207,
+    "a_lat": 1.168,
+    "beta_deg": -0.76,
+    "roll_deg": 0.01
+   },
+   {
+    "v_cmd": 4.0,
+    "v": 3.946,
+    "R": 10.364,
+    "a_lat": 1.502,
+    "beta_deg": -0.84,
+    "roll_deg": 0.01
+   },
+   {
+    "v_cmd": 4.5,
+    "v": 4.432,
+    "R": 10.073,
+    "a_lat": 1.95,
+    "beta_deg": -1.63,
+    "roll_deg": 0.17
+   },
+   {
+    "v_cmd": 5.0,
+    "v": 4.918,
+    "R": 9.841,
+    "a_lat": 2.458,
+    "beta_deg": -2.42,
+    "roll_deg": 0.95
+   },
+   {
+    "v_cmd": 5.5,
+    "v": 5.407,
+    "R": 9.801,
+    "a_lat": 2.983,
+    "beta_deg": -2.94,
+    "roll_deg": 1.87
+   },
+   {
+    "v_cmd": 6.0,
+    "v": 5.896,
+    "R": 9.911,
+    "a_lat": 3.507,
+    "beta_deg": -3.43,
+    "roll_deg": 2.83
+   },
+   {
+    "v_cmd": 6.5,
+    "v": 6.367,
+    "R": 9.948,
+    "a_lat": 4.076,
+    "beta_deg": -4.81,
+    "roll_deg": 3.64
+   },
+   {
+    "v_cmd": 7.0,
+    "v": 6.84,
+    "R": 10.395,
+    "a_lat": 4.501,
+    "beta_deg": -6.09,
+    "roll_deg": 4.29
+   },
+   {
+    "v_cmd": 7.5,
+    "v": 7.317,
+    "R": 11.626,
+    "a_lat": 4.605,
+    "beta_deg": -6.63,
+    "roll_deg": 4.45
+   },
+   {
+    "v_cmd": 8.0,
+    "v": 7.799,
+    "R": 12.732,
+    "a_lat": 4.777,
+    "beta_deg": -7.97,
+    "roll_deg": 4.57
+   },
+   {
+    "v_cmd": 8.5,
+    "v": 8.305,
+    "R": 14.036,
+    "a_lat": 4.914,
+    "beta_deg": -13.7,
+    "roll_deg": 4.72
+   },
+   {
+    "v_cmd": 9.0,
+    "v": 8.774,
+    "R": 15.618,
+    "a_lat": 4.929,
+    "beta_deg": -16.77,
+    "roll_deg": 4.73
+   }
+  ],
+  "radius_cmd_m": 10.0,
+  "mu": 0.5,
+  "ramp_mps2": 0.1
+ },
+ "slip_mu03_R10": {
+  "label": "ground 0.3, WheelSlip",
+  "radius_at_low_speed_m": 9.96,
+  "grip_a_lat_max_mps2": 2.461,
+  "grip_v_max_mps": 4.913,
+  "slide_v_first_mps": 5.969,
+  "slide_a_lat_mean_mps2": 3.285,
+  "slide_a_lat_over_g": 0.335,
+  "mu_g_mps2": 2.943,
+  "v_slide_expected_mps": 5.414,
+  "max_abs_roll_deg": 1.89,
+  "bins": [
+   {
+    "v_cmd": 3.0,
+    "v": 3.08,
+    "R": 9.96,
+    "a_lat": 0.953,
+    "beta_deg": -0.9,
+    "roll_deg": 0.02
+   },
+   {
+    "v_cmd": 3.5,
+    "v": 3.452,
+    "R": 10.216,
+    "a_lat": 1.166,
+    "beta_deg": -0.75,
+    "roll_deg": 0.02
+   },
+   {
+    "v_cmd": 4.0,
+    "v": 3.946,
+    "R": 10.364,
+    "a_lat": 1.502,
+    "beta_deg": -0.84,
+    "roll_deg": 0.02
+   },
+   {
+    "v_cmd": 4.5,
+    "v": 4.435,
+    "R": 10.184,
+    "a_lat": 1.931,
+    "beta_deg": -1.45,
+    "roll_deg": 0.15
+   },
+   {
+    "v_cmd": 5.0,
+    "v": 4.913,
+    "R": 9.806,
+    "a_lat": 2.461,
+    "beta_deg": -2.54,
+    "roll_deg": 0.93
+   },
+   {
+    "v_cmd": 5.5,
+    "v": 5.4,
+    "R": 10.208,
+    "a_lat": 2.856,
+    "beta_deg": -3.49,
+    "roll_deg": 1.56
+   },
+   {
+    "v_cmd": 6.0,
+    "v": 5.969,
+    "R": 10.732,
+    "a_lat": 3.32,
+    "beta_deg": -13.26,
+    "roll_deg": 1.81
+   },
+   {
+    "v_cmd": 6.5,
+    "v": 6.691,
+    "R": 12.616,
+    "a_lat": 3.549,
+    "beta_deg": -28.58,
+    "roll_deg": 1.88
+   },
+   {
+    "v_cmd": 7.0,
+    "v": 6.343,
+    "R": 13.473,
+    "a_lat": 2.986,
+    "beta_deg": -29.07,
+    "roll_deg": 1.87
+   }
+  ],
+  "radius_cmd_m": 10.0,
+  "mu": 0.3,
+  "ramp_mps2": 0.1
+ }
+}

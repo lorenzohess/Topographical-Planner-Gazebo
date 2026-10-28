@@ -52,6 +52,19 @@
 -->
 <robot name="mrzr_d4" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
+  <!-- ===================== Arguments (xacro mrzr_d4.urdf.xacro name:=value) ===================== -->
+  <!-- Ground-truth odometry (gz-sim-odometry-publisher-system): true pose and twist of base_link
+       in the world frame on gz topic /ground_truth/odom. Wheel odometry (/odom) is unchanged. -->
+  <xacro:arg name="gt_odom" default="true"/>
+  <xacro:arg name="gt_odom_rate" default="100"/>           <!-- Hz of sim time -->
+  <!-- Tire slip (gz-sim-wheel-slip-system) on all four wheels. Off by default: same behaviour as before. -->
+  <xacro:arg name="wheel_slip" default="false"/>
+  <!-- Multiplies the lateral and longitudinal slip compliances below (1 = F_z / C_alpha). -->
+  <xacro:arg name="slip_scale" default="1.0"/>
+  <!-- Tire friction coefficient. DART takes the smaller of the two surfaces' coefficients, so with
+       the tire at 1.0 the ground's value (terrain_to_world's friction option, at most 1) is the one that applies. -->
+  <xacro:arg name="wheel_mu" default="1.0"/>
+
   <!-- ===================== Parameters ===================== -->
   <xacro:property name="wheel_radius" value="0.318853"/>    <!-- r -->
   <xacro:property name="wheel_width" value="0.22319"/>      <!-- w_t -->
@@ -100,6 +113,16 @@
   <!-- static load per corner [N]: front / rear split by CoM position -->
   <xacro:property name="front_corner_load" value="${9.81 * sprung_mass * sprung_cg_x / wheelbase / 2}"/>
   <xacro:property name="rear_corner_load" value="${9.81 * sprung_mass * (1 - sprung_cg_x / wheelbase) / 2}"/>
+  <!-- static normal force per tire [N]: corner load plus the unsprung parts below it
+       (suspension 15 kg, steer knuckle 5 kg (front), wheel wheel_mass) -->
+  <xacro:property name="front_tire_load" value="${front_corner_load + 9.81 * (15.0 + 5.0 + wheel_mass)}"/>
+  <xacro:property name="rear_tire_load" value="${rear_corner_load + 9.81 * (15.0 + wheel_mass)}"/>
+  <!-- Cornering stiffness per tire [N/rad]: the planner's placeholders (Wong Example 5.1,
+       basic-simulation-planner/config/vehicle.toml), not MRZR data. WheelSlip's compliance is
+       slip ratio per force ratio (F_t / F_z), so a linear tire F_y = C_alpha * alpha gives F_z / C_alpha.
+       No longitudinal stiffness is known; the same value is used for both directions. -->
+  <xacro:property name="c_alpha_front" value="38920.0"/>
+  <xacro:property name="c_alpha_rear" value="38250.0"/>
 
   <xacro:property name="n_lugs" value="18"/>
   <xacro:property name="cage_y" value="0.68"/>
@@ -213,6 +236,13 @@
                  izz="${wheel_mass * (3 * wheel_radius**2 + wheel_width**2) / 12}"/>
       </inertial>
     </link>
+    <!-- Tire friction, and fdir1 (first friction direction) along the axle: WheelSlip assumes it.
+         The collision cylinder is rotated by pi/2 about x, so the axle (link y) is its z axis. -->
+    <gazebo reference="${name}">
+      <mu1>$(arg wheel_mu)</mu1>
+      <mu2>$(arg wheel_mu)</mu2>
+      <fdir1>0 0 1</fdir1>
+    </gazebo>
   </xacro:macro>
 
   <!-- ===================== Corner: suspension (+ steer) + wheel ===================== -->
@@ -524,6 +554,48 @@
       <odom_publish_frequency>50</odom_publish_frequency>
     </plugin>
   </gazebo>
+
+  <!-- Ground truth: world pose of base_link (the model frame is base_footprint; the offset lifts it
+       by the wheel radius) and its twist in base_link axes. Velocities are finite differences of
+       the pose over one physics step, averaged over the last 10 steps (OdometryPublisher.cc).
+       Published at gt_odom_rate Hz of sim time, on multiples of its period. -->
+  <xacro:if value="$(arg gt_odom)">
+    <gazebo>
+      <plugin filename="gz-sim-odometry-publisher-system"
+              name="gz::sim::systems::OdometryPublisher">
+        <odom_frame>map</odom_frame>
+        <robot_base_frame>base_link</robot_base_frame>
+        <odom_topic>/ground_truth/odom</odom_topic>
+        <odom_covariance_topic>/ground_truth/odom_with_covariance</odom_covariance_topic>
+        <tf_topic>/ground_truth/tf</tf_topic>
+        <dimensions>3</dimensions>
+        <odom_publish_frequency>$(arg gt_odom_rate)</odom_publish_frequency>
+        <xyz_offset>0 0 ${wheel_radius}</xyz_offset>
+      </plugin>
+    </gazebo>
+  </xacro:if>
+
+  <!-- Tire slip: compliance = F_z / C_alpha per tire (see c_alpha_front), times slip_scale. -->
+  <xacro:if value="$(arg wheel_slip)">
+    <xacro:property name="slip_front" value="${$(arg slip_scale) * front_tire_load / c_alpha_front}"/>
+    <xacro:property name="slip_rear" value="${$(arg slip_scale) * rear_tire_load / c_alpha_rear}"/>
+    <gazebo>
+      <plugin filename="gz-sim-wheel-slip-system" name="gz::sim::systems::WheelSlip">
+        <xacro:macro name="slip_wheel" params="link compliance load">
+          <wheel link_name="${link}">
+            <slip_compliance_lateral>${compliance}</slip_compliance_lateral>
+            <slip_compliance_longitudinal>${compliance}</slip_compliance_longitudinal>
+            <wheel_normal_force>${load}</wheel_normal_force>
+            <wheel_radius>${wheel_radius}</wheel_radius>
+          </wheel>
+        </xacro:macro>
+        <xacro:slip_wheel link="front_left_wheel" compliance="${slip_front}" load="${front_tire_load}"/>
+        <xacro:slip_wheel link="front_right_wheel" compliance="${slip_front}" load="${front_tire_load}"/>
+        <xacro:slip_wheel link="rear_left_wheel" compliance="${slip_rear}" load="${rear_tire_load}"/>
+        <xacro:slip_wheel link="rear_right_wheel" compliance="${slip_rear}" load="${rear_tire_load}"/>
+      </plugin>
+    </gazebo>
+  </xacro:if>
 
   <!-- ===================== Corners ===================== -->
   <xacro:corner prefix="front_left" x="${wheelbase}" reflect="1" steer="true" load="${front_corner_load}"/>
