@@ -1,0 +1,96 @@
+(2026-10-28T16:29:26.150727206) (2026-10-28T16:29:26.150763525) [Msg] Gazebo Sim Server v8.15.0
+(2026-10-28T16:29:26.178667452) (2026-10-28T16:29:26.178694349) [Msg] Loading SDF world file[/home/user/Topographical-Planner-Gazebo/worlds/terrain_0100_norocks_mu05/terrain_0100_norocks_mu05_loop.sdf].
+(2026-10-28T16:29:26.359002041) (2026-10-28T16:29:26.359016642) [Msg] Serving entity system service on [/entity/system/add]
+(2026-10-28T16:29:26.492423472) (2026-10-28T16:29:26.492446404) [Dbg] [Physics.cc:1004] Loaded [gz::physics::dartsim::Plugin] from library [/opt/ros/jazzy/opt/gz_physics_vendor/lib/gz-physics-7/engine-plugins/libgz-physics-dartsim-plugin.so]
+(2026-10-28T16:29:26.492529976) (2026-10-28T16:29:26.492541704) [Dbg] [SystemManager.cc:80] Loaded system [gz::sim::systems::Physics] for entity [1]
+(2026-10-28T16:29:26.500259255) (2026-10-28T16:29:26.500278915) [Msg] Create service on [/world/terrain_0100_norocks_mu05/create_multiple] (async)
+(2026-10-28T16:29:26.500321777) (2026-10-28T16:29:26.500333331) [Msg] Create service on [/world/terrain_0100_norocks_mu05/create_multiple/blocking] (blocking)
+(2026-10-28T16:29:26.500649954) (2026-10-28T16:29:26.500663607) [Msg] Remove service on [/world/terrain_0100_norocks_mu05/remove] (async)
+(2026-10-28T16:29:26.500710379) (2026-10-28T16:29:26.500722502) [Msg] Remove service on [/world/terrain_0100_norocks_mu05/remove/blocking] (blocking)
+(2026-10-28T16:29:26.500990219) (2026-10-28T16:29:26.501004259) [Msg] Pose service on [/world/terrain_0100_norocks_mu05/set_pose] (async)
+(2026-10-28T16:29:26.501042638) (2026-10-28T16:29:26.501053706) [Msg] Pose service on [/world/terrain_0100_norocks_mu05/set_pose/blocking] (blocking)
+(2026-10-28T16:29:26.501258581) (2026-10-28T16:29:26.501272850) [Msg] Pose service on [/world/terrain_0100_norocks_mu05/set_pose_vector] (async)
+(2026-10-28T16:29:26.501312379) (2026-10-28T16:29:26.501323652) [Msg] Pose service on [/world/terrain_0100_norocks_mu05/set_pose_vector/blocking] (blocking)
+(2026-10-28T16:29:26.501564394) (2026-10-28T16:29:26.501578054) [Msg] Light configuration service on [/world/terrain_0100_norocks_mu05/light_config] (async)
+(2026-10-28T16:29:26.501669487) (2026-10-28T16:29:26.501685076) [Msg] Light configuration service on [/world/terrain_0100_norocks_mu05/light_config/blocking] (blocking)
+(2026-10-28T16:29:26.502264292) (2026-10-28T16:29:26.502280161) [Msg] Physics service on [/world/terrain_0100_norocks_mu05/set_physics] (async)
+(2026-10-28T16:29:26.502318807) (2026-10-28T16:29:26.502330280) [Msg] Physics service on [/world/terrain_0100_norocks_mu05/set_physics/blocking] (blocking)
+(2026-10-28T16:29:26.502851494) (2026-10-28T16:29:26.502866830) [Msg] SphericalCoordinates service on [/world/terrain_0100_norocks_mu05/set_spherical_coordinates] (async)
+(2026-10-28T16:29:26.502907142) (2026-10-28T16:29:26.502918627) [Msg] SphericalCoordinates service on [/world/terrain_0100_norocks_mu05/set_spherical_coordinates/blocking] (blocking)
+(2026-10-28T16:29:26.603573171) (2026-10-28T16:29:26.603595731) [Msg] Enable collision service on [/world/terrain_0100_norocks_mu05/enable_collision] (async)
+(2026-10-28T16:29:26.603679206) (2026-10-28T16:29:26.603691847) [Msg] Enable collision service on [/world/terrain_0100_norocks_mu05/enable_collision/blocking] (blocking)
+(2026-10-28T16:29:26.603962391) (2026-10-28T16:29:26.603976801) [Msg] Disable collision service on [/world/terrain_0100_norocks_mu05/disable_collision] (async)
+(2026-10-28T16:29:26.604016940) (2026-10-28T16:29:26.604030166) [Msg] Disable collision service on [/world/terrain_0100_norocks_mu05/disable_collision/blocking] (blocking)
+(2026-10-28T16:29:26.604369484) (2026-10-28T16:29:26.604384182) [Msg] Material service on [/world/terrain_0100_norocks_mu05/visual_config] (async)
+(2026-10-28T16:29:26.604424704) (2026-10-28T16:29:26.604436433) [Msg] Material service on [/world/terrain_0100_norocks_mu05/visual_config/blocking] (blocking)
+(2026-10-28T16:29:26.604751373) (2026-10-28T16:29:26.604766711) [Msg] Material service on [/world/terrain_0100_norocks_mu05/wheel_slip] (async)
+(2026-10-28T16:29:26.606320072) (2026-10-28T16:29:26.606350372) [Msg] Material service on [/world/terrain_0100_norocks_mu05/wheel_slip/blocking] (blocking)
+(2026-10-28T16:29:26.606413682) (2026-10-28T16:29:26.606425834) [Dbg] [SystemManager.cc:80] Loaded system [gz::sim::systems::UserCommands] for entity [1]
+(2026-10-28T16:29:26.610143221) (2026-10-28T16:29:26.610261366) [Dbg] [SystemManager.cc:80] Loaded system [gz::sim::systems::SceneBroadcaster] for entity [1]
+(2026-10-28T16:29:26.610909514) (2026-10-28T16:29:26.610925436) [Msg] Loaded level [default]
+(2026-10-28T16:29:26.610997026) (2026-10-28T16:29:26.611009211) [Dbg] [ServerConfig.cc:657] Generating LogRecord SDF:
+(2026-10-28T16:29:26.611086828) (2026-10-28T16:29:26.611098815) [Dbg] [ServerConfig.cc:713] <plugin name='gz::sim::systems::LogRecord' filename='gz-sim-log-system'>
+  <record_path>/home/user/Topographical-Planner-Gazebo/results/runs/nwse_norocks_mu05_lead/gzlog</record_path>
+  <record_resources>false</record_resources>
+  <record_period>0.019</record_period>
+</plugin>
+
+(2026-10-28T16:29:26.623799232) (2026-10-28T16:29:26.623823211) [Msg] Recording to log file [/home/user/Topographical-Planner-Gazebo/results/runs/nwse_norocks_mu05_lead/gzlog/state.tlog]
+(2026-10-28T16:29:26.623876910) (2026-10-28T16:29:26.623892320) [Dbg] [LogRecord.cc:333] Recording default topic[/gzlog/sdf].
+(2026-10-28T16:29:26.623934374) (2026-10-28T16:29:26.623949866) [Dbg] [LogRecord.cc:334] Recording default topic[/world/terrain_0100_norocks_mu05/changed_state].
+(2026-10-28T16:29:26.648986553) (2026-10-28T16:29:26.648997002) [Dbg] [SystemManager.cc:80] Loaded system [gz::sim::systems::LogRecord] for entity [1]
+(2026-10-28T16:29:26.649730584) (2026-10-28T16:29:26.649737461) [Msg] Serving world controls on [/world/terrain_0100_norocks_mu05/control], [/world/terrain_0100_norocks_mu05/control/state] and [/world/terrain_0100_norocks_mu05/playback/control]
+(2026-10-28T16:29:26.649831113) (2026-10-28T16:29:26.649836188) [Msg] Serving GUI information on [/world/terrain_0100_norocks_mu05/gui/info]
+(2026-10-28T16:29:26.649858030) (2026-10-28T16:29:26.649861644) [Msg] World [terrain_0100_norocks_mu05] initialized with [1ms] physics profile.
+(2026-10-28T16:29:26.649993209) (2026-10-28T16:29:26.650003783) [Msg] Serving world SDF generation service on [/world/terrain_0100_norocks_mu05/generate_world_sdf]
+(2026-10-28T16:29:26.650159711) (2026-10-28T16:29:26.650165322) [Msg] Serving world names on [/gazebo/worlds]
+(2026-10-28T16:29:26.650222427) (2026-10-28T16:29:26.650232807) [Msg] Resource path add service on [/gazebo/resource_paths/add].
+(2026-10-28T16:29:26.650286278) (2026-10-28T16:29:26.650291287) [Msg] Resource path get service on [/gazebo/resource_paths/get].
+(2026-10-28T16:29:26.650336895) (2026-10-28T16:29:26.650347836) [Msg] Resource path resolve service on [/gazebo/resource_paths/resolve].
+(2026-10-28T16:29:26.650520018) (2026-10-28T16:29:26.650542924) [Msg] Resource paths published on [/gazebo/resource_paths].
+(2026-10-28T16:29:26.650681621) (2026-10-28T16:29:26.650696244) [Msg] Server control service on [/server_control].
+(2026-10-28T16:29:28.155304940) (2026-10-28T16:29:28.155316828) [Msg] Found no publishers on /stats, adding root stats topic
+(2026-10-28T16:29:28.155539983) (2026-10-28T16:29:28.155545463) [Msg] Found no publishers on /clock, adding root clock topic
+(2026-10-28T16:29:28.155698554) (2026-10-28T16:29:28.155703158) [Dbg] [SimulationRunner.cc:627] Creating PostUpdate worker threads: 3
+(2026-10-28T16:29:28.155726491) (2026-10-28T16:29:28.155729662) [Dbg] [SimulationRunner.cc:638] Creating postupdate worker thread (0)
+(2026-10-28T16:29:28.157005046) (2026-10-28T16:29:28.157013136) [Dbg] [SimulationRunner.cc:638] Creating postupdate worker thread (1)
+(2026-10-28T16:29:28.432684927) (2026-10-28T16:29:28.432694807) [Dbg] [SystemManager.cc:80] Loaded system [gz::sim::systems::JointStatePublisher] for entity [10]
+(2026-10-28T16:29:28.435932056) (2026-10-28T16:29:28.435954455) [Msg] AckermannSteering subscribing to twist messages on [/cmd_vel]
+(2026-10-28T16:29:28.436365415) (2026-10-28T16:29:28.436382080) [Dbg] [SystemManager.cc:80] Loaded system [gz::sim::systems::AckermannSteering] for entity [10]
+(2026-10-28T16:29:28.438169449) (2026-10-28T16:29:28.438187373) [Msg] OdometryPublisher publishing odometry on [/ground_truth/odom]
+(2026-10-28T16:29:28.438365647) (2026-10-28T16:29:28.438380109) [Msg] OdometryPublisher publishing odometry with covariance on [/ground_truth/odom_with_covariance]
+(2026-10-28T16:29:28.439369113) (2026-10-28T16:29:28.439391640) [Msg] OdometryPublisher publishing Pose_V (TF) on [/ground_truth/tf]
+(2026-10-28T16:29:28.439454194) (2026-10-28T16:29:28.439469910) [Dbg] [SystemManager.cc:80] Loaded system [gz::sim::systems::OdometryPublisher] for entity [10]
+(2026-10-28T16:29:28.441682126) (2026-10-28T16:29:28.441700925) [Dbg] [SystemManager.cc:80] Loaded system [gz::sim::systems::WheelSlip] for entity [10]
+(2026-10-28T16:29:28.441944300) (2026-10-28T16:29:28.441956909) [Dbg] [UserCommands.cc:1093] Created entity [10] named [mrzr_d4]
+(2026-10-28T16:29:28.449945637) (2026-10-28T16:29:28.449967605) [Dbg] [SDFFeatures.cc:319] Heightmap construction from an SDF has not been implemented yet for dartsim. Use AttachHeightmapShapeFeature to use heightmaps.
+(2026-10-28T16:29:28.450000852) (2026-10-28T16:29:28.450012820) [Dbg] [SDFFeatures.cc:865] The geometry element of collision [collision] couldn't be created
+(2026-10-28T16:29:28.738725926) (2026-10-28T16:29:28.738747307) [Err] [Physics.cc:1906] Attempting to create a mimic constraint for joint [steering_wheel_joint] but the chosen physics engine does not support mimic constraints, so no constraint will be created.
+(2026-10-28T16:29:28.752849723) (2026-10-28T16:29:28.752863393) [Msg] Serving scene information on [/world/terrain_0100_norocks_mu05/scene/info]
+(2026-10-28T16:29:28.752985140) (2026-10-28T16:29:28.752998907) [Msg] Serving graph information on [/world/terrain_0100_norocks_mu05/scene/graph]
+(2026-10-28T16:29:28.753074061) (2026-10-28T16:29:28.753079357) [Msg] Serving full state on [/world/terrain_0100_norocks_mu05/state]
+(2026-10-28T16:29:28.753132445) (2026-10-28T16:29:28.753144518) [Msg] Serving full state (async) on [/world/terrain_0100_norocks_mu05/state_async]
+(2026-10-28T16:29:28.753766706) (2026-10-28T16:29:28.753774195) [Msg] Publishing scene information on [/world/terrain_0100_norocks_mu05/scene/info]
+(2026-10-28T16:29:28.753944165) (2026-10-28T16:29:28.753950444) [Msg] Publishing entity deletions on [/world/terrain_0100_norocks_mu05/scene/deletion]
+(2026-10-28T16:29:28.754569143) (2026-10-28T16:29:28.754575676) [Msg] Publishing state changes on [/world/terrain_0100_norocks_mu05/state]
+(2026-10-28T16:29:28.757160817) (2026-10-28T16:29:28.757167868) [Msg] Publishing pose messages on [/world/terrain_0100_norocks_mu05/pose/info]
+(2026-10-28T16:29:28.757357801) (2026-10-28T16:29:28.757362895) [Msg] Publishing dynamic pose messages on [/world/terrain_0100_norocks_mu05/dynamic_pose/info]
+(2026-10-28T16:29:28.760970071) (2026-10-28T16:29:28.760978365) [Dbg] [EntityComponentManager.cc:1710] Updated state thread iterators: 4 threads processing around 65 entities each.
+(2026-10-28T16:29:28.784394475) (2026-10-28T16:29:28.784404245) [Dbg] [SimulationRunner.cc:654] Exiting postupdate worker thread (0)
+(2026-10-28T16:29:28.784482902) (2026-10-28T16:29:28.784488558) [Dbg] [SimulationRunner.cc:654] Exiting postupdate worker thread (1)
+(2026-10-28T16:29:28.784856126) (2026-10-28T16:29:28.784865909) [Dbg] [SimulationRunner.cc:627] Creating PostUpdate worker threads: 6
+(2026-10-28T16:29:28.784890946) (2026-10-28T16:29:28.784905864) [Dbg] [SimulationRunner.cc:638] Creating postupdate worker thread (0)
+(2026-10-28T16:29:28.784989612) (2026-10-28T16:29:28.784994584) [Dbg] [SimulationRunner.cc:638] Creating postupdate worker thread (1)
+(2026-10-28T16:29:28.785035671) (2026-10-28T16:29:28.785041384) [Dbg] [SimulationRunner.cc:638] Creating postupdate worker thread (2)
+(2026-10-28T16:29:28.785090703) (2026-10-28T16:29:28.785095989) [Dbg] [SimulationRunner.cc:638] Creating postupdate worker thread (3)
+(2026-10-28T16:29:28.785143144) (2026-10-28T16:29:28.785148625) [Dbg] [SimulationRunner.cc:638] Creating postupdate worker thread (4)
+(2026-10-28T16:29:29.549563063) (2026-10-28T16:29:29.549578818) [Wrn] [Component.hh:144] Trying to serialize component with data type [St6vectorIdSaIdEE], which doesn't have `operator<<`. Component will not be serialized.
+(2026-10-28T16:30:49.455671987) (2026-10-28T16:30:49.455684729) [Dbg] [SignalHandler.cc:142] Received signal[2].
+(2026-10-28T16:30:49.455707345) (2026-10-28T16:30:49.455711000) [Dbg] [ServerPrivate.cc:122] Server received signal[2]
+(2026-10-28T16:30:49.455753949) (2026-10-28T16:30:49.455759537) [Dbg] [gz.cc:434] Shutting down gz-sim-server
+(2026-10-28T16:30:49.461099538) (2026-10-28T16:30:49.461115741) [Dbg] [SimulationRunner.cc:654] Exiting postupdate worker thread (0)
+(2026-10-28T16:30:49.461213162) (2026-10-28T16:30:49.461219243) [Dbg] [SimulationRunner.cc:654] Exiting postupdate worker thread (2)
+(2026-10-28T16:30:49.461265619) (2026-10-28T16:30:49.461272556) [Dbg] [SimulationRunner.cc:654] Exiting postupdate worker thread (4)
+(2026-10-28T16:30:49.461324089) (2026-10-28T16:30:49.461330085) [Dbg] [SimulationRunner.cc:654] Exiting postupdate worker thread (1)
+(2026-10-28T16:30:49.461392016) (2026-10-28T16:30:49.461398572) [Dbg] [SimulationRunner.cc:654] Exiting postupdate worker thread (3)
+(2026-10-28T16:30:49.520084518) (2026-10-28T16:30:49.520096499) [Msg] Stopping recording

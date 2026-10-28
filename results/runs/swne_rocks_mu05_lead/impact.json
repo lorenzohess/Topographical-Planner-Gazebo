@@ -1,0 +1,55 @@
+{
+  "impact_tick": 72,
+  "t": 5.6,
+  "x": 14.04,
+  "y": 15.6,
+  "speed_before_mps": 4.91,
+  "speed_after_mps": 1.71,
+  "rock_height_near_wheels_at_impact_m": {
+    "rear_left": 0.0,
+    "rear_right": 0.534,
+    "front_left": 0.0,
+    "front_right": 0.0
+  },
+  "tallest_rock_under_wheel_tracks_m": {
+    "rear_left": 0.0,
+    "rear_right": 0.324,
+    "front_left": 0.0,
+    "front_right": 0.501
+  },
+  "worst_rho_at_wheels_at_impact": {
+    "rear_left": 3.39,
+    "rear_right": 0.612,
+    "front_left": 3.39,
+    "front_right": 3.39
+  },
+  "rho_worst_at_reference_point": 1.391,
+  "impacts": 3,
+  "last_impact": {
+    "impact_tick": 166,
+    "t": 10.3,
+    "x": 30.74,
+    "y": 31.85,
+    "speed_before_mps": 3.74,
+    "speed_after_mps": 0.01,
+    "rock_height_near_wheels_at_impact_m": {
+      "rear_left": 0.0,
+      "rear_right": 0.0,
+      "front_left": 0.679,
+      "front_right": 0.783
+    },
+    "tallest_rock_under_wheel_tracks_m": {
+      "rear_left": 0.389,
+      "rear_right": 0.501,
+      "front_left": 0.255,
+      "front_right": 0.753
+    },
+    "worst_rho_at_wheels_at_impact": {
+      "rear_left": 3.39,
+      "rear_right": 3.183,
+      "front_left": 0.363,
+      "front_right": 0.276
+    },
+    "rho_worst_at_reference_point": 3.39
+  }
+}
