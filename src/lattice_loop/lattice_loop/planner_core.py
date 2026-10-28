@@ -8,14 +8,17 @@ check and reverse primitives. What is new here:
 - Start of each search, `start_mode`:
     snapped    the pose snapped to the nearest lattice node: x, y to the cell, heading to the
                nearest of the 16 bins (at most 11.25 deg off).
-    committed  the end node of the primitive the vehicle is on (the sim's rule); the published
-               path is the rest of that primitive followed by the new plan. Falls back to
-               snapped when there is no plan yet or the vehicle is farther than
+    committed  the end node of the primitive the vehicle is on (the sim's rule). If the new plan
+               changes gear closer than the vehicle can stop, v^2 / (2 commit_decel) +
+               commit_margin_m (the sim's vehicle stops instantly), the next primitive of the
+               current plan is committed too and the search repeated from its end node. The
+               published path is the committed primitive(s) followed by the new plan. Falls back
+               to snapped when there is no plan yet or the vehicle is farther than
                max_tracking_error_m from it.
 - The map: edges are evaluated on the crop only (cells outside it are invalid), so the search
   stays inside the crop. The heuristic and the dead-end check read the whole map (prior knowledge).
-- Speed: v_plan = max(v_measured, v_target). The cost field's speed is set to v_plan before each
-  search, so model 1b's radius and the slide/rollover check use it. If no plan exists, v_target is
+- Speed: v_plan = max(v_measured, v_target), where a measured speed within v_meas_tolerance of
+  v_target counts as v_target. The cost field's speed is set to v_plan before each search, so model 1b's radius and the slide/rollover check use it. If no plan exists, v_target is
   lowered in steps of v_step and the search repeated (stretch goal); the cap sent is the
   v_plan of the plan found, or the lowest v_target when none was found.
 - Goal-plan following (as the sim): once a search reaches the goal, that plan is followed to its
@@ -145,6 +148,21 @@ class Path:
         return int(seg + change[0] - 1) if len(change) else len(rev) - 1
 
 
+def _first_gear_change(prefix: Path, found: Path) -> float:
+    """Arc length from the start of prefix to the first gear change at or after the end of
+    prefix (the junction with found, or inside found); inf if there is none."""
+    rev = list(found.reverse)
+    first = prefix.reverse[int(prefix.seg_prim[-1])] if len(prefix.seg_prim) else rev[0]
+    s = prefix.length()
+    if rev and rev[0] != first:
+        return s
+    seg_len = np.hypot(*np.diff(found.xy, axis=0).T)
+    for q in range(1, len(rev)):
+        if rev[q] != rev[q - 1]:
+            return s + float(seg_len[found.seg_prim < q].sum())
+    return math.inf
+
+
 # ---- the cropped cost field -------------------------------------------------------------------
 class CropCostField(CostField):
     """The full cost field's settings over the perception stub's crop. Node indices stay global
@@ -197,7 +215,8 @@ class LoopPlanner:
     def __init__(self, cfg: dict[str, Any], prmm, friction, start_mode: str = "snapped",
                  max_tracking_error_m: float = 1.0, lower_speed: bool = True, v_step_kmh: float = 5.0,
                  v_min_kmh: float = 5.0, cusp_tolerance_m: float = 0.3, lookahead_m: float = 4.0,
-                 reuse_same_start: bool = False):
+                 reuse_same_start: bool = False, v_meas_tolerance: float = 0.1, commit_decel: float = 2.0,
+                 commit_margin_m: float = 0.3):
         if start_mode not in ("snapped", "committed"):
             raise ValueError(f"start_mode must be snapped or committed, not {start_mode!r}")
         self.cfg = cfg
@@ -207,6 +226,9 @@ class LoopPlanner:
         self.cusp_tol = cusp_tolerance_m
         self.lookahead = lookahead_m
         self.reuse = reuse_same_start           # committed: skip the search while the start node is unchanged
+        self.v_tol = v_meas_tolerance           # measured speed up to v_target + v_tol counts as v_target
+        self.commit_decel = commit_decel        # committed: no new gear change within the stopping distance
+        self.commit_margin = commit_margin_m
         self.motion, self.lattice_paths = lattice.load(cfg)     # built once, at v_target
         self.res = self.motion.res
         self.full = CostField(prmm, cfg["costfield"], friction, cfg["vehicle"])
@@ -285,6 +307,30 @@ class LoopPlanner:
                 d, k, pt = path.project(x, y, run_end + 1, path.gear_run_end(run_end + 1) + 1)
         return d, k, pt
 
+    def _plan_from(self, start, mode: str, v_floor: float, tot: dict):
+        """Search from start at v_plan = max(v_floor, v_target); if that fails, at lower targets.
+        Returns (path or None, v_plan, v_target used, status)."""
+        status = "no_path"
+        tried = set()
+        for vt in self.targets:
+            vp = max(v_floor, vt)
+            if round(vp, 3) in tried:
+                continue
+            tried.add(round(vp, 3))
+            key = (start, mode, round(vp, 3))
+            if self.reuse and mode == "committed" and self.cache_key == key:
+                return self.cache_path, vp, vt, self.cache_status
+            r = self._search(start, vp)
+            tot["searches"] += 1
+            tot["expansions"] += r.stats["expansions"]
+            tot["rejected"] += r.stats["rejected"]
+            status = r.status
+            if r.status in ("goal", "frontier") and r.prims:
+                found = Path.from_plan(self.motion, r.nodes, r.prims, r.reverse)
+                self.cache_key, self.cache_path, self.cache_status = key, found, r.status
+                return found, vp, vt, r.status
+        return None, None, self.targets[-1], status
+
     # -- one tick -----------------------------------------------------------------------------
     def tick(self, x: float, y: float, yaw: float, v: float, lm: LocalMap | None = None) -> TickResult:
         if lm is not None:
@@ -305,7 +351,7 @@ class LoopPlanner:
             if d <= self.max_err:
                 self.goal_seg = k
                 path = self.goal_plan.tail(k, pt)
-                if path.length() < 0.05 and v_meas < 0.1:      # stopped at the end of the goal plan
+                if path.length() < 0.3 and v_meas < 0.1:       # stopped at the end of the goal plan
                     self.done = True
                     self.published = Path.empty()
                     return TickResult("goal_reached", self.published, 0.0, self.v_target, stop_at_end=True, **base)
@@ -315,49 +361,44 @@ class LoopPlanner:
             self.goal_plan = None
 
         # where the search starts, and what is driven before it
-        prefix, mode = None, "snapped"
+        prefix, rest, p, mode = None, None, -1, "snapped"
         if self.start_mode == "committed" and self.plan is not None:
             d, k, pt = self._advance(self.plan, self.plan_seg, x, y)
             if d <= self.max_err:
                 self.plan_seg = k
-                p = int(self.plan.seg_prim[k])
-                prefix = self.plan.tail(k, pt).until_prim_end(p)
-                start = tuple(self.plan.nodes[p + 1])
+                rest = self.plan.tail(k, pt)
+                p = int(rest.seg_prim[0])
                 mode = "committed"
-        if prefix is None:
-            start = self.snap(x, y, yaw)
+        if mode == "snapped":
             self.plan = None
 
-        v_floor = math.ceil(v_meas * 10.0) / 10.0                # 0.1 m/s steps: fewer re-preparations
+        # Measured speed within v_tol above the target counts as the target (speed noise on rough
+        # ground would otherwise reject the lattice's tightest turns every other tick); above it,
+        # rounded up to 0.05 m/s (fewer re-preparations of the bins).
+        v_floor = 0.0 if v_meas <= self.v_target + self.v_tol else math.ceil(v_meas * 20.0) / 20.0
+        reach = v_meas * v_meas / (2.0 * self.commit_decel) + self.commit_margin
         t0 = time.perf_counter()
-        searches = expansions = rejected = 0
-        found, v_plan, v_tgt, status = None, None, self.targets[-1], "no_path"
-        key = (start, mode)
-        tried = set()
-        for vt in self.targets:
-            vp = max(v_floor, vt)
-            if round(vp, 3) in tried:
+        tot = {"searches": 0, "expansions": 0, "rejected": 0}
+        while True:
+            if mode == "committed":
+                prefix = rest.until_prim_end(p)
+                start = tuple(rest.nodes[p + 1])
+            else:
+                start = self.snap(x, y, yaw)
+            found, v_plan, v_tgt, status = self._plan_from(start, mode, v_floor, tot)
+            # A gear change closer than the vehicle can stop for: commit one more primitive of the
+            # current plan and search again (the sim's vehicle stops instantly and needs no such rule).
+            if (found is not None and mode == "committed" and p + 1 < len(rest.prims)
+                    and _first_gear_change(prefix, found) < reach):
+                p += 1
                 continue
-            tried.add(round(vp, 3))
-            if self.reuse and mode == "committed" and self.cache_key == (key, round(vp, 3)):
-                found, v_plan, v_tgt, status = self.cache_path, vp, vt, self.cache_status
-                break
-            r = self._search(start, vp)
-            searches += 1
-            expansions += r.stats["expansions"]
-            rejected += r.stats["rejected"]
-            status = r.status
-            if r.status in ("goal", "frontier") and r.prims:
-                found, v_plan, v_tgt = Path.from_plan(self.motion, r.nodes, r.prims, r.reverse), vp, vt
-                self.cache_key, self.cache_path, self.cache_status = (key, round(vp, 3)), found, r.status
-                break
+            break
         dt = time.perf_counter() - t0
-        stats = dict(start=start, start_mode=mode, plan_time_s=dt, searches=searches,
-                     expansions=expansions, rejected=rejected)
+        stats = dict(start=start, start_mode=mode, plan_time_s=dt, **tot)
 
         if found is not None:
             path = prefix.then(found) if prefix is not None else found
-            if mode == "committed" or self.start_mode == "committed":
+            if self.start_mode == "committed":
                 self.plan, self.plan_seg = path, 0
             if status == "goal":
                 self.goal_plan, self.goal_plan_v, self.goal_seg = path, v_plan, 0

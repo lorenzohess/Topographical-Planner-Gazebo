@@ -11,6 +11,8 @@ ARGS = {
     'max_sim_time_s': ('300.0', 'run time limit [s of sim time]'),
     'stuck_time_s': ('10.0', 'stopped this long while commanded to move: stuck'),
     'meta_json': ('{}', 'extra fields for summary.json'),
-    'lookahead_min_m': ('2.0', 'pure pursuit: minimum lookahead [m]'),
-    'lookahead_gain_s': ('0.35', 'pure pursuit: lookahead per m/s [s]'),
+    'lookahead_min_m': ('1.5', 'pure pursuit: minimum lookahead [m]'),
+    'lookahead_gain_s': ('0.25', 'pure pursuit: lookahead per m/s [s]'),
+    'steer_feedback': ('0.0', 'controller: curvature feedback gain K; 0 = plain pure pursuit'),
+    'a_lat_max': ('2.5', 'controller: speed limit sqrt(a_lat_max / kappa) on the path ahead [m/s^2]; 0 = off'),
 }

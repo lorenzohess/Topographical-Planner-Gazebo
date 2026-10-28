@@ -5,6 +5,7 @@ controller's debug output and command, and the published path. Outcomes:
     goal       the planner reports goal_reached (the run ends once the vehicle is stopped, or 5 s later)
     stuck      commanded to move (|v_cmd| > 0.3 m/s) but slower than 0.05 m/s for stuck_time_s
     no_path    no plan and stopped for stuck_time_s
+    no_progress  not 1 m closer to the goal for progress_time_s (the sim's "loop")
     flipped    |roll| or |pitch| above 60 deg
     timeout    max_sim_time_s of sim time
 At a stop (stuck, no_path) it logs the position, rho there (at the vehicle's heading and the worst
@@ -51,6 +52,7 @@ class RunMonitor(Node):
         self.run_dir = Path(declare(self, 'run_dir', '/tmp/lattice_loop'))
         self.rocks = declare(self, 'rocks', True)
         self.stuck_time = declare(self, 'stuck_time_s', 10.0)
+        self.progress_time = declare(self, 'progress_time_s', 40.0)
         self.max_sim = declare(self, 'max_sim_time_s', 300.0)
         self.meta = json.loads(declare(self, 'meta_json', '{}') or '{}')
         self.run_dir.mkdir(parents=True, exist_ok=True)
@@ -64,6 +66,7 @@ class RunMonitor(Node):
         self.stops: list[dict] = []
         self.last_cmd = Twist()
         self.slow_since = None
+        self.best_goal_d = (math.inf, 0.0)      # closest approach to the goal and when
         self.t_goal = None
         self.outcome = None
         self.finished = False
@@ -101,6 +104,8 @@ class RunMonitor(Node):
                           dbg.cross_track_m, dbg.heading_error_rad, dbg.remaining_m, dbg.target_x, dbg.target_y, plen])
         self.statuses.append(ps.status)
         self.paths.append(np.c_[np.full(len(xy), len(self.rows) - 1), xy, yaw] if len(xy) else np.zeros((0, 4)))
+        if len(self.rows) % 200 == 0:
+            self.save('running')                 # checkpoint: a killed run still leaves its data
         self.check(s, ps, dbg)
 
     def check(self, s, ps, dbg):
@@ -116,6 +121,13 @@ class RunMonitor(Node):
             return self.finish('flipped')
         if t >= self.max_sim:
             return self.finish('timeout')
+        # no progress: the vehicle moves but has not got 1 m closer to the goal for progress_time_s
+        # (e.g. driving into a pocket and backing out again; the sim reports this as "loop")
+        if ps.goal_distance_m < self.best_goal_d[0] - 1.0:
+            self.best_goal_d = (ps.goal_distance_m, t)
+        elif t - self.best_goal_d[1] > self.progress_time:
+            self.log_stop(s, 'no_progress')
+            return self.finish('no_progress')
         moving_cmd = abs(dbg.v_cmd) > 0.3
         no_plan = ps.status not in ('goal', 'frontier', 'goal_plan')
         if abs(s['v']) < 0.05 and (moving_cmd or no_plan):
@@ -167,19 +179,24 @@ class RunMonitor(Node):
         self.stops.append(info)
         self.get_logger().warn(f'stop: {info}')
 
+    def save(self, outcome):
+        rows = np.array(self.rows, dtype=float)
+        paths = np.concatenate(self.paths) if self.paths else np.zeros((0, 4))
+        tmp = self.run_dir / 'run.tmp.npz'
+        np.savez_compressed(tmp, ticks=rows, columns=np.array(COLUMNS), status=np.array(self.statuses), paths=paths)
+        tmp.replace(self.run_dir / 'run.npz')
+        summary = {'outcome': outcome, 'scenario': self.scenario, 'mu': self.mu, 'rocks': self.rocks,
+                   't_goal': self.t_goal, 'ticks': len(rows), 'stops': self.stops, **self.meta}
+        (self.run_dir / 'summary.tmp.json').write_text(json.dumps(summary, indent=2))
+        (self.run_dir / 'summary.tmp.json').replace(self.run_dir / 'summary.json')
+
     def finish(self, outcome):
         if self.finished:
             return
         self.finished = True
         self.outcome = outcome
-        rows = np.array(self.rows, dtype=float)
-        paths = np.concatenate(self.paths) if self.paths else np.zeros((0, 4))
-        np.savez_compressed(self.run_dir / 'run.npz', ticks=rows, columns=np.array(COLUMNS),
-                            status=np.array(self.statuses), paths=paths)
-        summary = {'outcome': outcome, 'scenario': self.scenario, 'mu': self.mu, 'rocks': self.rocks,
-                   't_goal': self.t_goal, 'ticks': len(rows), 'stops': self.stops, **self.meta}
-        (self.run_dir / 'summary.json').write_text(json.dumps(summary, indent=2))
-        self.get_logger().info(f'run finished: {outcome} after {len(rows)} ticks -> {self.run_dir}')
+        self.save(outcome)
+        self.get_logger().info(f'run finished: {outcome} after {len(self.rows)} ticks -> {self.run_dir}')
         for _ in range(3):
             self.done_pub.publish(String(data=outcome))
         raise SystemExit

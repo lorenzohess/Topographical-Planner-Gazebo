@@ -4,10 +4,13 @@
     sub /cmd_vel (Twist: linear.x = v, angular.z = v kappa), /controller/ack, /loop/done
 
 Each tick: publish the state at t, wait for /controller/ack stamped t, integrate tick_s with the
-latest command in substeps of substep_s, repeat. The model mimics the Gazebo plugin's limits:
-speed follows the command at most accel_max; the steering angle atan(L kappa), at most
-max_steer_deg, follows the command at most steer_rate (the xacro's steer joint velocity).
-No slip, flat ground.
+latest command in substeps of substep_s, repeat. The model follows Gazebo's AckermannSteering
+plugin (AckermannSteering.cc, UpdateVelocity) and the xacro:
+  - linear.x and angular.z each pass a rate limiter of accel_max (m/s^2 and rad/s^2);
+  - turn radius = v / omega, at least L / tan(max_steer) (the plugin's L / sin(steering_limit));
+  - the steering angle moves at steer_p_gain * (target - angle), at most steer_rate (the steer
+    joints' velocity limit); with the plugin's default gain 1.0 it lags by about 1 s;
+  - the vehicle speed is the limited command (no slip, flat ground).
 """
 
 from __future__ import annotations
@@ -33,6 +36,8 @@ class BicycleSim(Node):
         self.L = declare(self, 'wheelbase_m', 2.04178)
         self.dmax = math.radians(declare(self, 'max_steer_deg', 20.0))
         self.steer_rate = declare(self, 'steer_rate', 1.0)
+        self.steer_gain = declare(self, 'steer_p_gain', 1.0)
+        self.w = 0.0                     # rate-limited angular.z
         self.a_max = declare(self, 'accel_max', 3.0)
         self.tick_s = declare(self, 'tick_s', 0.05)
         self.sub_s = declare(self, 'substep_s', 0.001)
@@ -89,23 +94,27 @@ class BicycleSim(Node):
     def integrate(self):
         with self.cv:
             cmd = self.cmd
-        v_cmd = cmd.linear.x
-        if abs(v_cmd) > 1e-6:
-            d_cmd = math.atan(self.L * cmd.angular.z / v_cmd)
-        else:
-            d_cmd = self.delta
-        d_cmd = max(-self.dmax, min(self.dmax, d_cmd))
-        n = int(round(self.tick_s / self.sub_s))
+        h = self.sub_s
+        n = int(round(self.tick_s / h))
         wz = 0.0
+        r_min = self.L / math.tan(self.dmax)
         for _ in range(n):
-            dv = max(-self.a_max * self.sub_s, min(self.a_max * self.sub_s, v_cmd - self.v))
-            self.v += dv
-            dd = max(-self.steer_rate * self.sub_s, min(self.steer_rate * self.sub_s, d_cmd - self.delta))
-            self.delta += dd
+            self.v += max(-self.a_max * h, min(self.a_max * h, cmd.linear.x - self.v))
+            self.w += max(-self.a_max * h, min(self.a_max * h, cmd.angular.z - self.w))
+            if abs(self.w) < 1e-3:
+                d_t = 0.0
+            elif abs(self.v) > 1e-6:
+                R = self.v / self.w
+                R = math.copysign(max(abs(R), r_min), R)
+                d_t = math.atan(self.L / R)
+            else:
+                d_t = math.copysign(self.dmax, self.w)
+            rate = max(-self.steer_rate, min(self.steer_rate, self.steer_gain * (d_t - self.delta)))
+            self.delta += rate * h
             wz = self.v * math.tan(self.delta) / self.L
-            self.x += self.v * math.cos(self.yaw) * self.sub_s
-            self.y += self.v * math.sin(self.yaw) * self.sub_s
-            self.yaw += wz * self.sub_s
+            self.x += self.v * math.cos(self.yaw) * h
+            self.y += self.v * math.sin(self.yaw) * h
+            self.yaw += wz * h
         self.t_ns += int(round(self.tick_s * 1e9))
         return wz
 

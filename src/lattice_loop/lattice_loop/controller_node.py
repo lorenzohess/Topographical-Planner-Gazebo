@@ -61,7 +61,8 @@ class ControllerNode(Node):
         dt = 0.05 if self.last_t is None else max(1e-3, s['t'] - self.last_t)
         self.last_t = s['t']
         xy, yaw = path_from_msg(path)
-        out = self.tracker.update(s['x'], s['y'], s['yaw'], s['v'], xy, yaw, cap.v_plan, cap.stop_at_end, dt)
+        out = self.tracker.update(s['x'], s['y'], s['yaw'], s['v'], xy, yaw, cap.v_plan, cap.stop_at_end, dt,
+                                  v_target=cap.v_target, yaw_rate=s['wz'])
         cmd = Twist()
         cmd.linear.x = float(out.v_cmd)
         cmd.angular.z = float(out.v_cmd * out.kappa)

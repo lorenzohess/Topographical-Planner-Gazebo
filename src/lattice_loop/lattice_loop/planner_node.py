@@ -42,11 +42,14 @@ class PlannerNode(Node):
         v_min = declare(self, 'v_min_kmh', 5.0)
         max_err = declare(self, 'max_tracking_error_m', 1.0)
         reuse = declare(self, 'reuse_same_start', False)
+        v_tol = declare(self, 'v_meas_tolerance', 0.1)
+        commit_decel = declare(self, 'commit_decel', 2.0)
         cfg = load_config(scenario, mu, {'planner.window_m': float(window)})
         prmm = load_prmm(cfg)
         self.core = LoopPlanner(cfg, prmm, friction_map(cfg, prmm), start_mode=start_mode,
                                 max_tracking_error_m=max_err, lower_speed=lower, v_step_kmh=v_step,
-                                v_min_kmh=v_min, reuse_same_start=reuse)
+                                v_min_kmh=v_min, reuse_same_start=reuse, v_meas_tolerance=v_tol,
+                                commit_decel=commit_decel)
         gx = declare(self, 'goal_x', math.nan)
         gy = declare(self, 'goal_y', math.nan)
         if math.isnan(gx) or math.isnan(gy):

@@ -14,6 +14,8 @@ settle_s with no command. The run ends on /loop/done or after max_sim_time_s.
 
 from __future__ import annotations
 
+import re
+import subprocess
 import threading
 import time
 
@@ -42,6 +44,7 @@ class Stepper(Node):
         self.ack_timeout = declare(self, 'ack_timeout_s', 120.0)
         self.settle_wall = declare(self, 'settle_wall_s', 0.005)
         self.max_sim = declare(self, 'max_sim_time_s', 600.0)
+        self.model = declare(self, 'model', 'mrzr_d4')
         cb = ReentrantCallbackGroup()
         latched = QoSProfile(depth=5, reliability=ReliabilityPolicy.RELIABLE,
                              durability=DurabilityPolicy.TRANSIENT_LOCAL)
@@ -115,9 +118,26 @@ class Stepper(Node):
                     self.state_pub.publish(state)
         return True
 
+    def wait_model(self, timeout: float = 120.0) -> bool:
+        """Wait until the vehicle exists, without stepping: the ground-truth samples land on
+        multiples of their period only if the model is created at the paused start."""
+        end = time.monotonic() + timeout
+        while time.monotonic() < end:
+            try:
+                out = subprocess.run(['gz', 'model', '--list'], capture_output=True, text=True, timeout=10).stdout
+            except (OSError, subprocess.TimeoutExpired):
+                out = ''
+            if re.search(rf'^\s*-\s*{re.escape(self.model)}\s*$', out, re.M):
+                return True
+            time.sleep(0.5)
+        return False
+
     def run(self) -> None:
         self.get_logger().info(f'waiting for /world/{self.world}/control')
         self.client.wait_for_service()
+        if not self.wait_model():
+            self.get_logger().error(f'model {self.model} did not appear')
+            return
         # Settle: the vehicle drops onto the ground with no command.
         settle = int(round(self.settle_s * 1e9 / self.step_ns))
         settle -= settle % self.steps

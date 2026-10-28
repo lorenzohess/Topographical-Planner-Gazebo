@@ -64,6 +64,9 @@
   <!-- Tire friction coefficient. DART takes the smaller of the two surfaces' coefficients, so with
        the tire at 1.0 the ground's value (terrain_to_world's friction option, at most 1) is the one that applies. -->
   <xacro:arg name="wheel_mu" default="1.0"/>
+  <!-- AckermannSteering's P gain from steering-angle error to steer-joint speed [1/s]. 1.0 is the
+       plugin's default (used before this arg existed): the angle follows with a ~1 s time constant. -->
+  <xacro:arg name="steer_p_gain" default="1.0"/>
 
   <!-- ===================== Parameters ===================== -->
   <xacro:property name="wheel_radius" value="0.318853"/>    <!-- r -->
@@ -541,6 +544,7 @@
       <wheel_radius>${wheel_radius}</wheel_radius>
       <!-- caps the turn at L / sin(limit) = r_min (see the header) -->
       <steering_limit>${asin(tan(max_steer))}</steering_limit>
+      <steer_p_gain>$(arg steer_p_gain)</steer_p_gain>
       <!-- linear speed [m/s] and acceleration [m/s^2]; accel is a placeholder -->
       <min_velocity>-5.0</min_velocity>
       <max_velocity>${top_speed}</max_velocity>

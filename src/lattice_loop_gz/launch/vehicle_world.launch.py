@@ -54,7 +54,7 @@ def setup(context):
     z = (ground if ground is not None else 0.0) + float(arg(context, 'z_offset'))
 
     xacro_path = os.path.join(get_package_share_directory('stateLattice'), 'urdf', 'mrzr_d4.urdf.xacro')
-    mappings = {k: arg(context, k) for k in ('wheel_slip', 'slip_scale', 'wheel_mu', 'gt_odom_rate')}
+    mappings = {k: arg(context, k) for k in ('wheel_slip', 'slip_scale', 'wheel_mu', 'gt_odom_rate', 'steer_p_gain')}
     urdf = xacro.process_file(xacro_path, mappings=mappings).toxml()
     urdf_path = os.path.join(run_dir, 'mrzr_d4.urdf')
     with open(urdf_path, 'w') as f:
@@ -98,6 +98,7 @@ def generate_launch_description():
         'slip_scale': ('1.0', 'multiplies the slip compliances (1: F_z / C_alpha)'),
         'wheel_mu': ('1.0', 'tire friction coefficient (DART uses min(tire, ground))'),
         'gt_odom_rate': ('100', 'ground-truth odometry rate [Hz of sim time]'),
+        'steer_p_gain': ('1.0', 'Ackermann plugin steering P gain [1/s] (1.0 = plugin default)'),
         'record_path': ('', 'Gazebo state log directory ("" = no log)'),
         'record_period': ('0.02', 'Gazebo state log period [s of sim time]'),
     }

@@ -27,6 +27,7 @@ def setup(context):
     os.makedirs(run_dir, exist_ok=True)
     actions = [Node(package='lattice_loop', executable='bicycle_sim', name='bicycle_sim', output='screen',
                     parameters=[{'x': sc['start']['x_m'], 'y': sc['start']['y_m'], 'yaw_deg': yaw_deg,
+                                 'steer_p_gain': float(LC('steer_p_gain').perform(context)),
                                  'max_sim_time_s': float(LC('max_sim_time_s').perform(context)) + 5.0}])]
     if LC('bag').perform(context).lower() in ('true', '1'):
         actions.append(ExecuteProcess(cmd=['ros2', 'bag', 'record', '-s', 'mcap', '-o', os.path.join(run_dir, 'bag'),
@@ -36,7 +37,8 @@ def setup(context):
 
 def generate_launch_description():
     share = get_package_share_directory('lattice_loop')
-    args = {**ARGS, 'bag': ('true', 'record a rosbag (mcap) in run_dir/bag')}
+    args = {**ARGS, 'bag': ('true', 'record a rosbag (mcap) in run_dir/bag'),
+            'steer_p_gain': ('10.0', 'stand-in steering P gain [1/s] (as gz_loop; 1.0 = the Gazebo plugin default)')}
     return LaunchDescription(
         [DeclareLaunchArgument(k, default_value=v, description=d) for k, (v, d) in args.items()] + [
             IncludeLaunchDescription(PythonLaunchDescriptionSource(os.path.join(share, 'launch', 'nodes.launch.py')),

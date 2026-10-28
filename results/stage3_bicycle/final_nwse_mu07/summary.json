@@ -1,0 +1,12 @@
+{
+  "outcome": "goal",
+  "scenario": "terrain_0100_nw_se",
+  "mu": 0.7,
+  "rocks": true,
+  "t_goal": 28.7,
+  "ticks": 540,
+  "stops": [],
+  "vehicle": "bicycle",
+  "window_m": 20,
+  "start_mode": "committed"
+}

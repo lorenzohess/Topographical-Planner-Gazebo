@@ -120,6 +120,46 @@ A perfect follower moves the pose along each published path by v·dt (dt = 0.05 
   - Both modes stay in the code (`start_mode` parameter).
 - Search time is not a problem at a 20 m window: mean 14 ms, max 0.17 s, every tick. There was no need to shrink the window.
 
+## Stage 3: controller, tested against the bicycle stand-in
+
+`lattice_loop/pure_pursuit.py` (no ROS) and `controller_node.py`. Unit tests (forward, reverse, cusp) are in `src/lattice_loop/test/test_pure_pursuit.py`: 4 pass.
+
+- **Steering.** Pure pursuit on the rear-axle centre: κ = 2 y_l / (x_l² + y_l²) to a lookahead point 1.5 m + 0.25 s·|v| ahead (6 m at most), clamped to tan 20° / L. The command is `linear.x = v`, `angular.z = v·κ`.
+- **Gear.** Inferred from the path. A pose faces the way the vehicle faces, so a segment pointing against the facing is driven in reverse; segments under 1 cm take the next segment's gear.
+  - The tracker follows the first run of one gear and stops at its end before switching.
+  - It remembers a cusp it has passed, so a path that still starts before that cusp does not send it back.
+- **Speed.** The reference is min(v_plan, v_target): the cap is never exceeded, and an overshoot decays (open question 1).
+  - Reverse: at most 2 m/s.
+  - Stops (cusps, the goal, the end of a no-plan path): the reference drops to sqrt(2 a d) with a = 2 m/s².
+  - **Curvature preview:** the vehicle reaches every point of the next 15 m no faster than sqrt(a_lat_max / κ), with a_lat_max = 2.5 m/s², so about 3.9 m/s on the tightest arcs.
+  - A PID on the true speed (kp 0.5, ki 0.4) runs on top of the plugin's own wheel-speed control.
+- **Projection.** The vehicle is placed on a path at the *first* local minimum of distance along it, not the global one (`first_local_min`). With the global minimum, a vehicle 0.17 m off its lane snapped onto a later, parallel diagonal lane of the same plan, and the plans jumped 0.28 m sideways every tick.
+- **Bicycle stand-in** (`bicycle_sim.py`): same topics and lock-step protocol as the Gazebo side. It reproduces the AckermannSteering plugin's command path: rate limits of ±3 on v and ω, R ≥ L / tan 20°, and the steering angle moving at `steer_p_gain`·(target − angle), at most 1 rad/s.
+
+| Bicycle run (lock-step, 20 m window unless noted) | Outcome | Driven [m] | Reverse [m] / gear changes | Tracking error max / RMS [m] | Min ρ (heading) | Peak a_lat [m/s²] | Sim time to goal [s] |
+|---|---|---|---|---|---|---|---|
+| SW→NE μ 0.7, no steering lag, no curvature limit (early version) | goal | 118.93 | 0 / 0 | 0.229 / 0.052 | 1.697 | 5.25 | 23.45 |
+| SW→NE μ 0.7, steering gain 10 (final controller) | goal | 119.12 | 0 / 0 | 0.115 / 0.028 | 1.697 | 2.64 | 25.35 |
+| NW→SE μ 0.7, steering gain 10 (final controller) | goal | 120.03 | 0 / 0 | 0.098 / 0.030 | 1.492 | 2.37 | 26.70 |
+| NW→SE μ 0.3, **window 10 m**, steering gain 10 | timeout (cycles at (90, 40)) | 296.65 | 100.3 / 51 | 0.169 / 0.023 | 1.431 | 3.93 | — |
+| SW→NE μ 0.7, **steering gain 1** (plugin default) | goal | 207.09 | 58.8 / 23 | 1.721 / 0.455 | **0.11** | 3.10 | 81.0 |
+| SW→NE μ 0.7, steering gain 1, curvature feedback K = 4 | goal | 184.58 | 32.3 / 19 | 1.68 / 0.419 | 0.155 | 4.82 | 70.2 |
+
+Basic sim on the same settings: SW→NE 119.42 m, NW→SE 120.33 m, NW→SE μ 0.3 at a 10 m window 152.29 m (41.1 m reverse). Plots: `results/stage3_bicycle/*/run.png`.
+
+What these runs showed:
+- **Steering lag dominates tracking.** With the plugin's default steering gain (1/s, about 1 s lag) the stand-in cannot follow the lattice's curvature jumps at 20 km/h.
+  - The tightest arcs need full lock, and switching from left to right lock takes ≥ 0.7 s, about 4 m of travel.
+  - The errors trigger snapped restarts, reverse manoeuvres and passes over lethal cells (ρ 0.11).
+  - A curvature feedback loop (κ_des + K(κ_des − r/v)) helped only a little, so it is off by default (`steer_feedback`).
+  - With gain 10, which leaves the 1 rad/s rate limit as the only constraint, tracking error is under 0.12 m.
+  - **The Gazebo runs below use `steer_p_gain = 10`** (new xacro arg; the xacro default stays 1.0). Gazebo run "steering gain 1" in stage 4 shows the default.
+- **Stopping distance.** The sim's vehicle stops instantly; this one does not. A new plan that starts with reverse while the vehicle does 5.6 m/s forward overshoots the cusp.
+  - The planner now refuses a gear change closer than v²/(2·2 m/s²) + 0.3 m. Instead it commits the next primitive of the current plan and searches again from its end (open question 3).
+  - In the 10 m-window, μ = 0.3 case this rule makes the vehicle cycle: it commits deeper into a pocket the planner wanted to back out of, then drives back in.
+  - The run monitor now ends such runs as `no_progress` (not 1 m closer to the goal in 40 s), the counterpart of the sim's `loop`.
+  - With the brief's 20 m window, the basic sim never reverses on these scenarios.
+
 ## Changes to vendored code
 
 Each item is meant to be ported back.
@@ -139,7 +179,8 @@ Each item is meant to be ported back.
 ### `vendor/ros2_simulation` (teammate's package)
 
 1. `src/stateLattice/urdf/mrzr_d4.urdf.xacro`:
-   - New xacro args: `gt_odom` (default true), `gt_odom_rate` (100), `wheel_slip` (default **false**, so behaviour is unchanged unless asked for), `slip_scale` (1.0) and `wheel_mu` (1.0).
+   - New xacro args: `gt_odom` (default true), `gt_odom_rate` (100), `wheel_slip` (default **false**, so behaviour is unchanged unless asked for), `slip_scale` (1.0), `wheel_mu` (1.0) and `steer_p_gain` (1.0).
+   - `steer_p_gain` is written into the AckermannSteering plugin; 1.0 is the plugin's own default, so the default behaviour is unchanged. The loop runs with 10 (stage 3).
    - OdometryPublisher block (ground truth; see stage 1).
    - WheelSlip block, with per-tire F_z computed from the model's masses and the planner's placeholder C_α.
    - Per-tire `<gazebo reference>` with `mu1`/`mu2` = `wheel_mu` and `fdir1 = 0 0 1`.
@@ -147,4 +188,27 @@ Each item is meant to be ported back.
 
 ## Open questions
 
-(filled in as stages complete)
+1. **Controller speed reference.** The brief has v_plan = max(v_measured, v_target) as the controller's cap.
+   - If the controller tracks the cap itself, any overshoot (downhill, PID) raises the next cap, so the speed never comes back down. It also rejects the lattice's tightest turns, as the first Gazebo run showed.
+   - The controller now tracks min(v_plan, v_target) and never exceeds v_plan.
+   - Is that the intended reading?
+2. **Speed noise against model 1b.** The lattice's tightest turn is exactly R_1b(v_target), and `ssp`'s too-tight check has 0.1 % slack. Any measured speed above v_target therefore drops those turns.
+   - I count a measured speed up to v_target + 0.1 m/s as v_target (`v_meas_tolerance`). Is a tolerance acceptable, and how large?
+3. **Gear changes within the stopping distance.** The sim's vehicle stops instantly; the Gazebo vehicle needs v²/(2a), 7.7 m at 20 km/h and 2 m/s².
+   - In committed mode, a new plan that changes gear closer than that is replaced by a search from the next committed primitive's end node.
+   - Otherwise the vehicle overshoots the cusp, sometimes onto lethal cells.
+   - Is this rule acceptable, or should the planner know about stopping distance?
+4. **Steering response.** The plugin's `steer_p_gain` defaults to 1.0. The xacro never set it, so the steering angle follows the command with about a 1 s time constant, inside the joints' 1 rad/s limit.
+   - What does the real MRZR's steering do?
+   - A new xacro arg (`steer_p_gain`, default 1.0, unchanged) lets the team change it.
+5. **Lattice turns at full lock.** At 20 km/h with model 1b, the tightest lattice turns (R = 5.99 m) need full steering lock on the Gazebo vehicle. With WheelSlip they need slightly more, which leaves no steering to correct errors (`context/gazebo-notes.md` §5 predicted this).
+   - The controller slows to sqrt(a_lat_max / κ) ahead of tight arcs (a_lat_max = 2.5 m/s²).
+   - Should the lattice be built at a larger radius than the vehicle's limit instead?
+6. **PRMM on the no-rocks world.** The only PRMM is computed from the rocky terrain. On `terrain_0100_norocks` the planner therefore still avoids rocks that are not there. Is a no-rocks PRMM wanted?
+7. **WheelSlip.**
+   - The longitudinal compliance uses the lateral value; there is no longitudinal stiffness.
+   - C_α is the planner's passenger-car placeholder, scaled to the Gazebo vehicle's F_z.
+   - At low wheel speed the plugin makes the tire stiff (the slip is proportional to spin speed).
+8. **DART friction pyramid.** Without slip, the sliding plateau was 3 % above μ g; DART limits the two friction directions separately.
+9. **Local map not in the rosbags.** The local map is 4.1 MB per tick (281 × 281 cells × 13 float32 layers), about 2 GB per run. The bags therefore leave it out; it can be regenerated from the pose and the PRMM.
+10. **`ssp` test `test_deterministic`** fails on a wall-clock field (stage 0). Should the test exclude `plan_over_drive_ratio_max`?
