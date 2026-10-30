@@ -4,7 +4,10 @@ Gazebo stays paused. Each tick:
   1. publish the vehicle state at sim time t on /vehicle/state (the ground-truth odometry
      sample stamped t: pose and twist of base_link, frame map);
   2. wait for /controller/ack stamped t: perception, planner and controller have run on it and
-     /cmd_vel is out (plus settle_wall_s of wall time for the bridge to forward it);
+     /cmd_vel is out; then wait until Gazebo's /cmd_vel (echoed back as /gz/cmd_vel) carries this
+     tick's command, rebuilt from /controller/debug stamped t (plus settle_wall_s of wall time for
+     the Ackermann plugin, a subscriber of the same Gazebo topic). Without the second wait, a busy
+     bridge lets Gazebo run part of the tick on the previous command, so runs would differ;
   3. advance steps_per_tick physics steps through /world/<name>/control (ControlWorld,
      multi_step, pause = true); the service returns on acceptance, so
   4. wait for the ground-truth sample stamped t + steps_per_tick * step_size.
@@ -21,6 +24,8 @@ import time
 
 import rclpy
 from lattice_loop.ros_conv import declare
+from geometry_msgs.msg import Twist
+from lattice_loop_msgs.msg import ControllerDebug
 from nav_msgs.msg import Odometry
 from rclpy.callback_groups import ReentrantCallbackGroup
 from rclpy.executors import MultiThreadedExecutor
@@ -43,6 +48,7 @@ class Stepper(Node):
         self.settle_s = declare(self, 'settle_s', 2.0)
         self.ack_timeout = declare(self, 'ack_timeout_s', 300.0)
         self.settle_wall = declare(self, 'settle_wall_s', 0.005)
+        self.cmd_timeout = declare(self, 'cmd_timeout_s', 5.0)
         self.max_sim = declare(self, 'max_sim_time_s', 600.0)
         self.model = declare(self, 'model', 'mrzr_d4')
         cb = ReentrantCallbackGroup()
@@ -52,11 +58,16 @@ class Stepper(Node):
         self.create_subscription(Odometry, '/ground_truth/odom', self.on_odom, 200, callback_group=cb)
         self.create_subscription(Header, '/controller/ack', self.on_ack, latched, callback_group=cb)
         self.create_subscription(String, '/loop/done', self.on_done, 10, callback_group=cb)
+        self.create_subscription(ControllerDebug, '/controller/debug', self.on_debug, 50, callback_group=cb)
+        self.create_subscription(Twist, '/gz/cmd_vel', self.on_echo, 50, callback_group=cb)
         self.client = self.create_client(ControlWorld, f'/world/{self.world}/control', callback_group=cb)
         self.cv = threading.Condition()
         self.odom: dict[int, Odometry] = {}
         self.last_odom_ns = -1
         self.acked_ns = -1
+        self.cmds: dict[int, tuple[float, float]] = {}   # tick stamp -> (linear.x, angular.z) sent
+        self.echo: tuple[float, float] | None = None     # latest command on Gazebo's /cmd_vel
+        self.cmd_late = 0                                # ticks stepped without seeing the echo
         self.done = False
         self.ticks = 0
         self.wall = {'step': 0.0, 'loop': 0.0}
@@ -74,6 +85,17 @@ class Stepper(Node):
     def on_ack(self, h: Header):
         with self.cv:
             self.acked_ns = max(self.acked_ns, stamp_ns(h.stamp))
+            self.cv.notify_all()
+
+    def on_debug(self, m: ControllerDebug):
+        with self.cv:
+            # the controller's Twist: linear.x = v_cmd, angular.z = v_cmd * kappa (same floats)
+            self.cmds[stamp_ns(m.header.stamp)] = (float(m.v_cmd), float(m.v_cmd * m.kappa))
+            self.cv.notify_all()
+
+    def on_echo(self, m: Twist):
+        with self.cv:
+            self.echo = (m.linear.x, m.angular.z)
             self.cv.notify_all()
 
     def on_done(self, m: String):
@@ -118,6 +140,19 @@ class Stepper(Node):
                     self.state_pub.publish(state)
         return True
 
+    def wait_cmd(self, ns: int) -> bool:
+        """Wait until Gazebo's /cmd_vel carries the command of tick ns. False after cmd_timeout_s."""
+        end = time.monotonic() + self.cmd_timeout
+        with self.cv:
+            while not self.done and (ns not in self.cmds or self.echo != self.cmds[ns]):
+                left = end - time.monotonic()
+                if left <= 0:
+                    return False
+                self.cv.wait(left)
+            for k in [k for k in self.cmds if k <= ns]:
+                del self.cmds[k]
+        return True
+
     def wait_model(self, timeout: float = 120.0) -> bool:
         """Wait until the vehicle exists, without stepping: the ground-truth samples land on
         multiples of their period only if the model is created at the paused start."""
@@ -160,9 +195,13 @@ class Stepper(Node):
                 break
             if self.done:
                 break
+            if not self.wait_cmd(t_ns):
+                self.cmd_late += 1
+                self.get_logger().warn(f'tick t = {t_ns * 1e-9:.3f} s: its command did not show on Gazebo\'s '
+                                       f'/cmd_vel within {self.cmd_timeout} s; stepping anyway')
             t1 = time.monotonic()
             self.wall['loop'] += t1 - t0
-            time.sleep(self.settle_wall)        # let the bridge forward /cmd_vel to Gazebo
+            time.sleep(self.settle_wall)        # let the Ackermann plugin take it too
             self.step(self.steps)
             t_ns += self.steps * self.step_ns
             m = self.wait_odom(t_ns)
@@ -180,7 +219,8 @@ class Stepper(Node):
             if t_ns * 1e-9 >= self.max_sim:
                 self.get_logger().warn(f'max_sim_time_s {self.max_sim} reached')
                 break
-        self.get_logger().info(f'stepper stops at t = {t_ns * 1e-9:.3f} s after {self.ticks} ticks')
+        self.get_logger().info(f'stepper stops at t = {t_ns * 1e-9:.3f} s after {self.ticks} ticks; '
+                               f'{self.cmd_late} stepped without their command confirmed')
 
 
 def main():

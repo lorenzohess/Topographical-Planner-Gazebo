@@ -41,7 +41,7 @@ COLUMNS = ['t', 'x', 'y', 'z', 'roll', 'pitch', 'yaw', 'v', 'vy', 'wz',
            'v_plan', 'v_target', 'stop_at_end', 'plan_time_s', 'searches', 'expansions', 'rejected',
            'tracking_error_m', 'goal_distance_m', 'start_i', 'start_j', 'start_k',
            'gear', 'v_ref', 'v_cmd', 'kappa', 'cross_track_m', 'heading_error_rad', 'remaining_m',
-           'target_x', 'target_y', 'path_len_m']
+           'target_x', 'target_y', 'path_len_m', 'start_exempt_cells']
 
 
 class RunMonitor(Node):
@@ -101,7 +101,8 @@ class RunMonitor(Node):
                           cap.v_plan, cap.v_target, float(cap.stop_at_end), ps.plan_time_s, ps.searches,
                           ps.expansions, ps.rejected, ps.tracking_error_m, ps.goal_distance_m,
                           ps.start_i, ps.start_j, ps.start_k, dbg.gear, dbg.v_ref, dbg.v_cmd, dbg.kappa,
-                          dbg.cross_track_m, dbg.heading_error_rad, dbg.remaining_m, dbg.target_x, dbg.target_y, plen])
+                          dbg.cross_track_m, dbg.heading_error_rad, dbg.remaining_m, dbg.target_x, dbg.target_y, plen,
+                          ps.start_exempt_cells])
         self.statuses.append(ps.status)
         self.paths.append(np.c_[np.full(len(xy), len(self.rows) - 1), xy, yaw] if len(xy) else np.zeros((0, 4)))
         if len(self.rows) % 200 == 0:

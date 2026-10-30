@@ -13,6 +13,7 @@ Bridged (ROS <- Gazebo unless noted):
     /clock                      rosgraph_msgs/Clock
     /ground_truth/odom          nav_msgs/Odometry      true pose and twist of base_link (map = world)
     /cmd_vel                    geometry_msgs/Twist    ROS -> Gazebo (Ackermann plugin)
+    /gz/cmd_vel                 geometry_msgs/Twist    Gazebo's /cmd_vel, echoed back (the stepper checks it)
     /world/<name>/control       ros_gz_interfaces/srv/ControlWorld (service; the stepper uses it)
 """
 
@@ -29,6 +30,10 @@ from launch_ros.actions import Node
 from lattice_loop_gz.worlds import flat_world, loop_copy, terrain_height, world_name
 
 MODEL = 'mrzr_d4'
+# box: four wheels and one box body with its underside at wheel-center height, as the PRMM assumes
+# detailed: the teammate's MRZR D4 model (body 0.30 m above the ground, nose overhang)
+VEHICLES = {'box': ('lattice_loop_gz', 'mrzr_box.urdf.xacro'),
+            'detailed': ('stateLattice', 'mrzr_d4.urdf.xacro')}
 
 
 def arg(context, name):
@@ -54,7 +59,11 @@ def setup(context):
     ground = terrain_height(sdf, x, y)
     z = (ground if ground is not None else 0.0) + float(arg(context, 'z_offset'))
 
-    xacro_path = os.path.join(get_package_share_directory('stateLattice'), 'urdf', 'mrzr_d4.urdf.xacro')
+    vehicle = arg(context, 'vehicle')
+    if vehicle not in VEHICLES:
+        raise RuntimeError(f"vehicle must be one of {sorted(VEHICLES)}, not {vehicle!r}")
+    package, filename = VEHICLES[vehicle]
+    xacro_path = os.path.join(get_package_share_directory(package), 'urdf', filename)
     mappings = {k: arg(context, k) for k in ('wheel_slip', 'slip_scale', 'wheel_mu', 'gt_odom_rate', 'steer_p_gain')}
     urdf = xacro.process_file(xacro_path, mappings=mappings).toxml()
     urdf_path = os.path.join(run_dir, 'mrzr_d4.urdf')
@@ -68,7 +77,7 @@ def setup(context):
     if record:
         gz_cmd += ['--record-path', os.path.abspath(record), '--record-period', arg(context, 'record_period'),
                    '--log-overwrite']
-    print(f'[vehicle_world] world {name} ({sdf}); {MODEL} at ({x:.2f}, {y:.2f}, {z:.3f}), '
+    print(f'[vehicle_world] world {name} ({sdf}); {MODEL} ({vehicle}) at ({x:.2f}, {y:.2f}, {z:.3f}), '
           f'yaw {math.degrees(yaw):.1f} deg; xacro {mappings}', flush=True)
     actions = []
     if arg(context, 'gui').lower() in ('true', '1'):
@@ -91,6 +100,10 @@ def setup(context):
                         '/cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist',
                         f'/world/{name}/control@ros_gz_interfaces/srv/ControlWorld'],
              parameters=[{'use_sim_time': True}]),
+        # Gazebo's /cmd_vel back to ROS as /gz/cmd_vel: the stepper steps once the tick's command is on it
+        Node(package='ros_gz_bridge', executable='parameter_bridge', name='cmd_echo_bridge', output='screen',
+             arguments=['/cmd_vel@geometry_msgs/msg/Twist[gz.msgs.Twist'],
+             remappings=[('/cmd_vel', '/gz/cmd_vel')]),
     ]
 
 
@@ -104,6 +117,7 @@ def generate_launch_description():
         'yaw_deg': ('0.0', 'spawn yaw [deg], ROS convention'),
         'z_offset': ('0.1', 'spawn height above the highest ground within 2 m [m]'),
         'paused': ('true', 'start paused (lock-step) or running'),
+        'vehicle': ('box', 'box (body at wheel-center height, as the PRMM assumes) or detailed (MRZR D4 model)'),
         'wheel_slip': ('true', 'WheelSlip on the four tires'),
         'slip_scale': ('1.0', 'multiplies the slip compliances (1: F_z / C_alpha)'),
         'wheel_mu': ('1.0', 'tire friction coefficient (DART uses min(tire, ground))'),

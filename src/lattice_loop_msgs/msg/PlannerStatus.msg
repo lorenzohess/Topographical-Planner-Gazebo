@@ -14,3 +14,4 @@ float64 v_target
 float64 v_measured
 float64 tracking_error_m     # distance from the vehicle to the path published at the previous tick
 float64 goal_distance_m
+int32 start_exempt_cells     # lethal cells under the footprint at the search start, ignored (0: none)

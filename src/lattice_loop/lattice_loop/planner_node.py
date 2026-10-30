@@ -25,6 +25,7 @@ from rclpy.node import Node
 from lattice_loop_msgs.msg import LocalMap as LocalMapMsg
 from lattice_loop_msgs.msg import PlannerStatus, SpeedCap
 
+from . import footprint as fp
 from .maps import friction_map, load_config, load_prmm
 from .planner_core import LoopPlanner
 from .ros_conv import LATCHED, RELIABLE, local_map_from_msg, path_to_msg, stamp_ns, state_of, declare
@@ -41,33 +42,41 @@ class PlannerNode(Node):
         v_step = declare(self, 'v_step_kmh', 5.0)
         v_min = declare(self, 'v_min_kmh', 5.0)
         max_err = declare(self, 'max_tracking_error_m', 1.0)
-        reuse = declare(self, 'reuse_same_start', False)
+        reuse = declare(self, 'reuse_same_start', True)
         v_tol = declare(self, 'v_meas_tolerance', 0.1)
         commit_decel = declare(self, 'commit_decel', 2.0)
         rho_point = declare(self, 'rho_point', 'leading')
         if rho_point not in ('leading', 'rear_axle'):
             raise ValueError(f'rho_point must be leading or rear_axle, not {rho_point!r}')
         prmm_heading = declare(self, 'prmm_heading', 'cw_from_y')
+        kind = declare(self, 'footprint', 'underbody')
+        margin = declare(self, 'footprint_margin_m', 0.1)
+        body = declare(self, 'vehicle', 'box')
         v = load_config(scenario, mu)['vehicle']
+        foot = fp.make(kind, body, v, float(margin))
         # leading: rho at the vehicle's leading edge, ssp's footprint (front L + r driving forward,
-        # rear r behind the rear axle in reverse); rear_axle: at the reference point (ssp's default)
-        front, rear = ((v['wheelbase_m'] + v['tire_radius_m'], v['tire_radius_m']) if rho_point == 'leading'
-                       else (0.0, 0.0))
+        # rear r behind the rear axle in reverse); rear_axle: at the reference point (ssp's default).
+        # With a footprint, ssp's own line of cells is the rear axle's (costs, curvature, friction).
+        front, rear = ((v['wheelbase_m'] + v['tire_radius_m'], v['tire_radius_m'])
+                       if rho_point == 'leading' and foot is None else (0.0, 0.0))
         cfg = load_config(scenario, mu, {'planner.window_m': float(window), 'costfield.rho_point_front_m': front,
                                          'costfield.rho_point_rear_m': rear, 'costfield.prmm_heading': prmm_heading})
         prmm = load_prmm(cfg)
         self.core = LoopPlanner(cfg, prmm, friction_map(cfg, prmm), start_mode=start_mode,
                                 max_tracking_error_m=max_err, lower_speed=lower, v_step_kmh=v_step,
                                 v_min_kmh=v_min, reuse_same_start=reuse, v_meas_tolerance=v_tol,
-                                commit_decel=commit_decel)
+                                commit_decel=commit_decel, footprint=foot)
         gx = declare(self, 'goal_x', math.nan)
         gy = declare(self, 'goal_y', math.nan)
         if math.isnan(gx) or math.isnan(gy):
             gx, gy = cfg['scenario']['goal']['x_m'], cfg['scenario']['goal']['y_m']
         t_h = self.core.set_goal(gx, gy)
+        where = (f'rho at {rho_point} (front {front:.2f} m, rear {rear:.2f} m)' if foot is None else
+                 f'footprint {kind} of the {body} vehicle, x {foot.check[0]:.2f}..{foot.check[1]:.2f} m, '
+                 f'y +-{foot.check[2]:.2f} m (margin {margin} m), {self.core.footprint_entries} cells traced; '
+                 f'outline on the map')
         self.get_logger().info(
-            f'{scenario}, mu {mu}, window {window} m, start {start_mode}, rho at {rho_point} '
-            f'(front {front:.2f} m, rear {rear:.2f} m), PRMM heading {prmm_heading}; lattice '
+            f'{scenario}, mu {mu}, window {window} m, start {start_mode}, {where}, PRMM heading {prmm_heading}; lattice '
             f'{[p.name for p in self.core.lattice_paths]}; goal ({gx}, {gy}), heuristic {t_h:.2f} s')
         self.states: dict[int, Odometry] = {}
         self.maps: dict[int, LocalMapMsg] = {}
@@ -114,10 +123,14 @@ class PlannerNode(Node):
                            plan_time_s=float(r.plan_time_s), searches=int(r.searches),
                            expansions=int(r.expansions), rejected=int(r.rejected), v_plan=float(r.v_plan),
                            v_target=float(r.v_target), v_measured=float(r.v_measured),
-                           tracking_error_m=float(r.tracking_error_m), goal_distance_m=float(r.goal_distance_m))
+                           tracking_error_m=float(r.tracking_error_m), goal_distance_m=float(r.goal_distance_m),
+                           start_exempt_cells=int(r.start_exempt))
         self.pub_status.publish(st)
         self.pub_cap.publish(cap)
         self.pub_path.publish(path_to_msg(r.path.xy, r.path.yaw, header))
+        if r.start_exempt:
+            self.get_logger().warn(f't = {s["t"]:.2f} s: footprint at the search start {r.start} covers '
+                                   f'{r.start_exempt} lethal cells; ignored in this search', throttle_duration_sec=1.0)
         if r.status not in ('frontier', 'goal', 'goal_plan', 'goal_reached'):
             self.get_logger().warn(f't = {s["t"]:.2f} s: {r.status} from {r.start} at ({s["x"]:.2f}, {s["y"]:.2f})',
                                    throttle_duration_sec=1.0)

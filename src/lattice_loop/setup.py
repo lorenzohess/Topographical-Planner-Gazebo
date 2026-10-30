@@ -27,6 +27,7 @@ setup(
             'controller = lattice_loop.controller_node:main',
             'bicycle_sim = lattice_loop.bicycle_sim:main',
             'run_monitor = lattice_loop.run_monitor:main',
+            'prmmviz_bridge = lattice_loop.prmmviz_bridge:main',
         ],
     },
 )

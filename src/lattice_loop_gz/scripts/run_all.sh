@@ -11,8 +11,13 @@
 #                                                               runs <name>_rear10 (checks the margin alone)
 #   src/lattice_loop_gz/scripts/run_all.sh leadyaw [NAME_FILTER] leading edge, PRMM heading index = yaw
 #                                                               (prmm_heading:=ccw_from_x): runs <name>_leadyaw
+#   src/lattice_loop_gz/scripts/run_all.sh footprint [NAME_FILTER] the current defaults (box vehicle, underbody
+#                                                               footprint): runs <name>_fp
+# The first four are the sets in RESULTS.md: rho read on one line of cells (footprint:=point), the
+# detailed vehicle, a search every tick. They overwrite those runs' folders in results/runs.
 HERE=$(cd "$(dirname "$0")" && pwd)
 SET=${1:-lead}
+STAGE4="footprint:=point vehicle:=detailed reuse_same_start:=false"
 FILTER=${2:-}
 BASE="
 swne_norocks_mu07 terrain_0100_sw_ne 0.7 false
@@ -29,15 +34,16 @@ swne_rocks_mu03 terrain_0100_sw_ne 0.3 true
 nwse_rocks_mu03 terrain_0100_nw_se 0.3 true
 "
 case "$SET" in
-  lead)   SUFFIX=_lead;   ARGS="rho_point:=leading crop_margin_m:=10.0"; EXTRA="" ;;
-  rear)   SUFFIX="";      ARGS="rho_point:=rear_axle crop_margin_m:=4.0"
+  lead)   SUFFIX=_lead;   ARGS="$STAGE4 rho_point:=leading crop_margin_m:=10.0"; EXTRA="" ;;
+  rear)   SUFFIX="";      ARGS="$STAGE4 rho_point:=rear_axle crop_margin_m:=4.0"
           EXTRA="
 swne_norocks_mu07_steergain1 terrain_0100_sw_ne 0.7 false steer_p_gain:=1.0
 swne_norocks_mu07_snapped terrain_0100_sw_ne 0.7 false start_mode:=snapped
 " ;;
-  rear10) SUFFIX=_rear10; ARGS="rho_point:=rear_axle crop_margin_m:=10.0"; EXTRA="" ;;
-  leadyaw) SUFFIX=_leadyaw; ARGS="rho_point:=leading crop_margin_m:=10.0 prmm_heading:=ccw_from_x"; EXTRA="" ;;
-  *) echo "usage: $0 lead|rear|rear10|leadyaw [NAME_FILTER]"; exit 2 ;;
+  rear10) SUFFIX=_rear10; ARGS="$STAGE4 rho_point:=rear_axle crop_margin_m:=10.0"; EXTRA="" ;;
+  leadyaw) SUFFIX=_leadyaw; ARGS="$STAGE4 rho_point:=leading crop_margin_m:=10.0 prmm_heading:=ccw_from_x"; EXTRA="" ;;
+  footprint) SUFFIX=_fp;  ARGS=""; EXTRA="" ;;
+  *) echo "usage: $0 lead|rear|rear10|leadyaw|footprint [NAME_FILTER]"; exit 2 ;;
 esac
 RUNS=$(echo "$BASE" | awk -v s="$SUFFIX" 'NF {print $1 s, $2, $3, $4}')
 RUNS="$RUNS

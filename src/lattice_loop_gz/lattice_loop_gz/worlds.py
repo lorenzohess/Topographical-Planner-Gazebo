@@ -28,8 +28,10 @@ def loop_copy(sdf_path: str, real_time_factor: float = 0.0, sensors: bool = Fals
         text = re.sub(r'\s*<plugin filename="gz-sim-sensors-system".*?</plugin>', '', text, flags=re.S)
         text = re.sub(r'\s*<plugin filename="gz-sim-imu-system"[^>]*/>', '', text)
     out = sdf_path[:-4] + '_loop.sdf'
-    with open(out, 'w') as f:
+    tmp = f'{out}.{os.getpid()}.tmp'         # runs started together never read a half-written copy
+    with open(tmp, 'w') as f:
         f.write(text)
+    os.replace(tmp, out)
     return out
 
 

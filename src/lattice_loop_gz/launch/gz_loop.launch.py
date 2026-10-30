@@ -41,6 +41,8 @@ GZ_ARGS = {
     'bag': ('true', 'record a rosbag'),
     'gzlog': ('true', 'record a Gazebo state log'),
     'gui': ('false', 'also open the Gazebo window'),
+    'prmmviz': ('false', 'stream the vehicle, plan and driven trail to prmmviz (scripts/prmmviz.sh)'),
+    'prmmviz_url': ('http://localhost:8000', 'prmmviz address'),
 }
 
 
@@ -58,8 +60,9 @@ def setup(context):
     run_dir = os.path.abspath(a['run_dir'])
     os.makedirs(run_dir, exist_ok=True)
     meta = json.loads(a['meta_json'] or '{}')
-    meta.update(vehicle='gazebo', world=name, window_m=float(a['window_m']), start_mode=a['start_mode'],
+    meta.update(vehicle='gazebo', vehicle_model=a['vehicle'], world=name, window_m=float(a['window_m']), start_mode=a['start_mode'],
                 rho_point=a['rho_point'], prmm_heading=a['prmm_heading'], crop_margin_m=float(a['crop_margin_m']),
+                footprint=a['footprint'], footprint_margin_m=float(a['footprint_margin_m']),
                 wheel_slip=a['wheel_slip'], slip_scale=float(a['slip_scale']),
                 steer_p_gain=float(a['steer_p_gain']))
     stepper = Node(package='lattice_loop_gz', executable='gz_stepper', name='gz_stepper', output='screen',
@@ -72,6 +75,7 @@ def setup(context):
             PythonLaunchDescriptionSource(os.path.join(gz_share, 'launch', 'vehicle_world.launch.py')),
             launch_arguments={'world': sdf, 'run_dir': run_dir, 'x': str(sc['start']['x_m']),
                               'y': str(sc['start']['y_m']), 'yaw_deg': f'{yaw_deg:.4f}', 'paused': 'true',
+                              'vehicle': a['vehicle'],
                               'wheel_slip': a['wheel_slip'], 'slip_scale': a['slip_scale'], 'steer_p_gain': a['steer_p_gain'],
                               'record_path': os.path.join(run_dir, 'gzlog') if a['gzlog'].lower() in ('true', '1') else '',
                               'gui': a['gui'],
@@ -85,6 +89,9 @@ def setup(context):
             launch_arguments={**{k: a[k] for k in ARGS}, 'meta_json': json.dumps(meta),
                               'rocks': 'true' if rocks else 'false'}.items()),
     ]
+    if a['prmmviz'].lower() in ('true', '1'):
+        actions.append(Node(package='lattice_loop', executable='prmmviz_bridge', name='prmmviz_bridge',
+                            output='screen', parameters=[{'url': a['prmmviz_url'], 'vehicle': a['vehicle']}]))
     if a['bag'].lower() in ('true', '1'):
         actions.append(ExecuteProcess(cmd=['ros2', 'bag', 'record', '-s', 'mcap', '--use-sim-time',
                                            '-o', os.path.join(run_dir, 'bag'), *BAG_TOPICS], output='log'))

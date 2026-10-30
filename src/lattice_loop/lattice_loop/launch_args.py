@@ -5,8 +5,16 @@ ARGS = {
     'mu': ('0.7', 'friction: planner default_mu and design_mu'),
     'window_m': ('20.0', 'search window [m]'),
     'start_mode': ('committed', 'search start: snapped | committed'),
-    'rho_point': ('leading', 'where rho is read: leading (front driving forward, rear in reverse) | rear_axle'),
+    'reuse_same_start': ('true', 'committed: search only when the start node (or v_plan) changes; the same start '
+                                 'on the same map gives the same plan'),
+    'rho_point': ('leading', 'footprint:=point only: where rho is read: leading (front driving forward, rear in '
+                             'reverse) | rear_axle'),
     'prmm_heading': ('cw_from_y', 'PRMM heading index: cw_from_y (h = 90 deg - yaw, the brief) | ccw_from_x (h = yaw)'),
+    'vehicle': ('box', 'box (body at wheel-center height, as the PRMM assumes) or detailed (MRZR D4 model); '
+                       'also the body of the planner footprint'),
+    'footprint': ('underbody', 'cells checked under the vehicle: underbody (body) | full (body and tyres) | '
+                               'point (one line of cells, at rho_point)'),
+    'footprint_margin_m': ('0.1', 'footprint margin on every side [m]'),
     'crop_margin_m': ('10.0', 'perception stub: crop half-size = window / 2 + this [m]'),
     'lower_speed': ('true', 'lower v_target in steps when no plan exists'),
     'run_dir': ('/tmp/lattice_loop', 'output directory'),

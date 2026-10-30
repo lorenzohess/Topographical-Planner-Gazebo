@@ -18,6 +18,11 @@ check and reverse primitives. What is new here:
                max_tracking_error_m from it.
 - The map: edges are evaluated on the crop only (cells outside it are invalid), so the search
   stays inside the crop. The heuristic and the dead-end check read the whole map (prior knowledge).
+- Footprint (footprint.py), unless `point`: an edge is also invalid if a cell under the vehicle's
+  footprint is lethal at any pose along it, or if the vehicle's outline leaves the map, in the
+  search and in the dead-end check. If the
+  footprint at the search start already covers lethal cells (after tracking error, say), the
+  search ignores those cells, so the vehicle can drive off; the tick reports how many.
 - Speed: v_plan = max(v_measured, v_target), where a measured speed within v_meas_tolerance of
   v_target counts as v_target. The cost field's speed is set to v_plan before each search, so model 1b's radius and the slide/rollover check use it. If no plan exists, v_target is
   lowered in steps of v_step and the search repeated (stretch goal); the cap sent is the
@@ -31,11 +36,13 @@ from __future__ import annotations
 
 import math
 import time
+from collections import OrderedDict
 from dataclasses import dataclass, field
 from typing import Any
 
 import numpy as np
 
+from . import footprint as fp
 from .maps import LocalMap, psi_to_yaw
 from .vendor import add_paths
 
@@ -164,8 +171,22 @@ def _first_gear_change(prefix: Path, found: Path) -> float:
     return math.inf
 
 
-# ---- the cropped cost field -------------------------------------------------------------------
-class CropCostField(CostField):
+# ---- cost fields ------------------------------------------------------------------------------
+class LoopCostField(CostField):
+    """ssp's cost field plus the footprint check, when footprint_on (the bins carry footprint
+    tables, footprint.attach). exempt: cells (bool, this field's grid) the check skips."""
+
+    footprint_on = False
+    exempt = None
+
+    def evaluate(self, i, j, b):
+        valid, cost = super().evaluate(i, j, b)
+        if self.footprint_on and valid.any():
+            valid &= ~fp.lethal(self, i, j, b.extra["fp"], self.exempt)
+        return valid, cost
+
+
+class CropCostField(LoopCostField):
     """The full cost field's settings over the perception stub's crop. Node indices stay global
     (PRMM columns, rows); cells outside the crop are invalid, so edges cannot leave it."""
 
@@ -207,6 +228,7 @@ class TickResult:
     searches: int = 0
     expansions: int = 0
     rejected: int = 0
+    start_exempt: int = 0               # lethal cells under the footprint at a search start, ignored
     tracking_error_m: float = math.nan
     goal_distance_m: float = math.nan
     extra: dict = field(default_factory=dict)
@@ -217,7 +239,8 @@ class LoopPlanner:
                  max_tracking_error_m: float = 1.0, lower_speed: bool = True, v_step_kmh: float = 5.0,
                  v_min_kmh: float = 5.0, cusp_tolerance_m: float = 0.3, lookahead_m: float = 4.0,
                  reuse_same_start: bool = False, v_meas_tolerance: float = 0.1, commit_decel: float = 2.0,
-                 commit_margin_m: float = 0.3, commit_max_m: float = 3.5):
+                 commit_margin_m: float = 0.3, commit_max_m: float = 3.5,
+                 footprint: fp.Footprint | None = None):
         if start_mode not in ("snapped", "committed"):
             raise ValueError(f"start_mode must be snapped or committed, not {start_mode!r}")
         self.cfg = cfg
@@ -234,7 +257,12 @@ class LoopPlanner:
                                                 # so the window stays inside the stub's crop
         self.motion, self.lattice_paths = lattice.load(cfg)     # built once, at v_target
         self.res = self.motion.res
-        self.full = CostField(prmm, cfg["costfield"], friction, cfg["vehicle"])
+        self.full = LoopCostField(prmm, cfg["costfield"], friction, cfg["vehicle"])
+        self.footprint = footprint                              # fp.Footprint or None
+        self.footprint_entries = 0
+        if footprint is not None:
+            self.footprint_entries = fp.attach(self.motion, footprint, self.full.interp_params)
+            self.full.footprint_on = True
         self.full.prepare(self.motion)
         self.speed = vehicle.speed_mps(cfg["vehicle"])          # speed the bins are prepared for
         self.v_target = self.speed
@@ -270,10 +298,9 @@ class LoopPlanner:
         self.goal_plan: Path | None = None
         self.goal_plan_v = None
         self.goal_seg = 0
-        self.cache_key = None
-        self.cache_path: Path | None = None
-        self.cache_status = None
-        self.cache_v = None
+        # reuse_same_start: (start, mode, v_plan) -> (plan or None, status) of searches already run.
+        # The map is static, so the same start at the same speed gives the same result.
+        self.cache: OrderedDict = OrderedDict()
         self.done = False
 
     # -- helpers ------------------------------------------------------------------------------
@@ -291,11 +318,31 @@ class LoopPlanner:
         if self.crop is not None:                    # the crop carries the full field's settings
             self.crop.v2, self.crop.R_geom = self.full.v2, self.full.R_geom
 
+    def _start_exempt(self, start):
+        """Lethal cells under the footprint at the search start node, as a mask of the crop
+        (None when there are none), and their number."""
+        if self.footprint is None:
+            return None, 0
+        i, j, k = start
+        ci, cj, _ = fp.cells_under(i, j, self.motion.angles[k], self.footprint.check, self.res)
+        r, c = cj - self.crop.oj, ci - self.crop.oi
+        ok = (r >= 0) & (r < self.crop.rows) & (c >= 0) & (c < self.crop.cols)
+        r, c = r[ok], c[ok]
+        bad = self.crop.rho(r, c, psi_deg=np.full(len(r), float(self.motion.psi[k]))) < self.crop.tau_lethal
+        if not bad.any():
+            return None, 0
+        mask = np.zeros((self.crop.rows, self.crop.cols), bool)
+        mask[r[bad], c[bad]] = True
+        return mask, int(bad.sum())
+
     def _search(self, start, v_check):
         self._set_speed(v_check)
+        self.crop.exempt, n_exempt = self._start_exempt(start)
         trapped, trapped_fwd = self.trapped.setdefault(round(v_check, 3), (set(), set()))
-        return ssp_plan(self.motion, self.crop, self.h2d, start, self.goal_ij, self.pc, trace=False,
-                        trapped=trapped, trapped_fwd=trapped_fwd, escape_cf=self.full)
+        r = ssp_plan(self.motion, self.crop, self.h2d, start, self.goal_ij, self.pc, trace=False,
+                     trapped=trapped, trapped_fwd=trapped_fwd, escape_cf=self.full)
+        self.crop.exempt = None
+        return r, n_exempt
 
     def _advance(self, path: Path, seg: int, x: float, y: float):
         """Monotone progress along a path: search the segments from seg up to lookahead metres on,
@@ -310,6 +357,12 @@ class LoopPlanner:
                 d, k, pt = path.project(x, y, run_end + 1, path.gear_run_end(run_end + 1) + 1)
         return d, k, pt
 
+    def _remember(self, key, found, status, size: int = 64) -> None:
+        self.cache[key] = (found, status)
+        self.cache.move_to_end(key)
+        while len(self.cache) > size:
+            self.cache.popitem(last=False)
+
     def _plan_from(self, start, mode: str, v_floor: float, tot: dict):
         """Search from start at v_plan = max(v_floor, v_target); if that fails, at lower targets.
         Returns (path or None, v_plan, v_target used, status)."""
@@ -321,17 +374,25 @@ class LoopPlanner:
                 continue
             tried.add(round(vp, 3))
             key = (start, mode, round(vp, 3))
-            if self.reuse and mode == "committed" and self.cache_key == key:
-                return self.cache_path, vp, vt, self.cache_status
-            r = self._search(start, vp)
+            hit = self.cache.get(key) if self.reuse and mode == "committed" else None
+            if hit is not None:
+                self.cache.move_to_end(key)
+                found, status = hit
+                if found is not None:
+                    return found, vp, vt, status
+                continue                                    # no plan at this speed: try the next lower
+            r, n_exempt = self._search(start, vp)
             tot["searches"] += 1
             tot["expansions"] += r.stats["expansions"]
             tot["rejected"] += r.stats["rejected"]
+            tot["start_exempt"] = max(tot["start_exempt"], n_exempt)
             status = r.status
             if r.status in ("goal", "frontier") and r.prims:
                 found = Path.from_plan(self.motion, r.nodes, r.prims, r.reverse)
-                self.cache_key, self.cache_path, self.cache_status = key, found, r.status
+                self._remember(key, found, r.status)
                 return found, vp, vt, r.status
+            if r.status == "no_path":
+                self._remember(key, None, r.status)         # out of search budget (below) is not kept
             if r.status in ("time_cap", "expansion_cap"):
                 break           # out of search budget, not "no plan": a slower retry would cost the same
         return None, None, self.targets[-1], status
@@ -383,7 +444,7 @@ class LoopPlanner:
         v_floor = 0.0 if v_meas <= self.v_target + self.v_tol else math.ceil(v_meas * 20.0) / 20.0
         reach = v_meas * v_meas / (2.0 * self.commit_decel) + self.commit_margin
         t0 = time.perf_counter()
-        tot = {"searches": 0, "expansions": 0, "rejected": 0}
+        tot = {"searches": 0, "expansions": 0, "rejected": 0, "start_exempt": 0}
         while True:
             if mode == "committed":
                 prefix = rest.until_prim_end(p)

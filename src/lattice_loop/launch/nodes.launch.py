@@ -16,7 +16,9 @@ from lattice_loop.launch_args import ARGS
 
 
 def generate_launch_description():
-    sim = {'use_sim_time': True}
+    # Wall clock: the nodes work on message stamps (sim time) only. With use_sim_time each would
+    # take every /clock message, which Gazebo publishes ~400 times a wall second even when paused.
+    sim = {'use_sim_time': False}
     common = {'scenario': LC('scenario'), 'mu': LC('mu')}
     monitor = Node(package='lattice_loop', executable='run_monitor', name='run_monitor', output='screen',
                    parameters=[sim, common, {'run_dir': LC('run_dir'), 'rocks': LC('rocks'),
@@ -30,7 +32,9 @@ def generate_launch_description():
             Node(package='lattice_loop', executable='planner', name='planner', output='screen',
                  parameters=[sim, common, {'window_m': LC('window_m'), 'start_mode': LC('start_mode'),
                                            'lower_speed': LC('lower_speed'), 'rho_point': LC('rho_point'),
-                                           'prmm_heading': LC('prmm_heading')}]),
+                                           'prmm_heading': LC('prmm_heading'), 'footprint': LC('footprint'),
+                                           'footprint_margin_m': LC('footprint_margin_m'),
+                                           'vehicle': LC('vehicle'), 'reuse_same_start': LC('reuse_same_start')}]),
             Node(package='lattice_loop', executable='controller', name='controller', output='screen',
                  parameters=[sim, {'lookahead_min_m': LC('lookahead_min_m'),
                                    'lookahead_gain_s': LC('lookahead_gain_s'), 'a_lat_max': LC('a_lat_max'),
