@@ -1,0 +1,18 @@
+name = "level7_c400_hard2"
+description = "Level7 crop 400 m, route hard2 of the UE phase 1"
+
+[map]
+kind = "prmm"
+dataset = "level7_c400"   # under PRMM_DATA_DIR; set costfield.prmm_heading = "ccw_from_x"
+
+[start]
+x_m = 165.0
+y_m = 10.0
+psi_deg = 45.0   # compass; yaw 45.0 deg ccw from +x
+
+[goal]
+x_m = 285.0
+y_m = 390.0
+
+[friction]
+default_mu = 0.7

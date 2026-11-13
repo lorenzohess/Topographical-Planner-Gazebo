@@ -1,0 +1,18 @@
+name = "level7_c100_hard3_start"
+description = "Level7 crop 100 m at the start of hard3 (30 km/h runs did not start in UE); south along the global path"
+
+[map]
+kind = "prmm"
+dataset = "level7_c100"   # under PRMM_DATA_DIR; set costfield.prmm_heading = "ccw_from_x"
+
+[start]
+x_m = 50.0
+y_m = 50.0
+psi_deg = 180.0   # compass; yaw -90.0 deg ccw from +x
+
+[goal]
+x_m = 50.0
+y_m = 5.0
+
+[friction]
+default_mu = 0.7

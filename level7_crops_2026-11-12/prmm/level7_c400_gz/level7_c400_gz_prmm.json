@@ -1,0 +1,66 @@
+{
+ "terrain": "/home/avmi5/lorenzo-offroad-sim/exports/crops/terrain/level7_c400",
+ "headings": [
+  0,
+  30,
+  60,
+  90,
+  150,
+  180
+ ],
+ "cell_m": 0.4,
+ "r": 0.318853,
+ "w_t": 0.22319,
+ "L": 2.04178,
+ "t_b": 1.2,
+ "R_v_lg": 1.4748946324654308,
+ "R_v_lr": 0.5334851477546079,
+ "R_ceiling": 5.0,
+ "track_width_is_placeholder": true,
+ "x0": 0.0,
+ "y0": 0.0,
+ "frame": "ROS-style right-handed metres: x = X_UE/100, y = -Y_UE/100, z = Z_UE/100; cell (i,j) at (x0 + j*res, y0 + i*res)",
+ "invalid_cells_note": "NaN where no radius (see make_prmm_ue.py)",
+ "per_heading": {
+  "0": {
+   "invalid": 0,
+   "pass_frac": 0.9703786250388166,
+   "lethal_frac": 0.029621374961183472
+  },
+  "30": {
+   "invalid": 0,
+   "pass_frac": 0.9680870209840692,
+   "lethal_frac": 0.03191297901593085
+  },
+  "60": {
+   "invalid": 0,
+   "pass_frac": 0.967979262370111,
+   "lethal_frac": 0.032020737629888954
+  },
+  "90": {
+   "invalid": 0,
+   "pass_frac": 0.9704321607676062,
+   "lethal_frac": 0.029567839232393853
+  },
+  "150": {
+   "invalid": 0,
+   "pass_frac": 0.9678400819690104,
+   "lethal_frac": 0.03215991803098963
+  },
+  "180": {
+   "invalid": 0,
+   "pass_frac": 0.9704577729599092,
+   "lethal_frac": 0.029542227040090765
+  }
+ },
+ "slope_mask_deg": 30.0,
+ "mask_frac": 3.5607194177461633e-06,
+ "slope_mask_note": "rho_lg = rho_lr = 0 at all headings where base-terrain grade (0.5 m central difference) > slope_mask_deg",
+ "origin_ros": [
+  400.0,
+  -785.0
+ ],
+ "crop": "level7_c400",
+ "nan_to_zero": true,
+ "note": "block min of level7_c400 by 4, for the terrain_to_world preview only"
+}

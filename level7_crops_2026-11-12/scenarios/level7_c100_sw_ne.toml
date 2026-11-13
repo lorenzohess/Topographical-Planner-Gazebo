@@ -1,0 +1,18 @@
+name = "level7_c100_sw_ne"
+description = "Level7 crop 100 m, south-west to north-east"
+
+[map]
+kind = "prmm"
+dataset = "level7_c100"   # under PRMM_DATA_DIR; set costfield.prmm_heading = "ccw_from_x"
+
+[start]
+x_m = 5.0
+y_m = 5.0
+psi_deg = 45.0   # compass; yaw 45.0 deg ccw from +x
+
+[goal]
+x_m = 95.0
+y_m = 95.0
+
+[friction]
+default_mu = 0.7

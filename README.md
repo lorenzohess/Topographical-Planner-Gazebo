@@ -136,11 +136,14 @@ All 12 scenario × μ × rocks runs, one after another: `src/lattice_loop_gz/scr
 ### Without Gazebo
 
 ```bash
-# planner core only, a perfect follower on a scripted pose (a minute or two; --footprint point for the old check)
+# planner core only, a perfect follower on a scripted pose: SW→NE reaches the goal in about 1.5 min
+# (--footprint point for the old check, --no-reuse to search every tick)
 (cd src/lattice_loop && python3 -m lattice_loop.scripted terrain_0100_sw_ne --start-mode committed)
-# the ROS loop on the kinematic bicycle stand-in instead of Gazebo (~1 min)
-ros2 launch lattice_loop bicycle_loop.launch.py scenario:=terrain_0100_nw_se run_dir:=/tmp/bike
+# the ROS loop on the kinematic bicycle stand-in instead of Gazebo: SW→NE reaches the goal in about 2.5 min
+ros2 launch lattice_loop bicycle_loop.launch.py scenario:=terrain_0100_sw_ne run_dir:=/tmp/bike
 ```
+
+With the footprint check, NW→SE does not reach the goal: near it, the 20 m window keeps picking dead ends. Gazebo and the bicycle loop end with `no_progress`; the scripted runner drives until its tick limit.
 
 ### Replay a recorded run
 

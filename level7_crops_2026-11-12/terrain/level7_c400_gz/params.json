@@ -1,0 +1,32 @@
+{
+ "source": "UE Level7 via topo.ExportHeightmap + Simran evaluate_one_cell (MRZR)",
+ "export_dir": "/home/avmi5/lorenzo-offroad-sim/exports/level7_10cm",
+ "scale_map": 0.4,
+ "res": [
+  1001,
+  1001
+ ],
+ "headings_deg": [
+  0,
+  30,
+  60,
+  90,
+  150,
+  180
+ ],
+ "x0": 400.0,
+ "y0": -785.0,
+ "frame": "ROS-style right-handed metres: x = X_UE/100, y = -Y_UE/100, z = Z_UE/100; cell (i,j) at (x0 + j*res, y0 + i*res)",
+ "crop_rows_cols": [
+  1840,
+  5841,
+  4000,
+  8001
+ ],
+ "simran_module": "/home/avmi5/TopographicalVAE/Mobility_Estimation/passability_irregular_optimized_multi_vehicle.py",
+ "simran_module_mtime": 1788400990.339564,
+ "valid_frac": 1.0,
+ "seconds": 5.671238899230957,
+ "tile_m": 20.0,
+ "note": "block max (heightmap) / mean (base) of level7_c400 by 4"
+}
