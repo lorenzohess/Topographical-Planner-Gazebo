@@ -1,0 +1,102 @@
+[INFO] [launch]: All log files can be found below /home/lh/.ros/log/2026-10-29-12-45-23-321637-truth-189534
+[INFO] [launch]: Default logging verbosity is set to INFO
+[vehicle_world] world terrain_0100_mu07 (/home/lh/nextcloud-sync/wpi/avmi/topographical-planner/avmi-gazebo/worlds/terrain_0100_mu07/terrain_0100_mu07_loop.sdf); mrzr_d4 (box) at (9.60, 5.00, 0.394), yaw 45.0 deg; xacro {'wheel_slip': 'true', 'slip_scale': '1.0', 'wheel_mu': '1.0', 'gt_odom_rate': '100', 'steer_p_gain': '10.0', 'gt_odom': 'true'}
+[INFO] [gz-1]: process started with pid [189538]
+[INFO] [gz-2]: process started with pid [189539]
+[INFO] [create-3]: process started with pid [189540]
+[INFO] [parameter_bridge-4]: process started with pid [189541]
+[INFO] [gz_stepper-5]: process started with pid [189542]
+[INFO] [perception_stub-6]: process started with pid [189543]
+[INFO] [planner-7]: process started with pid [189544]
+[INFO] [controller-8]: process started with pid [189545]
+[INFO] [run_monitor-9]: process started with pid [189546]
+[INFO] [ros2-10]: process started with pid [189547]
+[parameter_bridge-4] [INFO] [1793292323.859372915] [loop_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1793292323.860281906] [loop_bridge]: Creating GZ->ROS Bridge: [/ground_truth/odom (gz.msgs.Odometry) -> /ground_truth/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1793292323.864929807] [loop_bridge]: Creating ROS->GZ Bridge: [/cmd_vel (geometry_msgs/msg/Twist) -> /cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1793292323.866457844] [loop_bridge]: Creating ROS->GZ service bridge [/world/terrain_0100_mu07/control (ros_gz_interfaces/srv/ControlWorld -> /)]
+[ros2-10] stdin is not a terminal device. Keyboard handling disabled.[INFO] [1793292324.192397857] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[ros2-10] [INFO] [1793292324.193996382] [rosbag2_recorder]: Event publisher thread: Started
+[ros2-10] [INFO] [1793292324.198249159] [rosbag2_recorder]: Starting recording to '/home/lh/nextcloud-sync/wpi/avmi/topographical-planner/avmi-gazebo/results/runs/rocks_demo/bag'
+[ros2-10] [INFO] [1793292324.200032048] [rosbag2_recorder]: Listening for topics...
+[ros2-10] [INFO] [1793292324.200078155] [rosbag2_recorder]: Recording...
+[ros2-10] [INFO] [1793292324.204553641] [rosbag2_recorder]: Topics discovery started.
+[ros2-10] [INFO] [1793292324.204609124] [rosbag2_recorder]: use_sim_time set, waiting for /clock before starting recording...
+[controller-8] [INFO] [1793292324.316006513] [controller]: TrackerParams(wheelbase_m=2.04178, max_steer_deg=20.0, lookahead_min_m=1.5, lookahead_gain_s=0.25, lookahead_max_m=6.0, v_rev_max=2.0, a_brake=2.0, stop_tol_m=0.1, cusp_speed=0.25, a_lat_max=2.5, preview_m=15.0, steer_feedback=0.0, kappa_filter_s=0.1, kp=0.5, ki=0.4, i_max=2.0)
+[create-3] [INFO] [1793292324.352428181] [ros_gz_sim]: Entity creation successful.
+[gz_stepper-5] [INFO] [1793292324.367741112] [gz_stepper]: waiting for /world/terrain_0100_mu07/control
+[INFO] [create-3]: process has finished cleanly [pid 189540]
+[perception_stub-6] [INFO] [1793292324.556000661] [perception_stub]: terrain_0100_sw_ne, mu 0.7: crop half-size 20.0 m
+[planner-7] [INFO] [1793292325.314057448] [planner]: terrain_0100_sw_ne, mu 0.7, window 20.0 m, start committed, rho at leading (front 2.36 m, rear 0.32 m), PRMM heading cw_from_y; lattice ['lattice_e985823c93f3.json']; goal (92.4, 88.1), heuristic 0.69 s
+[gz-2] [1;36mDbg[0m ODE Heightfield AABB: min = {-51.15, -51.15, -0.05} max = {51.15, 51.15, 1.6388}
+[ros2-10] [INFO] [1793292328.421079182] [rosbag2_recorder]: Sim time /clock found, starting recording.
+[ros2-10] [INFO] [1793292328.424743002] [rosbag2_recorder]: Subscribed to topic '/clock'
+[ros2-10] [INFO] [1793292328.432468160] [rosbag2_recorder]: Subscribed to topic '/ground_truth/odom'
+[ros2-10] [INFO] [1793292328.436403234] [rosbag2_recorder]: Subscribed to topic '/cmd_vel'
+[ros2-10] [INFO] [1793292328.439472000] [rosbag2_recorder]: Subscribed to topic '/controller/ack'
+[ros2-10] [INFO] [1793292328.441980825] [rosbag2_recorder]: Subscribed to topic '/controller/debug'
+[ros2-10] [INFO] [1793292328.445940691] [rosbag2_recorder]: Subscribed to topic '/planner/status'
+[ros2-10] [INFO] [1793292328.449775641] [rosbag2_recorder]: Subscribed to topic '/loop/done'
+[ros2-10] [INFO] [1793292328.452680381] [rosbag2_recorder]: Subscribed to topic '/planner/path'
+[ros2-10] [INFO] [1793292328.461747392] [rosbag2_recorder]: Subscribed to topic '/planner/speed_cap'
+[ros2-10] [INFO] [1793292328.462886602] [rosbag2_recorder]: Subscribed to topic '/vehicle/state'
+[ros2-10] [INFO] [1793292328.462926312] [rosbag2_recorder]: All requested topics are subscribed. Stopping discovery...
+[ros2-10] [INFO] [1793292328.462932896] [rosbag2_recorder]: Topics discovery stopped.
+[gz_stepper-5] [INFO] [1793292330.728458052] [gz_stepper]: settled at t = 2.000 s; lock-step at 50 steps per tick
+[parameter_bridge-4] [INFO] [1793292330.774713814] [loop_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[gz_stepper-5] [INFO] [1793292346.797857747] [gz_stepper]: t = 7.00 s, 100 ticks, 161 ms/tick (Gazebo 93, nodes 67)
+[gz_stepper-5] [INFO] [1793292366.604784635] [gz_stepper]: t = 12.00 s, 200 ticks, 179 ms/tick (Gazebo 102, nodes 78)
+[gz_stepper-5] [INFO] [1793292389.597589563] [gz_stepper]: t = 17.00 s, 300 ticks, 196 ms/tick (Gazebo 114, nodes 82)
+[gz_stepper-5] [INFO] [1793292412.537192749] [gz_stepper]: t = 22.00 s, 400 ticks, 205 ms/tick (Gazebo 122, nodes 83)
+[run_monitor-9] [WARN] [1793292414.451113698] [run_monitor]: stop: {'kind': 'stuck', 't': 22.1, 'x': 31.047, 'y': 32.179, 'psi_deg': 40.7, 'rho_at_heading': 3.39, 'rho_worst': 2.939, 'heightmap_file': 'heightmap.npy', 'heightmap_origin_rc': [292, 280], 'height_range_m': [0.117, 1.514], 'file': 'stop_0.npz'}
+[run_monitor-9] [INFO] [1793292414.537859953] [run_monitor]: run finished: stuck after 403 ticks -> /home/lh/nextcloud-sync/wpi/avmi/topographical-planner/avmi-gazebo/results/runs/rocks_demo
+[gz_stepper-5] [INFO] [1793292414.556859160] [gz_stepper]: loop done: stuck
+[gz_stepper-5] [INFO] [1793292414.558378601] [gz_stepper]: loop done: stuck
+[gz_stepper-5] [INFO] [1793292414.559173012] [gz_stepper]: loop done: stuck
+[gz_stepper-5] [INFO] [1793292414.559929531] [gz_stepper]: stepper stops at t = 22.400 s after 408 ticks
+[INFO] [run_monitor-9]: process has finished cleanly [pid 189546]
+[INFO] [ros2-10]: sending signal 'SIGINT' to process[ros2-10]
+[INFO] [controller-8]: sending signal 'SIGINT' to process[controller-8]
+[INFO] [planner-7]: sending signal 'SIGINT' to process[planner-7]
+[INFO] [perception_stub-6]: sending signal 'SIGINT' to process[perception_stub-6]
+[INFO] [gz_stepper-5]: sending signal 'SIGINT' to process[gz_stepper-5]
+[INFO] [parameter_bridge-4]: sending signal 'SIGINT' to process[parameter_bridge-4]
+[INFO] [gz-2]: sending signal 'SIGINT' to process[gz-2]
+[INFO] [gz-1]: sending signal 'SIGINT' to process[gz-1]
+[ros2-10] [INFO] [1793292414.604009918] [rosbag2_recorder]: Pausing recording.
+[ros2-10] [INFO] [1793292414.604161825] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[planner-7] Traceback (most recent call last):
+[planner-7]   File "/home/lh/nextcloud-sync/wpi/avmi/topographical-planner/avmi-gazebo/install/lattice_loop/lib/lattice_loop/planner", line 33, in <module>
+[planner-7]     sys.exit(load_entry_point('lattice-loop', 'console_scripts', 'planner')())
+[planner-7]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[planner-7]   File "/home/lh/nextcloud-sync/wpi/avmi/topographical-planner/avmi-gazebo/build/lattice_loop/lattice_loop/planner_node.py", line 130, in main
+[planner-7]     rclpy.spin(node)
+[planner-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[planner-7]     executor.spin_once()
+[planner-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in spin_once
+[planner-7]     self._spin_once_impl(timeout_sec)
+[planner-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 918, in _spin_once_impl
+[planner-7]     raise handler.exception()
+[planner-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/task.py", line 286, in _execute_coroutine_step
+[planner-7]     result = coro.send(None)
+[planner-7]              ^^^^^^^^^^^^^^^
+[planner-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 584, in handler
+[planner-7]     call_coroutine = take_from_wait_list(entity)
+[planner-7]                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[planner-7]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 470, in _take_subscription
+[planner-7]     msg_info = sub.handle.take_message(sub.msg_type, sub.raw)
+[planner-7]                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[planner-7] RuntimeError: Unable to convert call argument '0' to Python object (#define PYBIND11_DETAILED_ERROR_MESSAGES or compile in debug mode for details)
+[ros2-10] [INFO] [1793292414.621844092] [rosbag2_recorder]: Recording stopped
+[ros2-10] [INFO] [1793292414.624884679] [rosbag2_recorder]: Event publisher thread: Exited
+[parameter_bridge-4] [INFO] [1793292414.625102904] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [gz_stepper-5]: process has died [pid 189542, exit code -2, cmd '/home/lh/nextcloud-sync/wpi/avmi/topographical-planner/avmi-gazebo/install/lattice_loop_gz/lib/lattice_loop_gz/gz_stepper --ros-args -r __node:=gz_stepper --params-file /tmp/launch_params_o93z8i8g'].
+[INFO] [parameter_bridge-4]: process has finished cleanly [pid 189541]
+[INFO] [gz-2]: process has finished cleanly [pid 189539]
+[INFO] [launch]: process[gz-2] was required: shutting down launched system
+[INFO] [ros2-10]: process has finished cleanly [pid 189547]
+[INFO] [controller-8]: process has finished cleanly [pid 189545]
+[INFO] [perception_stub-6]: process has finished cleanly [pid 189543]
+[ERROR] [planner-7]: process has died [pid 189544, exit code 1, cmd '/home/lh/nextcloud-sync/wpi/avmi/topographical-planner/avmi-gazebo/install/lattice_loop/lib/lattice_loop/planner --ros-args -r __node:=planner --params-file /tmp/launch_params_nzc2n6yj --params-file /tmp/launch_params_j343ju4n --params-file /tmp/launch_params_fu8zig67'].
+[INFO] [gz-1]: process has finished cleanly [pid 189538]
+wall time 92 s
