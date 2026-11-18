@@ -1,0 +1,641 @@
+% State lattice planner intro. Source: notes.org.
+% Compile: latexmk slides.tex   (.latexmkrc points TEXINPUTS at the AVMI theme)
+%
+% Markers:
+%   % FIGURE:  a figure belongs here; the slide has a placeholder box
+%   % CLAUDE:  content I added or reworded; your original is quoted when changed
+%   \note{}:   sentences cut from the slides, kept verbatim as speaker notes
+%              (not shown in the PDF; add \setbeameroption{show notes} to see them)
+
+\documentclass[aspectratio=169]{beamer}
+\usetheme{AVMI}
+
+% Computer Modern (Latin Modern, its T1 version) instead of the theme's Arimo.
+\usepackage{lmodern}
+\renewcommand{\sfdefault}{lmss}
+\renewcommand{\rmdefault}{lmr}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage{amsmath}
+\usetikzlibrary{positioning}
+
+% Hide the AVMI logos: the theme draws them with \includegraphics{avmi-logo-*},
+% so skip any image whose name contains "avmi-logo".
+% \makeatletter
+% \NewCommandCopy\slOrigIncludegraphics\includegraphics
+% \RenewDocumentCommand\includegraphics{s O{} m}{%
+%   \in@{avmi-logo}{#3}%
+%   \ifin@\else
+%     \IfBooleanTF{#1}{\slOrigIncludegraphics*[#2]{#3}}{\slOrigIncludegraphics[#2]{#3}}%
+%   \fi}
+% \makeatother
+\graphicspath{{figures/}}
+
+% Figure placeholders. \figph: short box under text. \figcol: tall box filling a column.
+\newcommand{\figph}[2][0.6\linewidth]{%
+  \begin{center}\fbox{\parbox[c][1.3cm][c]{#1}{\centering\scriptsize FIGURE: #2}}\end{center}}
+\newcommand{\figcol}[2][4.2cm]{%
+  \fbox{\parbox[c][#1][c]{0.94\linewidth}{\centering\scriptsize FIGURE: #2}}}
+
+% Source line for screenshots of [1].
+\newcommand{\srcPK}[1]{{\tiny Source: [1] Pivtoraiko and Kelly, ``Efficient Constrained Path Planning via Search in State Lattices,'' Fig.~#1 (screenshot).\par}}
+
+% The theme fixes bullet size; use this inside a frame to shrink bullets there.
+\newcommand{\bulletsize}[1]{\setbeamerfont{itemize/enumerate body}{size=#1}}
+
+% CLAUDE: roadmap slide that highlights the current step. Wording is your roadmap list.
+\newcommand{\rmitem}[3]{\item \ifnum#1=#2\relax\alert{\textbf{#3}}\else{\color{AVMIGrey}#3}\fi}
+\newcommand{\slroadmap}[1]{%
+  \begin{frame}{Presentation Roadmap: SL-Based Planner}
+    \large
+    \begin{enumerate}
+      \rmitem{1}{#1}{Overview}
+      \rmitem{2}{#1}{How to build}
+      \rmitem{3}{#1}{How to assign costs}
+      \rmitem{4}{#1}{How to search}
+    \end{enumerate}
+  \end{frame}}
+
+\title{Intro to the State Lattice Graph Search-Based Planner for Autonomous Ground Vehicles in Off-Road Conditions}
+\author{Lorenzo Hess}
+\date{2026-09-24}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Agenda}
+  \setbeamerfont{section in toc}{size=\small}\vspace*{-3mm}
+  \setbeamertemplate{section in toc}[sections numbered]
+  \tableofcontents[hidesubsections]
+\end{frame}
+
+% =====================================================================
+\sectionslide{Autonomy Stack Architecture Overview}
+
+\begin{frame}{Perception, Planning, Control}
+  The vehicle must \alert{sense} its environment, \alert{plan} an action in response to that sensory data, and then \alert{perform} that action.
+  \begin{center}
+    \includegraphics[width=0.75\linewidth]{auto-stack-overview}
+  \end{center}
+  \note{Perception planning control or sense plan act architecture.}
+\end{frame}
+
+\begin{frame}{Human Analogy}
+  \begin{columns}[T]
+    \begin{column}{0.4\textwidth}
+      \begin{itemize}
+        \item Sometimes you plan without thinking
+        \begin{itemize}
+          \item e.g. walking to the kitchen
+        \end{itemize}
+        \item Other times you must think
+        \begin{itemize}
+          \item e.g. in grocery store
+          \item where each section of store is (dairy, meat, etc)
+          \item what's an efficient way to go through the ones you need
+        \end{itemize}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.56\textwidth}
+      % CLAUDE: image source/credit unknown to me; add if needed.
+      \centering\includegraphics[width=\linewidth]{grocery-aisles-converted}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Robots Cannot Take It In All At Once}
+  \begin{columns}[T]
+    \begin{column}{0.44\textwidth}
+      \begin{itemize}
+        \item There is too much information.
+        \item Even humans use a coarse representation of the world.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.52\textwidth}
+      % CLAUDE: image source/credit unknown to me; add if needed.
+      \centering\includegraphics[width=\linewidth]{sidewalk}\\[1mm]
+      {\scriptsize Even when UGV is restricted to a crosswalk, it must pick one path of out an infinite number, with a few paths shown in red.}
+    \end{column}
+  \end{columns}
+  \note{Humans see and take it in all at once, but robots cannot. There is too much information. And even humans don't analyze every little detail when they walk somewhere, they use a coarse representation of the world, e.g. stay on the crosswalk, not stay 80\% distance away from the crosswalk border.}
+\end{frame}
+
+\begin{frame}{A Fine Representation Introduces Too Many Options}
+  \begin{itemize}
+    \item There's just too many ways to navigate a crosswalk, there's infinite paths.
+    \item A human can subconsciously decide, but a vehicle cannot do this.
+    \item A high resolution representation of the environment would consume too much compute.
+  \end{itemize}
+  \bigskip
+  \begin{block}{}
+    So we write algorithms which create a \alert{coarse, discrete representation} of the environment. Then, our planners search this discrete map.
+  \end{block}
+  \note{A coarse representation is necessary not only cause real world has too much data, but because a fine representation of the real world introduces too many options. A human can subconsciously decide without even realizing how to pick a good path, but a vehicle cannot do this. There's just too many ways to navigate a sidewalk, there's infinite paths. If we used an algorithm which used a fine representation of the environment, then it would take too long to run.}
+\end{frame}
+
+% =====================================================================
+\sectionslide{Graph Search and Graph Search-Based Planners}
+
+\begin{frame}{What Is a Graph?}
+  \bulletsize{\small}
+  A graph is a collection of \alert{nodes}, which can be connected by \alert{edges}.\\
+  Example: drive from one part of town to another.
+  \begin{itemize}
+    \item Represent road network as a graph: intersections are nodes, and roads are edges.
+    \item Planning strategy: ``If we go from intersection 2 to intersection 8 and then to 3, via these roads, we'll get to our target.''
+  \end{itemize}
+  % CLAUDE: image source/credit unknown to me; add if needed.
+  \begin{center}
+    \includegraphics[width=0.56\linewidth]{roadnetwork}
+  \end{center}
+  \note{What is a graph, what is graph search, and how do graph search-based planners work? A graph is a common discrete data structure. Imagine we want to drive from one part of town to another. Let's make a graph representation of the road map, so we can easily search for a path.}
+\end{frame}
+
+% CLAUDE: slide from the snippet you kept in notes.org.
+\begin{frame}{Graph Search Example: A* on a Grid}
+  \begin{columns}[c]
+    \begin{column}{0.48\textwidth}
+      Each node $n$ has
+      \begin{itemize}
+        \item $g(n)$ = \alert{cost-to-come}: sum of edge costs on the best path found so far
+        \item $h(n)$ = \alert{cost-to-go} estimate (heuristic), e.g. straight-line distance
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      % CLAUDE: image source/credit unknown to me; add if needed.
+      \centering\includegraphics[height=5.2cm]{astar-example}\\
+
+      A* path (yellow); explored nodes (solid); un-explored nodes (open); obstacle nodes (solid blue).
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Graph Search-Based Planners}
+  A \alert{graph-based search planner} represents the vehicle and the environment using a graph and searches the graph to find a path.
+
+  \bigskip
+  Every time the planner is executed:
+  \begin{enumerate}
+    \item Build the graph.
+    \item Assign costs to edges.
+    \item Search the graph.
+  \end{enumerate}
+
+  \bigskip
+  Key novelty of state lattice-based planner: \alert{how the graph is built}.
+  \note{There are three steps which must run each time the planner tries to find a path. SL key novelty: how the graph is built. This involves more algorithms, so I'll go into those much later in the presentation.}
+\end{frame}
+
+% =====================================================================
+\sectionslide{State Lattice-Based Planner}
+
+\slroadmap{1}
+
+\begin{frame}{What Is a State Lattice?}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \begin{itemize}
+        \item A \alert{lattice} is a regularly repeating grid [2].
+        \item A \alert{state lattice} is a regularly repeating grid of vehicle states.
+        \item Each node represents a unique state, e.g. $(x, y, \psi, \kappa)$: x y position, heading, curvature.
+        \item Each edge represents a physical path between these states.
+        \item We can search this lattice graph to find physical paths from a \alert{start} state to an \alert{end} state.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.41\textwidth}
+      \centering\includegraphics[height=5.3cm]{reeds-shepp-lattice}\\
+      \srcPK{1}
+    \end{column}
+  \end{columns}
+  \note{What is a state lattice graph? How do graph search planners use a state lattice?}
+\end{frame}
+
+\begin{frame}{Edges Are Motion Primitives}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \bulletsize{\small}
+      \begin{itemize}
+        \item Edges represent feasible motion [1]. These feasible motions are called \alert{motion primitives}.
+        \item A \alert{motion primitive} is a pre-computed, feasible line segment (can be curved) whose start and end points both lie in a predefined discretization of the state space.
+        \item \alert{Feasibility} is defined by the user but typically means ``kinematic'' feasibility, e.g. $R_{\text{min}}$.
+        \item The \alert{predefined discretization} of state space is determined when the primitives are generated, before the planner is ever executed.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \centering\includegraphics[height=4.6cm]{threeheading2Dlattice}\\
+      \srcPK{6}
+    \end{column}
+  \end{columns}
+  \note{In the state lattice literature, edges represent feasible motion [1], where feasibility is defined by the user but typically means some type of kinematic feasibility. In the literature, kinematic feasibility means that the constraints used to generate the path are not based on any dynamics forces on the vehicle.}
+\end{frame}
+
+\begin{frame}{Discretization of State Space for Primitive Generation}
+  \begin{itemize}
+    \item The environment's Cartesian coordinates are discretized with a unit step $\Delta x$ and $\Delta y$.
+    \item To be able to construct a lattice, i.e. to have the search graph be regularly repeating and gain the corresponding benefits, [1] requires the discretization to be regular in $(x,y)$. If a path between two postures is feasible,
+      \[ [x_i, y_i, \theta_i, \kappa_i] \to [x_f, y_f, \theta_f, \kappa_f], \]
+      then so must be
+      \[ [\alert{x_i + n\Delta l},\, \alert{y_i + n\Delta l},\, \theta_i, \kappa_i] \to [\alert{x_f + n\Delta l},\, \alert{y_f + n\Delta l},\, \theta_f, \kappa_f] \]
+      ``for any integer $n$ and $(x,y)$-discretization step size $\Delta l$'' [1].
+    \item This regularity condition:
+          \begin{itemize}
+            \item Says that the vehicle model used for path generation must be independent of position in space. \alert{Not} the case with robotic arms, airplanes in a flow field, or orbital dynamics.
+            \item Is necessary to prove that these primitives can build a graph which regularly\\
+                  repeats in $(x,y)$, i.e. a lattice.
+          \end{itemize}
+          % a motion primitive remains feasible no matter where  depends only on the displacement $(x_f - x_i,\, y_f - y_i)$ and on $(\theta_i, \kappa_i, \theta_f, \kappa_f)$, not on where the path starts. So one set of primitives, computed at the origin, is valid at every node.
+    % \item Heading and curvature are unchanged by the shift; only $x$, $y$ move.
+  \end{itemize}
+  \note{This predefined discretization is chosen by the designer. This is why primitives are computed once at the origin and copied to every node.}
+\end{frame}
+
+\begin{frame}{A State Lattice is Not Just 2D}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \bulletsize{\small}
+      \begin{itemize}
+        \item By this condition, ``enforcing heading continuity requires that heading be included among the dimensions of the search space.'' [4]
+        \item The literature uses 3D or 4D lattices, but always projects them into 2D figures.
+        \item In the figure part (c), even though certain primitives (black) meet at the same nodes, they don't necessarily create feasible paths because the primitives arrive at the node with different headings.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      % \centering\includegraphics[height=4.6cm]{threeheading2Dlattice}\\
+      \centering\includegraphics[height=5.3cm]{reeds-shepp-lattice}\\
+      \srcPK{6}
+    \end{column}
+  \end{columns}
+  \note{[2]: "For any given heading theta\_0 in Theta, there exists a subset B' with the control actions that can be applied to all lattice points of the form (x', y', theta\_0)."}
+\end{frame}
+
+\begin{frame}{A State Lattice is Not Just 2D}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \bulletsize{\small}
+      \begin{itemize}
+        \item The state space in this figure has four heading values per $(x,y)$, so to become a 2D figure the authors collapse those four separate heading nodes into the $(x,y)$ node representation, with only the short arrows indicating headings.
+        \item We must always remember that each primitive ends exactly on a discrete heading and discrete curvature, so only primitives with the \alert{same heading and curvature} can be joined.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      % \centering\includegraphics[height=4.6cm]{threeheading2Dlattice}\\
+      \centering\includegraphics[height=5.3cm]{reeds-shepp-lattice}\\
+      \srcPK{6}
+    \end{column}
+  \end{columns}
+  \note{[2]: "For any given heading theta\_0 in Theta, there exists a subset B' with the control actions that can be applied to all lattice points of the form (x', y', theta\_0)."}
+\end{frame}
+
+
+\begin{frame}{Lattice Figures Flatten the Heading Axis}
+  \centering
+  \includegraphics[height=4.1cm]{lattice-flattened}\hspace{6mm}
+  \includegraphics[height=4.1cm]{lattice-unflattened}
+  \centering\includegraphics[height=4.1cm]{lattice-unflattened2}
+
+  \medskip
+  \raggedright
+  \begin{itemize}
+    \item Each grid point is really one node per heading: think of 16 stacked copies of the grid.
+    \item We need a 3D viewer to visualize the $(x,y,\psi)$ state space.
+    \item This viewer uses ROS2 Nav2 SMAC Planner code to generate motion primitives.
+  \end{itemize}
+  \note{Lattice figures draw every heading flattened onto the (x,y) grid. Demo of 3D state lattice visualizer.}
+\end{frame}
+
+% CLAUDE: ring-layout visualizer screenshots; no text from the notes.
+\begin{frame}{Heading Layers: Ring Layout}
+  \centering
+  \includegraphics[width=0.6\linewidth]{lattice-unflattened-ring}\hfill
+  \includegraphics[width=0.36\linewidth]{lattice-unflattened-ring-topview}\\
+  {\scriptsize Left: ring layout. Right: top view.}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\subsection{How to Build}
+\slroadmap{2}
+
+% CLAUDE: your build procedure, compacted into pseudocode. Every line is your wording, shortened.
+\begin{frame}{Building the Lattice}
+  \begin{columns}[T]
+    \begin{column}{0.6\textwidth}
+      \small
+      Standard graph building procedure:
+      \begin{block}{}
+        \ttfamily\footnotesize
+        \alert{visited} $\gets \emptyset$\\
+        \alert{unvisited} $\gets$ \{vehicle's current pose\}\\
+        while \alert{unvisited} not empty and in local map:\\
+        \quad current $\gets$ remove a node from \alert{unvisited}\\
+        \quad for each prim with (\alert{start} $\psi, \kappa$ = \alert{current} $\psi, \kappa$)\\
+        \quad\quad and (not through an obstacle):\\
+        \quad\quad \alert{next} $\gets$ add prim to \alert{current} in state space\\
+        \quad\quad add \alert{next} to \alert{unvisited}\\
+        \quad\quad\quad if \alert{next} not in \alert{visited}; assign a cost\\
+        \quad add \alert{current} to \alert{visited}
+      \end{block}
+      Because of the lattice construction, some primitives will each yield the same \alert{next} node.
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      % CLAUDE: reused A* figure; image source/credit unknown to me.
+      \centering\includegraphics[height=4.6cm]{astar-example}
+    \end{column}
+  \end{columns}
+  \note{Build: the motion primitives are used to expand the graph. Each motion primitive yields new accessible states with respect to the current state, and these new states are added to the graph. Each time the planner is run, the following procedure is used to build the graph (before search is run). The vehicle's current pose can be global X Y PSI or local 0 0 psi. Now we have a graph, which is our state lattice.}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\subsection{How to Assign Costs}
+\slroadmap{3}
+
+\begin{frame}{What Must Be Represented as a Cost?}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{The environment}
+      \begin{enumerate}
+        \item Static obstacles
+        \begin{itemize}
+          \item ``Critical'' obstacles, like trees: never passable.
+          \item Topographic obstacles, like hills: sometimes passable.
+        \end{itemize}
+        \item Dynamic obstacles, like animals: never passable.
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Other user objectives}
+      \begin{enumerate}
+        \item Duration, i.e. time to complete path.
+        \item Fuel consumption.
+        \item Deviation from global path.
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+  \note{For a SL planner to react to its environment, the environment must be represented as a cost. For a SL planner to generate paths which take into account other user objectives, those objectives must be represented as costs.}
+\end{frame}
+
+\begin{frame}{A* Costs on the Lattice}
+  \bulletsize{\small}
+  \begin{itemize}
+    \item Edge costs must be non-negative.
+    \item Cost-to-come $g(n)$ is accumulated during search. A typical baseline is some function of distance.
+    \item Cost-to-go $h(n)$ is an estimate. It must be an \alert{underestimate} of the true cost-to-go for A* optimality.
+    \item {[1]} Sec.~5.1: Euclidean distance plus weighted heading error can overestimate. They instead precompute a \alert{lookup table} of exact costs to nodes within 3 min. turning radii, and use Euclidean distance beyond that.
+  \end{itemize}
+  \note{To run A*-based algorithms, edge costs must be non-negative. A*-based algorithms require two costs to be assigned to each node: the cost to come to the current node from the start node, and the cost to go to the end node from the current node. A typical baseline cost-to-come is some function of the distance from the start node to the current node.}
+\end{frame}
+
+\begin{frame}{Cost Is Taken Along the Primitive, Not at the Node's Cell}
+  \begin{itemize}
+    \item {[2]}: edge cost = $W(p) + \sum_{i}^{n} w_{i}\cdot l_{i}(p)$
+          \begin{itemize}
+            \item Cost $W$ expressing preference for each primitive $p$
+            \item $n$ cells, cell weight $w$
+            \item $l_{i}(p)$ is the length of the portion of the primitive that passes through cell $i$
+          \end{itemize}
+    \item {[1]} Sec.~5: ``the cost of traversal of a path [is] given [by]  the cost of cells spanned by the path.''
+  \end{itemize}
+  \bigskip
+  \note{You want cost-to-come to be as accurate as possible. So how to apply a 2D costmap to a high-dimensional state lattice? Look up rho at each sample's cell and heading.}
+\end{frame}
+
+% ---------------------------------------------------------------------
+\subsection{How to Search}
+\slroadmap{4}
+
+\begin{frame}{Search as You Build}
+  \bulletsize{\small}
+  \begin{itemize}
+    \item You can use any graph search.
+    \item Instead of building a graph that covers all paths in e.g. 100\,m square, use the search algorithm to decide which nodes to expand.
+    \item Don't explore all \texttt{unvisited} nodes. Explore the \alert{lowest cost node}. Store them with a priority queue.
+  \end{itemize}
+  \note{A common optimization in SL planners is to search as you build. Recall algorithm above to build graph. So for each node you add to unvisited, you must compute its cost-to-come and cost-to-go and use this to remove the lowest cost node.}
+\end{frame}
+
+% =====================================================================
+\sectionslide{Generating Motion Primitives and Design Choices}
+
+% CLAUDE: content on these two slides is my snippet (from [1]); reword as you like.
+\begin{frame}{Generating Primitives: Inverse Path Generation (Offline)}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \bulletsize{\small}
+      \begin{itemize}
+        \item For a start posture at the origin and a target posture at a nearby node, solve for a feasible path between them (a boundary value problem).
+        \item {[1]}: cubic curvature polynomials, $\kappa(s) = a + bs + cs^2 + ds^3$, about 1\,ms to solve.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \centering\includegraphics[height=5cm]{reeds-shepp-lattice}\\
+      \srcPK{1}
+    \end{column}
+  \end{columns}
+  \note{[1] Sec. 4.3: cubic curvature polynomials have "exactly the 5 degrees of freedom required to join any two poses with arbitrary initial and terminal curvatures". About 1 ms per query (Sec. 3.1). [1] Sec. 4.2 orders nodes by Manhattan distance 1, then 2, and so on.}
+\end{frame}
+
+\begin{frame}{Generating Primitives: Keep Only What Can't Be Decomposed}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \bulletsize{\small}
+      \begin{itemize}
+        \item If a path can be split into two primitives that meet at a node and together stay within tolerance of the original, \alert{drop it}. Otherwise keep it.
+        \item Stop at the radius where nothing new is added.
+        \item Result: a small \alert{control set}. {[1]}'s example: longest primitive path length is 20, and has at most 9 primitives per heading and curvature.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      % FIGURE (alternative): [1] Fig. 3b (decomposition)
+      \centering\includegraphics[height=4.6cm]{threeheading2Dlattice}\\
+      \srcPK{6}
+    \end{column}
+  \end{columns}
+  \note{Path equivalence and decomposition: [1] Sec. 3.3, 4.1, 4.2, Fig. 4. Result: [1] Sec. 4.4, Fig. 6.}
+\end{frame}
+
+% CLAUDE: these slides use the corrected rules you kept in notes.org.
+% Your original rule 1: "Maximum and minimum \psi must reflect min turning radius"
+% Your original rule 2: "Smaller discretization step around \psi = 0. This guarantees a greater
+%   number of more direct approaches to states that are nearly in front of the vehicle, but not
+%   straight in front, when the straight-line motion case would apply."
+\begin{frame}{Design Choices}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \bulletsize{\small}
+      \begin{enumerate}
+        \item \alert{Turning radius}: maximum $|\kappa|$ of any primitive must respect the min turning radius, $\kappa_{\max} = 1/R_{\min}$.
+        \item \alert{Heading set}: non-uniform steps so straight lines land on nodes. {[1]}: 8 uniform headings at 45\,deg, plus 8 non-uniform (26.6\,deg $= \arctan(1/2)$, 63.4\,deg, \dots).
+        \item \alert{Curvature in the state}: without it, curvature can jump at nodes, which does not respect steering rate limits [4, Fig.~3].
+        \item \alert{Reverse gear and pivoting}: enable or not.
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      % FIGURE (alternative): [1] Fig. 5 (heading discretization). Reused Fig. 6: straight 0, 26.6, 45 deg lines land on nodes.
+      \centering\includegraphics[height=4.6cm]{threeheading2Dlattice}\\
+      \srcPK{6}
+    \end{column}
+  \end{columns}
+  \note{The angular coordinate discretization typically uses the following rules. The turning radius limits curvature kappa (how fast heading changes per distance travelled), not the range of psi. The heading set covers all directions, 0-360 deg. [1] Sec. 4.3 / Fig. 5: headings chosen so straight lines from the origin land exactly on lattice nodes within Manhattan radius 3. The designer must also choose whether to enable reverse gear and pivoting.}
+\end{frame}
+
+% =====================================================================
+\sectionslide{SL for PRMM}
+
+\begin{frame}{SL for PRMM: Proposed Planning Architecture}
+  \begin{columns}[T]
+    \begin{column}{0.65\textwidth}
+      \begin{itemize}
+        \item \alert{Topographical mobility}: predictable a priori, from the PRMM.
+              \begin{itemize}
+                \item Topographical passability is a prerequisite for grip mobility. If the vehicle is stuck on an obstacle, gripping conditions don't matter.
+              \end{itemize}
+        \item \alert{Grip mobility}: real-time, physics-based. MPC controller which consumes path from topographical planner.
+      \end{itemize}
+      \smallskip
+      \begin{block}{Vantsevich et al.\ 2022 [3]}
+        {\small [3] distinguishes between topographical and grip mobility, which is justification for our proposed architecture. The default ``global vs. local'' or ``kinematic vs. dynamic'' architecture is not well-defined and is not as applicable for off-road UGVs.}
+      \end{block}
+    \end{column}
+    \begin{column}{0.25\textwidth}
+      \centering
+      \begin{tikzpicture}[
+          blk/.style={draw, rounded corners=1.5mm, align=center, text width=35mm,
+                      minimum height=9mm, font=\footnotesize},
+          arr/.style={-{Stealth[length=2mm]}, thick}]
+        \node[blk]                                  (g) {Global path cell waypoint};
+        \node[blk, fill=AVMIRed!12, below=5mm of g] (t) {Topographical mobility\\planner (PRMM)};
+        \node[blk, below=5mm of t]                  (c) {Grip mobility controller\\(MPC/MPPI)};
+        \node[blk, below=5mm of c]                  (v) {Vehicle};
+        \draw[arr] (g) -- (t);
+        \draw[arr] (t) -- node[right, font=\scriptsize] {path} (c);
+        \draw[arr] (c) -- (v);
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{SL for PRMM: Global Path}
+  \begin{columns}[T]
+    \begin{column}{0.65\textwidth}
+      See image and PDF.
+    \end{column}
+    \begin{column}{0.35\textwidth}
+      \centering\includegraphics[scale=0.2]{../../../global-path.png}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% CLAUDE: your "How can we apply SL planner" bullets and open questions, regrouped by build / cost / search.
+\begin{frame}{How Can We Apply SL Planner to Meet Our Requirements?}
+  \bulletsize{\small}
+  \begin{columns}[T]
+    \begin{column}{0.32\textwidth}
+      \textbf{Build}
+      \begin{itemize}
+        \item How to accommodate $R_{\text{min}}\left( \mu, V_x, \delta \right)$? One set of primitives generated with constant $R_{\text{min}}$ isn't sufficient. Perhaps we can lower-bound $R_{\text{min}}$ as a ``worst-case''?
+        \item Reject edges which cross unpassable cells.
+        \item Lattice resolution and heading set?
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \textbf{Assign costs}
+      \begin{itemize}
+        \item Cost-to-come depends on passability ratios, $\rho_{\text{long}}(\psi), \rho_{\text{lat}}(\psi)$.
+        \item $\rho(\psi)$ may require interpolation between headings.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \textbf{Search}
+      \begin{itemize}
+        \item Search algorithm?
+        \item Heuristic?
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \note{Open questions: What lattice resolution and heading set to pick? Search algorithm. Heuristic. From our reqs perspective? Original bullet: "When building graph, use collision checking to reject nodes which land on an unpassable cell" -- refined to edges on the next slide.}
+\end{frame}
+
+% \begin{frame}{Turning Radius and Passability}
+%   \bulletsize{\small}
+%   \begin{itemize}
+%     \item The $(\mu, V_x, \delta)$ factorial collapses to one number:
+%       \[ \kappa_{\max}(\mu, V) = \max_{\delta} \frac{1}{R(\mu, \delta, V)} \]
+%       With a speed policy, it's a function of $\mu$ only.
+%     \item Generate a spanning primitive set for each $\kappa_{\max}$ level, merge them, tag each primitive with its peak $|\kappa|$.
+%     \item At expansion, keep a primitive only if $|\kappa(s)| \le \kappa_{\max}(\mu(s))$ at every sample along it.
+%     \item \alert{Reject edges, not just end nodes}: invalid if any sample has $\rho_{lg} < 1$ or $\rho_{lr} < 1$ at that sample's heading.
+%   \end{itemize}
+%   \note{Speed policy: validate at the planned speed, or take the worst case over the speed range. A few kappa\_max levels.}
+% \end{frame}
+
+% CLAUDE: your four options, as a table.
+\begin{frame}{Options for Dealing with $R_{\text{min}}\left( \mu, V_x, \delta \right)$}
+  \footnotesize
+  \begin{tblr}{width=\linewidth, colspec={X[1.1]X[2]X[1.3]}, row{1}={font=\bfseries}}
+    Option & Compare with default state lattice primitives & Source \\
+    1. Generate many sets of primitives which span $(\mu, V_x, \delta)$ & Simply generate many more primitives. & - \\
+    2. Terrain-aware edge regeneration at build-time & Some primitives are generated at build-time. & [4] Sec.~5.3, [5] \\
+    3. Velocity in the state & Motion primitives are kinodynamically feasible. & [4] Sec.~5.3 \\
+    4. Cap the velocity along certain edges & State $(x, y, \psi, d)$ with velocity limits computed from $(\mu, \delta)$. & KEASL [6] \\
+  \end{tblr}
+\end{frame}
+
+\begin{frame}{Option 2: Model-Aware Edge Regeneration}
+  \bulletsize{\small}
+  \begin{block}{[4] Sec.~5.3}
+    ``If the terrain shape is known sufficiently well at planning time, the terrain-aware version of the trajectory generator [26] can be used to generate unique versions of each edge encountered during the search.''
+  \end{block}
+  \begin{itemize}
+    \item {[5]} (= [4]'s ref.~[26]) inverts models of actuator dynamics and wheel slip together with 3D terrain.
+    \item The regenerated edge still starts and ends on the same lattice states.
+  \end{itemize}
+  \note{Regenerate the solution path's edges as the terrain enters sensor view. For us: search with the kappa\_max(mu) filter, then re-check the solution path's edges with the full R(mu, delta, V) model (or a forward model). [5]'s slip model is simple (only a fraction of the requested velocity is achieved, Sec. 4.1); the method accepts any invertible forward model.}
+\end{frame}
+
+\begin{frame}{Options 3 and 4: Velocity}
+  \bulletsize{\small}
+  \begin{block}{[4] Sec.~5.3}
+    ``When velocity is added to the state space, the planner can also plan high speed motions using a control set that is aware of dynamic effects''
+  \end{block}
+  \begin{itemize}
+    \item Option 3: kinodynamically feasible paths are great. Although this introduces curse of dimensionality, [4] says its still usable for local planning.
+    \item Option 4, KEASL [6]: direction $d \in \{+, -, 0\}$ in the state; precomputed, speed-independent edges; velocity limits (vehicle limits, curvature, attitude) and velocities computed along each edge. Cost combines risk and duration.
+  \end{itemize}
+  \note{Velocity is a state (primitives must chain in v); mu is an environment property (filter by location). [6] prefers discrete direction over EASL's continuous velocity, which needs denser sampling.}
+\end{frame}
+
+% CLAUDE: summary slide, built only from statements already in the deck. Cut if unwanted.
+\begin{frame}{Summary}
+  \bulletsize{\small}
+  \begin{itemize}
+    \item A state lattice is a regularly repeating grid of vehicle states; edges are feasible motion primitives.
+    \item Primitives are computed once, offline, at the origin and are used to expand nodes at build and search time.
+    \item Build, assign costs, and search are interleaved: A* expands nodes on demand.
+    \item Costs are taken along each primitive, so heading-dependent PRMM costs can be used directly.
+    \item The biggest challenge remains accommodating $R_{\text{min}}\left( \mu, V_x, \delta \right)$.
+  \end{itemize}
+\end{frame}
+
+% =====================================================================
+\begin{frame}{References}
+  \footnotesize
+  \bulletsize{\scriptsize}
+  \begin{enumerate}
+    \item[{[1]}] M. Pivtoraiko and A. Kelly, ``Efficient Constrained Path Planning via Search in State Lattices.''
+    \item[{[2]}] ``Learning User Preferences from Corrections on State Lattices.''
+    \item[{[3]}] V.~V. Vantsevich, D.~J. Gorsich, J.~R. Paldan, M. Ghasemi, L. Moradi, ``Terrain mobility performance optimization: Fundamentals for autonomous vehicle applications. Part I,'' \emph{Journal of Terramechanics} 104 (2022) 31--47.
+    \item[{[4]}] M. Pivtoraiko, R. Knepper, A. Kelly, ``Optimal, Smooth, Nonholonomic Mobile Robot Motion Planning in State Lattices,'' Tech. Rep. CMU-RI-TR-07-15, Robotics Institute, Carnegie Mellon University, May 2007.
+    % CLAUDE: venue for [5] is from memory (FSR 2005); the PDF text doesn't state it. Verify.
+    \item[{[5]}] T.~M. Howard, A. Kelly, ``Trajectory Generation on Rough Terrain Considering Actuator Dynamics,'' Field and Service Robotics (FSR), 2005.
+    % CLAUDE: [6] venue not in the text: arXiv:2504.17889 (2025), marked (c) 2023 IEEE. Verify the conference.
+    \item[{[6]}] E.~R. Damm, J.~M. Gregory, E.~S. Lancaster, F.~A. Sanchez, D.~M. Sahu, T.~M. Howard, ``Terrain-Aware Kinodynamic Planning with Efficiently Adaptive State Lattices for Mobile Robot Navigation in Off-Road Environments,'' arXiv:2504.17889, 2025.
+  \end{enumerate}
+  % CLAUDE: [1] and [2] need full venue/year/authors; I didn't have them from the notes.
+\end{frame}
+
+% Closing slide removed: it only shows the AVMI logo.
+% \closingslide
+
+\end{document}

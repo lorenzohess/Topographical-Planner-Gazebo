@@ -1,0 +1,230 @@
+# Setup
+
+This page tells how to install the loop on a computer. There are three procedures:
+
+- Procedure A: Ubuntu 24.04.
+- Procedure B: Ubuntu 22.04 with a distrobox container of Ubuntu 24.04.
+- Procedure C: other Linux with a distrobox container of Ubuntu 24.04.
+
+After the installation, do the procedure "Make sure that the installation works" and the speed test.
+
+## Requirements
+
+| Item | Requirement |
+|---|---|
+| Operating system | Ubuntu 24.04, or a container with Ubuntu 24.04. ROS 2 Jazzy has Debian packages for Ubuntu 24.04. It has no Debian packages for Ubuntu 22.04. |
+| GPU | Only for the Gazebo window. The runs operate without a window. |
+| Repository | `git@github.com:lorenzohess/Topographical-Planner-Gazebo.git` (`origin`) |
+| prmm-tools | `git@gitlab03.wpi.edu:rbe-550/passability-ratio-mobility-map-tools.git`, in a folder `prmm-tools` next to the repository. Only prmmviz uses it. |
+| Network | No network for the runs. Gazebo discovery must stay on the local computer (`GZ_IP=127.0.0.1`). |
+
+The disk use on 2026-11-18:
+
+| Item | Size |
+|---|---|
+| All packages of the jazzy box (Ubuntu 24.04, ROS 2 Jazzy, Gazebo) | 3.7 GB |
+| `/opt/ros/jazzy` | 447 MB |
+| Repository without `.git`, `results/runs`, `worlds`, and the build | 157 MB |
+| `.git` | 539 MB |
+| `results/runs` with the Git LFS files | 507 MB |
+| Two worlds of one μ (`make_worlds.sh "" 0.7`) | About 420 MB |
+| `build`, `install`, and `log` | 12 MB |
+| `.venv/prmmviz` | 57 MB |
+
+The processes of a container use the kernel of the host. Thus a container does not decrease the speed of the CPU.
+
+## Procedure A: Ubuntu 24.04
+
+Do these steps in a shell on Ubuntu 24.04. For procedures B and C, do them in the shell of the container.
+
+1. Install the base packages:
+
+   ```bash
+   sudo apt update && sudo apt install -y curl gnupg git git-lfs build-essential cmake
+   ```
+
+2. Add the key of the ROS repository:
+
+   ```bash
+   sudo curl -sSL https://raw.githubusercontent.com/ros/rosdistro/master/ros.key -o /usr/share/keyrings/ros-archive-keyring.gpg
+   ```
+
+3. Add the ROS repository:
+
+   ```bash
+   echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/ros-archive-keyring.gpg] http://packages.ros.org/ros2/ubuntu noble main" | sudo tee /etc/apt/sources.list.d/ros2.list
+   ```
+
+4. Install ROS 2 Jazzy, Gazebo, and the Python packages:
+
+   ```bash
+   sudo apt update && sudo apt install -y ros-jazzy-ros-base ros-jazzy-ros-gz ros-jazzy-xacro ros-jazzy-robot-state-publisher ros-jazzy-rosbag2-storage-mcap python3-colcon-common-extensions python3-scipy python3-matplotlib python3-rtree python3-pil python3-pytest python3.12-venv mesa-utils
+   ```
+
+   `ros-jazzy-ros-gz` installs Gazebo Harmonic and its window. Gazebo does not need a separate repository.
+5. Go to the parent folder of the repository. Clone the repository into the folder `avmi-gazebo`:
+
+   ```bash
+   git clone git@github.com:lorenzohess/Topographical-Planner-Gazebo.git avmi-gazebo
+   ```
+
+   Without Git LFS, add `GIT_LFS_SKIP_SMUDGE=1` before `git clone`. The clone then has no rosbags and no Gazebo logs.
+6. In the same parent folder, clone prmm-tools:
+
+   ```bash
+   git clone git@gitlab03.wpi.edu:rbe-550/passability-ratio-mobility-map-tools.git prmm-tools
+   ```
+
+7. Go to the folder of the repository. Then build the workspace:
+
+   ```bash
+   source /opt/ros/jazzy/setup.bash
+   colcon build --symlink-install --base-paths src vendor/ros2_simulation/src
+   ```
+
+8. Make the worlds. The procedure is in [operation.md](operation.md).
+9. Do the procedure "Make sure that the installation works".
+
+Each new shell needs the two `source` commands of [operation.md](operation.md), in the repository.
+
+## Procedure B: Ubuntu 22.04 with a distrobox container
+
+This procedure is for a computer with Ubuntu 22.04, ROS 2 Humble, and an NVIDIA GPU. The container is a distrobox container with the name `jazzy` and Ubuntu 24.04. distrobox shares the home folder, the display, and the network of the host with the container.
+
+1. On the host, make sure that the NVIDIA driver operates. `nvidia-smi` must show the GPU:
+
+   ```bash
+   nvidia-smi
+   ```
+
+2. Install a container tool for distrobox, for example podman:
+
+   ```bash
+   sudo apt install -y podman
+   ```
+
+3. Install distrobox. Then make sure that `distrobox create` has the flag `--nvidia`:
+
+   ```bash
+   distrobox create --help | grep -- --nvidia
+   ```
+
+   If the output is empty, install a current release of distrobox. The installation methods are in the documentation of distrobox, at `https://distrobox.it`.
+4. Examine `~/.bashrc`. The container uses the same `~/.bashrc` as the host. If a line sources ROS 2 Humble, replace it with this line:
+
+   ```bash
+   if [ -z "$CONTAINER_ID" ]; then source /opt/ros/humble/setup.bash; fi
+   ```
+
+   distrobox sets `CONTAINER_ID` in the container. Thus the container does not source Humble.
+5. Make the container with the NVIDIA drivers of the host:
+
+   ```bash
+   distrobox create --name jazzy --image ubuntu:24.04 --nvidia
+   ```
+
+6. Open a shell in the container:
+
+   ```bash
+   distrobox enter jazzy
+   ```
+
+7. In the container, do the steps of procedure A.
+8. In the container, make sure that the container uses the GPU. `nvidia-smi` must show the GPU:
+
+   ```bash
+   nvidia-smi
+   ```
+
+9. In the container, make sure that the renderer is NVIDIA. The output must not show `llvmpipe`:
+
+   ```bash
+   glxinfo -B
+   ```
+
+   With `llvmpipe`, the CPU draws the Gazebo window, and the runs with a window are slower.
+
+`run_loop.sh` gives each run its own ROS domain, from 40 to 189. It also keeps the ROS discovery on the local computer. Thus the Humble nodes of the host on the default domain 0 do not see a run.
+
+## Procedure C: other Linux with a distrobox container
+
+This procedure is for a computer with another Linux, for example Arch Linux. The jazzy box of 2026-11-18 is a container of this type, with distrobox 1.8.2.5.
+
+1. Install distrobox and a container tool with the package manager of the Linux.
+2. Make the container. On a computer with an NVIDIA GPU, add `--nvidia`:
+
+   ```bash
+   distrobox create --name jazzy --image ubuntu:24.04
+   ```
+
+3. Open a shell in the container:
+
+   ```bash
+   distrobox enter jazzy
+   ```
+
+4. In the container, do the steps of procedure A.
+5. If the host shell is zsh or fish, start `bash` in the container before you source the ROS files.
+
+## Make sure that the installation works
+
+Do these steps in the container, or on Ubuntu 24.04, in the repository.
+
+1. Make sure that `python3` is the Python 3.12 of Ubuntu. The output must be `/usr/bin/python3`:
+
+   ```bash
+   which python3
+   ```
+
+   If conda or pyenv gives another `python3`, `rclpy` cannot load.
+2. Source ROS and the workspace:
+
+   ```bash
+   source /opt/ros/jazzy/setup.bash && source install/setup.bash
+   ```
+
+3. Make sure that the `gz` command exists:
+
+   ```bash
+   ls /opt/ros/jazzy/opt/gz_tools_vendor/bin/gz
+   ```
+
+4. Do the unit tests. The output must be `17 passed`:
+
+   ```bash
+   cd src/lattice_loop && python3 -m pytest -q test && cd ../..
+   ```
+
+5. Do the speed test.
+
+## Speed test
+
+The speed test is one run of 20 s of sim time, with rocks. The time of the run depends on the speed of one CPU core. If no wall-clock limit applies, the results of a run do not depend on the computer. [status.md](status.md) gives the wall-clock limits as open question 5.
+
+1. Keep the Gazebo discovery on the local computer:
+
+   ```bash
+   export GZ_IP=127.0.0.1
+   ```
+
+2. Operate the run:
+
+   ```bash
+   src/lattice_loop_gz/scripts/run_loop.sh speedtest terrain_0100_sw_ne 0.7 true max_sim_time_s:=20 bag:=false gzlog:=false
+   ```
+
+3. Read the lines of the stepper:
+
+   ```bash
+   grep "ms/tick" results/runs/speedtest/launch.log
+   ```
+
+Each line gives the mean wall time of all ticks from the first tick. The line also gives the part of Gazebo and the part of the nodes. The first ticks are slower, because the first search of a run takes some seconds. [status.md](status.md) gives the equation for the mean of the last 100 ticks.
+
+| Line on 2026-11-18 (i5-1135G7) | Mean from the first tick |
+|---|---|
+| `t = 7.00 s, 100 ticks` | 207 ms (Gazebo 51, nodes 156) |
+| `t = 12.00 s, 200 ticks` | 150 ms (Gazebo 52, nodes 98) |
+| `t = 17.00 s, 300 ticks` | 134 ms (Gazebo 52, nodes 82) |
+
+The last line of `launch.log` gives the wall time of the run: 53 s on 2026-11-18. The run gives the outcome `timeout` after 361 ticks.

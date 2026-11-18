@@ -1,0 +1,460 @@
+% Geometric and lateral dynamic constraints on turning radius. Sources: lat-dyn.tex and the
+% textbook excerpts in ../ (Wong Ch. 5, Rill Ch. 3, 8-9, Andreev Sec. 1.5).
+% Compile: latexmk slides.tex   (.latexmkrc points TEXINPUTS at the AVMI theme)
+%
+% Markers:
+%   % FIGURE:  a figure belongs here; the slide has a placeholder box
+%   % CLAUDE:  content I added or derived that is not printed in the sources
+%   \note{}:   detail kept off the slides as speaker notes
+%              (not shown in the PDF; add \setbeameroption{show notes} to see them)
+%
+% Model identification used throughout:
+%   1a: kinematic   1b: steady-state   2: friction   3: static stability
+
+\documentclass[aspectratio=169]{beamer}
+\usetheme{AVMI}
+
+% Computer Modern (Latin Modern, its T1 version) instead of the theme's Arimo.
+\usepackage{lmodern}
+\renewcommand{\sfdefault}{lmss}
+\renewcommand{\rmdefault}{lmr}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage{amsmath}
+\usepackage{animate} % steering linkage animation; plays in Adobe Reader, other viewers may show one frame
+\usetikzlibrary{positioning,calc}
+
+% Show only the WPI part of the theme's logos (the theme draws them with \includegraphics):
+%   avmi-logo-horizontal ("WPI | AVMI"): content slides, bottom right, preceded by the slide
+%     number; title slide, top left. Heights keep the theme's scale (logo is 3812 x 594 px).
+%   avmi-logo-stacked (faded watermark on title and section slides): its top (WPI) part.
+\makeatletter
+\NewCommandCopy\slOrigIncludegraphics\includegraphics
+\def\sl@horiz{avmi-logo-horizontal}\def\sl@stacked{avmi-logo-stacked}
+\RenewDocumentCommand\includegraphics{s O{} m}{%
+  \def\sl@file{#3}%
+  \ifx\sl@file\sl@horiz
+    \ifdefstring{\avmi@kind}{content}%
+      {\hbox to 28.3mm{\hfill\raisebox{1.4mm}{\scriptsize\color{AVMIGrey}\insertframenumber}%
+        \hspace{3mm}\slOrigIncludegraphics[height=4.41mm]{wpi-logo}}}%
+      {\slOrigIncludegraphics[height=13.31mm]{wpi-logo}}%
+  \else\ifx\sl@file\sl@stacked
+    \slOrigIncludegraphics[#2]{wpi-logo-stacked}%
+  \else
+    \IfBooleanTF{#1}{\slOrigIncludegraphics*[#2]{#3}}{\slOrigIncludegraphics[#2]{#3}}%
+  \fi\fi}
+\makeatother
+\graphicspath{{figures/}}
+
+% Figure placeholders. \figph: short box under text. \figcol: tall box filling a column.
+\newcommand{\figph}[2][0.6\linewidth]{%
+  \begin{center}\fbox{\parbox[c][1.3cm][c]{#1}{\centering\scriptsize FIGURE: #2}}\end{center}}
+\newcommand{\figcol}[2][4.2cm]{%
+  \fbox{\parbox[c][#1][c]{0.94\linewidth}{\centering\scriptsize FIGURE: #2}}}
+
+% Figure caption naming the model, and source line for screenshots of the textbooks.
+\newcommand{\modelcap}[1]{{\scriptsize #1\par}}
+\newcommand{\src}[1]{{\tiny Source: #1 (screenshot).\par}}
+
+% Footnotes stop short of the slide number and WPI logo at the bottom right.
+\setbeamertemplate{footnote}{%
+  \parindent 1em\noindent\raggedright\rightskip 20mm plus 2em\relax
+  \hbox to 1.8em{\hfil\insertfootnotemark}\insertfootnotetext\par}
+
+% The theme fixes bullet size; use this inside a frame to shrink bullets there.
+\newcommand{\bulletsize}[1]{\setbeamerfont{itemize/enumerate body}{size=#1}}
+
+\title{Geometric and Lateral Dynamic Constraints on Turning Radius}
+\author{Lorenzo Hess}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{Agenda}
+  \setbeamerfont{section in toc}{size=\small}\vspace*{-3mm}
+  \setbeamertemplate{section in toc}[sections numbered]
+  \tableofcontents[hidesubsections]
+\end{frame}
+
+% =====================================================================
+\sectionslide{The Problem}
+
+\begin{frame}{Can the Vehicle Stay on This Path?}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{itemize}
+        \item The planner proposes a \alert{curved path}.
+        \item We desire the vehicle to drive it at a \alert{velocity} $V$.
+        \item We want to know: can the vehicle \alert{stay on this path} at this velocity?
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.95]
+        \draw[very thick, AVMIGrey] (0,0) -- (1.6,0)
+          arc[start angle=-90, end angle=0, radius=1.2]
+          arc[start angle=180, end angle=130, radius=2.8];
+        \draw[fill=AVMIRed!25, draw=AVMIRed, thick] (0.05,-0.22) rectangle (0.85,0.22);
+        \draw[-{Stealth[length=2mm]}, very thick, AVMIRed] (0.9,0) -- (1.55,0) node[above, midway] {$V$};
+        \node[font=\Large, AVMIRed] at (1.9,1.9) {?};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Two Things to Check}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \bulletsize{\small}
+      \begin{enumerate}
+        \item \alert{Geometric feasibility}: does the vehicle's steering geometry prevent it from staying on the path at that velocity?
+        \item \alert{Dynamic feasibility}: will the vehicle \alert{slide} or \alert{roll over} (flip) if it tries to stay on the path at that velocity?
+      \end{enumerate}
+      \begin{block}{}
+        \small The planner uses these checks to \alert{select} or \alert{reject} paths. It rejects every path that is geometrically infeasible or dynamically infeasible.
+      \end{block}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      % Frames of topographical-planner/figures/ackermann.gif (79 frames, 0.05 s each),
+      % extracted with: magick ackermann.gif -coalesce ackermann-%d.png
+      % CLAUDE: source/credit of the GIF unknown to me; add if needed.
+      \centering\animategraphics[autoplay,loop,height=2.3cm]{20}{ackermann-frames/ackermann-}{0}{78}\\
+      {\scriptsize Steering linkage: it limits how far the front wheels can turn.\par}
+      \smallskip
+      % Frame 59 of the GIF: the rack is at its end of travel (found by tracking the rack position).
+      \includegraphics[height=2.3cm]{ackermann-max-steer}\\
+      {\scriptsize Full lock: the steering angle reaches $\delta_{\text{max}}$.\par}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\sectionslide{Geometric Feasibility}
+
+\begin{frame}{A Path's Turning Radius Varies Along It}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \bulletsize{\small}
+      \begin{itemize}
+        \item A path is geometrically feasible if its turning radius is never \alert{too small} for the vehicle.
+        \item $R(s)$: turning radius of the path at distance $s$ along it. A straight segment has $R = \infty$.
+        \item We need a \alert{model of the turning radius the vehicle can achieve}, to compare with the path's $R(s)$.
+        \item Two models:
+          \begin{itemize}
+            \item[1a.] \alert{Kinematic}\footnote[frame]{Not the same ``kinematic'' as in robotics. In our analysis of the geometric turning radius, vehicle kinematics means the motion the steering linkage lets the vehicle achieve, independent of velocity.} turning radius
+            \item[1b.] \alert{Dynamic} (steady-state) turning radius
+          \end{itemize}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=0.9, every node/.style={font=\footnotesize}]
+        \draw[very thick, AVMIGrey] (0,0) -- (1.5,0)
+          arc[start angle=-90, end angle=0, radius=1]
+          arc[start angle=180, end angle=135, radius=2.5];
+        \fill[AVMIRed] (1.5,1) circle (1.2pt);
+        \draw[dashed, AVMIRed] (1.5,1) -- ($(1.5,1)+(-45:1)$) node[midway, below left=-1pt] {$R(s_1)$};
+        \fill[AVMIRed] (5,1) circle (1.2pt);
+        \draw[dashed, AVMIRed] (5,1) -- ($(5,1)+(160:2.5)$) node[midway, above] {$R(s_2)$};
+        \fill ($(1.5,1)+(-45:1)$) circle (2pt) node[below right] {$s_1$};
+        \fill ($(5,1)+(160:2.5)$) circle (2pt) node[left] {$s_2$};
+        \node[below] at (0.75,0) {$R = \infty$};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Model 1a: Ackermann Steering Geometry}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \bulletsize{\small}
+      \begin{itemize}
+        \item At low speed the tires roll without slipping sideways.
+        \item Every wheel then travels on a circle about one common \alert{turn center} $O$.
+        \item So the inside front wheel steers more than the outside one, $\delta_i > \delta_o$ [1, Eq.~5.1]:
+          \[ \cot\delta_o - \cot\delta_i = \frac{B}{L} \]
+        \item $B$: track width; $L$: wheelbase; $R$: turning radius at the center of gravity (CG).
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \centering\includegraphics[height=4.7cm]{wong-fig5-2}\\
+      \modelcap{Model 1a: kinematic.}
+      \src{[1] Wong, Fig.~5.2}
+    \end{column}
+  \end{columns}
+  \note{Rill Fig. 9.1 shows the same geometry but measures R to the inner rear wheel. Wong measures it to the CG, which matches the lateral acceleration at the CG used later.}
+\end{frame}
+
+\begin{frame}{Model 1a: Minimum Kinematic Turning Radius}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \bulletsize{\small}
+      \begin{itemize}
+        \item The tightest turn occurs when the \alert{inside wheel} reaches its steering limit, $\delta_i = \delta_{i,\text{max}}$.
+        % CLAUDE: derived from the geometry of Wong Fig. 5.2 (O on the rear axle line,
+        % CG a distance l_2 ahead of the rear axle); not printed in Wong.
+        \item From the geometry of Fig.~5.2:
+          \[ R_{\text{min}} = \sqrt{\left(L\cot\delta_{i,\text{max}} + \tfrac{B}{2}\right)^{2} + l_{2}^{2}} \]
+          $l_2$: distance from the CG to the rear axle.
+        \item $R_{\text{min}}$ does not depend on velocity.
+      \end{itemize}
+      \begin{block}{}
+        \small A path is geometrically feasible (model 1a) if, for all $s$, $R(s) \geq R_{\text{min}}$.
+      \end{block}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \centering\includegraphics[height=4.1cm]{wong-fig5-2}\\
+      \modelcap{Model 1a: kinematic.}
+      \src{[1] Wong, Fig.~5.2}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Model 1b: Tires Slip Sideways at Speed}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \bulletsize{\small}
+      \begin{itemize}
+        \item As $V$ increases, the tires must push sideways to hold the vehicle on the curve, so they \alert{slip sideways}: each tire travels at a \alert{slip angle} to the direction it points [2, Eq.~3.90]. Front and rear axle slip angles: $\alpha_1$, $\alpha_2$ [3].
+        \item The vehicle no longer travels tangent to the Ackermann circle, i.e.\ perpendicular to $R_t$.
+        \item The turn center moves from $O_t$ to $O_a$: the \alert{actual} radius $R_a$ differs from the \alert{theoretical} (Ackermann) radius $R_t$ [3].
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \centering\includegraphics[width=\linewidth]{andreev-fig1-76}\\
+      \modelcap{Model 1b: steady-state.}
+      \src{[3] Andreev et al., Fig.~1.76}
+    \end{column}
+  \end{columns}
+  \note{Understeer: front slip angle larger than rear, R_a > R_t. Oversteer: front smaller than rear, R_a < R_t. Neutral: equal slip angles, R_a = R_t, but the turn center is still shifted by E (Andreev Fig. 1.79).}
+\end{frame}
+
+\begin{frame}{Steady State, Not Transient}
+  \bulletsize{\small}
+  \begin{itemize}
+    \item \alert{Steady state}: constant velocity and constant steering angle. The vehicle has settled onto a circle of constant radius.
+    \item \alert{Transient}: entering or leaving a turn, while the steering angle changes.
+    \item The vehicle's minimum turning radius is a steady-state property: the circle it settles onto at full steering angle and velocity $V$.
+    \item So model 1b is the \alert{steady-state} turning radius. Transients depend on how the steering is driven along the path, which the downstream controller handles.
+  \end{itemize}
+  \note{Rill Sec. 9.3.7.1: "At a given steering angle, a stable system reaches steady-state after a certain time." Wong Sec. 5.5 covers the transient response; it is not needed here.}
+\end{frame}
+
+\begin{frame}{Model 1b: Steady-State Turning Radius}
+  \begin{columns}[T]
+    \begin{column}{0.52\textwidth}
+      \bulletsize{\small}
+      \begin{itemize}
+        \item Front steer angle needed to hold radius $R$ at velocity $V$ [1, Eq.~5.10]\footnote[frame]{Small steer angles only. Wong derives the cornering forces behind Eq.~5.10 ``for small steer angles'' [1, p.~341]. Rill assumes the same [2, Eq.~9.100].}:
+          \[ \delta_f = \underbrace{\frac{L}{R}}_{\text{kinematic}} + \underbrace{K_{us}\,\frac{V^{2}}{gR}}_{\text{tire side slip}} \]
+        \item Solved for the turning radius [1, Eq.~5.17]:
+          \[ R(\delta_f, V) = \frac{L + K_{us} V^{2}/g}{\delta_f} \]
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \bulletsize{\small}
+      \begin{itemize}
+        \item \alert{Understeer coefficient}:
+          \[ K_{us} = \frac{W_f}{C_{\alpha f}} - \frac{W_r}{C_{\alpha r}} \]
+        \item $W_f$, $W_r$: static normal load on each front, rear tire.
+        \item $C_{\alpha f}$, $C_{\alpha r}$: cornering stiffness of each front, rear tire.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \note{Rill Eq. 9.141 and 9.148 are the same model, with K_us = g times Rill's steering gradient k. Tire side force is taken as proportional to slip angle. delta_f is the average front steer angle.}
+\end{frame}
+
+\begin{frame}{Model 1b: Minimum Steady-State Turning Radius}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \bulletsize{\small}
+      \begin{itemize}
+        \item The tightest turn at velocity $V$ is at the maximum front steer angle:
+          \[ R_{\text{min}}(V) = \frac{L + K_{us} V^{2}/g}{\delta_{f,\text{max}}} \]
+        \item Unlike the kinematic $R_{\text{min}}$, it \alert{depends on velocity}.
+      \end{itemize}
+      \begin{block}{}
+        \small A path is geometrically feasible at velocity $V$ if, for all $s$,
+        \[ R(s) \geq R_{\text{min}}(V) \]
+      \end{block}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \footnotesize
+      \begin{tblr}{width=\linewidth, colspec={X[1]X[1.6]}, rowsep=1mm}
+        $K_{us}$ & $R_{\text{min}}(V)$ as $V$ grows \\
+        $> 0$ understeer & grows \\
+        $= 0$ neutral & constant, $L/\delta_{f,\text{max}}$ \\
+        $< 0$ oversteer & shrinks \\
+      \end{tblr}
+    \end{column}
+  \end{columns}
+  \note{From Wong Sec. 5.2.1-5.2.3 and Fig. 5.7. An oversteer vehicle has a critical speed sqrt(gL/(-K_us)) (Wong Eq. 5.13) above which it is directionally unstable.}
+\end{frame}
+
+% =====================================================================
+\sectionslide{Dynamic Feasibility}
+
+\begin{frame}{Lateral Acceleration on a Curved Path}
+  \begin{columns}[T]
+    \begin{column}{0.58\textwidth}
+      \bulletsize{\small}
+      \begin{itemize}
+        \item On a geometrically feasible path at velocity $V$, a \alert{lateral acceleration} $a_y$ is induced at the CG [2, Eq.~9.142]:
+          \[ a_y = \frac{V^{2}}{R(s)} \]
+        \item $a_y$ is the centripetal acceleration needed to keep any object on the curve, along the vehicle's lateral axis. In the vehicle's frame it acts as an outward inertial force $m a_y$.
+        \item This force can:
+          \begin{itemize}
+            \item \alert{push} the vehicle sideways: it \alert{slides} (model 2);
+            \item \alert{tip} it over its outer wheels: it \alert{rolls over} (model 3).
+          \end{itemize}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \node[inner sep=0] (img) {\includegraphics[height=3.0cm]{rvd-fig9-10}};
+        \draw[-{Stealth[length=2.5mm]}, very thick, AVMIRed]
+          ($(img.south)+(0.9,-0.25)$) -- ($(img.south)+(-1.1,-0.25)$) node[left, font=\footnotesize] {slide};
+        \draw[-{Stealth[length=2.5mm]}, very thick, AVMIRed]
+          ($(img.north)+(1.2,0.1)$) to[bend right=35] node[above, font=\footnotesize] {tip} ($(img.north)+(-1.2,0.1)$);
+      \end{tikzpicture}\\
+      \modelcap{Rear view, right turn. Model 2: friction; model 3: static stability.}
+      \src{[2] Rill, Fig.~9.10; arrows added}
+    \end{column}
+  \end{columns}
+  \note{Rill Sec. 9.2.2.1 calls m a_y the centrifugal force. Rill Eq. 9.106 gives the CG acceleration in vehicle-fixed axes; at steady state with small side slip its lateral component is V^2/R.}
+\end{frame}
+
+\begin{frame}{Model 2: Sliding (Friction)}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \bulletsize{\small}
+      \begin{itemize}
+        \item The tires can push sideways with at most the \alert{friction force} $\mu m g$.
+          \begin{itemize}
+            \item $\mu$: friction coefficient between tires and terrain.
+          \end{itemize}
+        \item If $m a_y$ overcomes it, the vehicle slides, like wheels skidding on ice.
+        \item Sliding begins if $a_y > a_y^{\text{max}}$, where [2, Eq.~9.61]:
+          \[ a_y^{\text{max}} = \mu g \]
+        \item $\mu$ changes with the terrain, so $a_y^{\text{max}}$ must be computed \alert{online} from an estimate of $\mu$.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \centering
+      \begin{tikzpicture}[every node/.style={font=\footnotesize}]
+        \draw[thick, AVMIGrey] (-2.0,0) -- (2.0,0);
+        \draw[thick, fill=AVMIGrey!20] (-1.05,0.45) rectangle (1.05,2.3);
+        \draw[thick, fill=AVMIBlack!70, rounded corners=1.5mm] (-1.15,0) rectangle (-0.8,0.8);
+        \draw[thick, fill=AVMIBlack!70, rounded corners=1.5mm] (0.8,0) rectangle (1.15,0.8);
+        \fill (0,1.3) circle (1.5pt) node[above right] {CG};
+        \draw[-{Stealth[length=2mm]}, very thick, AVMIRed] (0,1.3) -- (-1.7,1.3) node[above] {$m a_y$};
+        \draw[-{Stealth[length=2mm]}, very thick, AVMIAccent2] (-0.9,-0.18) -- (0.5,-0.18) node[right] {$\le \mu m g$};
+      \end{tikzpicture}\\[1mm]
+      \modelcap{Rear view, right turn. Model 2: friction at the ground resists the sideways push.}
+    \end{column}
+  \end{columns}
+  \note{Rill derives the friction limit for longitudinal acceleration in Sec. 8.2.2 (Eqs. 8.18-8.22) from |F_x| <= mu F_z at each axle, and states the lateral limit, Eq. 9.61, by analogy.}
+\end{frame}
+
+\begin{frame}{Model 3: Rollover (Static Stability)}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \bulletsize{\small}
+      \begin{itemize}
+        \item Rollover begins when the inner wheels \alert{lift off}: $F_{zR} = 0$.
+        \item Moment balance about the outer wheels' contact line [2, Eq.~9.62]:
+          \[ m g\,\frac{s}{2} - m a_y^{T} h = 0 \quad\Rightarrow\quad a_y^{T} = \frac{s/2}{h}\,g \]
+        \item $s$: track width; $h$: height of the CG above the ground.
+        \item $\frac{s/2}{h}$ is the \alert{static stability factor} [2, Eq.~9.64]. It depends only on vehicle geometry, so $a_y^{T}$ is computed \alert{offline}.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \centering\includegraphics[height=3.9cm]{rvd-fig9-10}\\
+      \modelcap{Rear view, right turn. Model 3: static stability.}
+      \src{[2] Rill, Fig.~9.10}
+    \end{column}
+  \end{columns}
+  \note{Rill Sec. 9.2.2.2 gives an enhanced rollover model that adds tire deflection and body roll; it gives a lower limit than the static stability factor. Not used here.}
+\end{frame}
+
+\begin{frame}{Checking Dynamic Feasibility}
+  \bulletsize{\small}
+  \begin{itemize}
+    \item A path is dynamically feasible at velocity $V$ if, for all $s$, the following limitations on $a_y$ are obeyed:
+      \[ \frac{V^{2}}{R(s)} < a_y^{\text{max}} \;\;\text{(2: no sliding)} \qquad\text{and}\qquad \frac{V^{2}}{R(s)} < a_y^{T} \;\;\text{(3: no rollover)} \]
+    \item Whichever limit is lower is reached first [2, Eq.~9.63]:
+      \begin{itemize}
+        \item $a_y^{T} < a_y^{\text{max}}$: the vehicle would roll over before sliding, so only the rollover check (3) is needed.
+        \item $a_y^{\text{max}} < a_y^{T}$: the vehicle would slide before rolling over, so only the sliding check (2) is needed.\footnote[frame]{Can the vehicle roll over after it starts sliding? Not from the $a_y$ the curve induces: once it slides, friction is saturated, so $a_y = a_y^{\text{max}}$ cannot grow, and $a_y^{\text{max}} < a_y^{T}$. Other causes can still roll it over, e.g.\ the sliding vehicle hits a rock, or a payload shift moves the CG and lowers $a_y^{T}$. Andreev notes that skidding ``may subsequently result in rollover'' [3, Sec.~1.5.4].}
+      \end{itemize}
+  \end{itemize}
+\end{frame}
+
+% =====================================================================
+\sectionslide{Summary}
+
+\begin{frame}{Summary}
+  \centering
+  \begin{minipage}[b]{0.27\linewidth}\centering
+    \includegraphics[height=1.9cm]{wong-fig5-2}\\
+    \modelcap{1a: kinematic}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.3\linewidth}\centering
+    \includegraphics[height=1.9cm]{andreev-fig1-76}\\
+    \modelcap{1b: steady-state}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.38\linewidth}\centering
+    \includegraphics[height=1.9cm]{rvd-fig9-10}\\
+    \modelcap{2: friction; 3: static stability}
+  \end{minipage}\\[1mm]
+  \footnotesize
+  \begin{tblr}{width=\linewidth, colspec={X[1.1]X[1.1]X[1.6]X[0.9]}, rowsep=0.5mm}
+    Feasibility & Model & Check for all $s$ & Computed \\
+    Geometric & 1a: kinematic & $R(s) \geq R_{\text{min}}$ & offline \\
+    Geometric & 1b: steady-state & $R(s) \geq R_{\text{min}}(V)$ & offline \\
+    Dynamic: slide & 2: friction & $V^{2}/R(s) < \mu g$ & online ($\mu$) \\
+    Dynamic: rollover & 3: static stability & $V^{2}/R(s) < \frac{s/2}{h}\,g$ & offline \\
+  \end{tblr}\\[1mm]
+  \raggedright
+  Check geometric feasibility (1a or 1b) first, then slide (2) or rollover (3), whichever limit is lower. If all checks pass, the planner considers the path \alert{feasible} at the desired velocity.
+\end{frame}
+
+\begin{frame}{Velocity Is Also a Choice}
+  \bulletsize{\small}
+  \begin{itemize}
+    \item Both the steady-state $R_{\text{min}}(V)$ (1b, understeer) and $a_y = V^2/R(s)$ (2, 3) grow with $V$. A path infeasible at one velocity may be feasible at a lower one.
+      \begin{itemize}
+        \item Alternatively, a path already feasible at one velocity may still be feasible at a higher one, letting the vehicle drive faster.
+      \end{itemize}
+    \item The planner can modify $V$ to find a feasible path. If $V$ is too high, the planner can lower $V$:
+      \begin{enumerate}
+        \item Check the path at the desired 20\,km/h. Infeasible.
+        \item Try 15\,km/h. Infeasible.
+        \item Try 10\,km/h. Feasible: publish the path with the note ``feasible at 10\,km/h''.
+      \end{enumerate}
+    \item Note: lowering $V$ cannot make a path tighter than the kinematic $R_{\text{min}}$ (1a) feasible: the steering linkage sets that limit.
+  \end{itemize}
+\end{frame}
+
+% =====================================================================
+\begin{frame}{References}
+  \footnotesize
+  \bulletsize{\scriptsize}
+  \begin{enumerate}
+    % CLAUDE: edition and year are not in the chapter excerpt; verify.
+    \item[{[1]}] J.~Y. Wong, \emph{Theory of Ground Vehicles}, Ch.~5, ``Handling Characteristics of Road Vehicles.''
+    \item[{[2]}] G. Rill, \emph{Road Vehicle Dynamics: Fundamentals and Modeling}, CRC Press, 2012.
+    % CLAUDE: authors and year are from memory; the excerpt shows only the book title. Verify.
+    \item[{[3]}] A.~F. Andreev, V. Kabanau, V.~V. Vantsevich, \emph{Driveline Systems of Ground Vehicles: Theory and Design}, CRC Press, 2010, Sec.~1.5.
+  \end{enumerate}
+\end{frame}
+
+% Closing slide removed: it only shows the AVMI logo.
+% \closingslide
+
+\end{document}

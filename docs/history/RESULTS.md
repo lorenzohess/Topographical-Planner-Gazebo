@@ -1,5 +1,7 @@
 # Results: PRMM state-lattice planner in the loop with Gazebo
 
+> Status: this file is the report of a cloud agent of 2026-10-28. On 2026-11-18, it moved from the root of the repository to `docs/history/`. Only the paths of its links changed. Its runs do not use the current defaults. The current documentation is in `docs/`.
+
 Status: all five stages done (overnight, 2026-10-28). Gazebo ran headless in the cloud container, so the bicycle-model stand-in was used only to test the controller (stage 3), as the brief asks.
 
 **Summary**
@@ -30,7 +32,7 @@ Status: all five stages done (overnight, 2026-10-28). Gazebo ran headless in the
 
 ## How to run
 
-A step-by-step guide for running this on your own machine (Ubuntu 24.04, or a distrobox on any Linux; disk needs; the Gazebo window) is in [`README.md`](README.md). In short:
+A step-by-step guide for running this on your own machine (Ubuntu 24.04, or a distrobox on any Linux; disk needs; the Gazebo window) is in [`README.md`](../../README.md). In short:
 
 ```bash
 # once: ROS 2 Jazzy + Gazebo Harmonic on Ubuntu 24.04, with python3 = 3.12
@@ -132,7 +134,7 @@ Packages (`src/`):
 
 `ros2 run lattice_loop_gz slide_test`. Data and plot: `results/stage1_slide/`.
 
-![slide test](results/stage1_slide/slide_test.png)
+![slide test](../../results/stage1_slide/slide_test.png)
 
 | Case | Radius within 4 % of 10 m up to | Sliding: lateral accel. v r | μ g |
 |---|---|---|---|
@@ -297,7 +299,7 @@ Definitions are in `src/lattice_loop/lattice_loop/analyze.py`:
 - **Planning time:** the wall time of a tick's searches.
 - **Sim time to goal:** from the first tick to `goal_reached`.
 
-![paths](results/paths_overview.png)
+![paths](../../results/paths_overview.png)
 
 `results/paths_overview.png`: Gazebo driven paths (solid: no rocks; dotted: rocks; × = stop) against the basic sim's (dashed) at a 20 m window.
 
@@ -305,33 +307,33 @@ Definitions are in `src/lattice_loop/lattice_loop/analyze.py`:
 
 | Run | Scenario | Rocks | μ | Outcome | Driven [m] | Track. err max / RMS [m] | Min ρ at heading | Peak a_lat [m/s²] | Plan time mean / p95 / max [s] | Sim time to goal [s] | Reverse [m] | Wall [s] |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [nwse_norocks_mu03](results/runs/nwse_norocks_mu03/run.png) | NW→SE | no | 0.3 | **goal** | 120.87 | 0.27 / 0.081 | 1.624 | 3.57 | 0.0244 / 0.0565 / 1.0263 | 24.35 | 0.0 | 98 |
-| [nwse_norocks_mu05](results/runs/nwse_norocks_mu05/run.png) | NW→SE | no | 0.5 | **goal** | 120.18 | 0.137 / 0.045 | 1.373 | 2.68 | 0.0166 / 0.0389 / 0.0787 | 26.6 | 0.0 | 105 |
-| [nwse_norocks_mu07](results/runs/nwse_norocks_mu07/run.png) | NW→SE | no | 0.7 | **goal** | 120.28 | 0.149 / 0.049 | 0.942 | 2.79 | 0.0166 / 0.04 / 0.0683 | 27.0 | 0.0 | 103 |
-| [nwse_rocks_mu03](results/runs/nwse_rocks_mu03/run.png) | NW→SE | yes | 0.3 | **stuck** | 13.88 | 0.314 / 0.242 | 2.201 | 2.21 | 0.0084 / 0.0137 / 0.024 | — | 0.0 | 61 |
-| [nwse_rocks_mu05](results/runs/nwse_rocks_mu05/run.png) | NW→SE | yes | 0.5 | **stuck** | 14.26 | 0.289 / 0.245 | 2.201 | 1.47 | 0.0136 / 0.0213 / 0.029 | — | 0.0 | 68 |
-| [nwse_rocks_mu07](results/runs/nwse_rocks_mu07/run.png) | NW→SE | yes | 0.7 | **stuck** | 14.27 | 0.289 / 0.245 | 2.201 | 1.34 | 0.0117 / 0.0181 / 0.0297 | — | 0.0 | 64 |
-| [swne_norocks_mu03](results/runs/swne_norocks_mu03/run.png) | SW→NE | no | 0.3 | **goal** | 130.55 | 0.191 / 0.063 | 0.491 | 3.95 | 0.0206 / 0.07 / 0.1835 | 27.35 | 0.0 | 103 |
-| [swne_norocks_mu05](results/runs/swne_norocks_mu05/run.png) | SW→NE | no | 0.5 | **goal** | 119.64 | 0.119 / 0.041 | 1.659 | 2.68 | 0.0392 / 0.2236 / 0.4149 | 25.55 | 0.0 | 108 |
-| [swne_norocks_mu07](results/runs/swne_norocks_mu07/run.png) | SW→NE | no | 0.7 | **goal** | 119.4 | 0.146 / 0.048 | 1.069 | 2.72 | 0.0187 / 0.0675 / 0.1882 | 25.7 | 0.0 | 98 |
-| [swne_norocks_mu07_snapped](results/runs/swne_norocks_mu07_snapped/run.png) | SW→NE | no | 0.7 | **no_progress** | 66.06 | 0.241 / 0.066 | 0.102 | 1.85 | 0.0205 / 0.0405 / 0.0742 | — | 35.39 | 160 |
-| [swne_norocks_mu07_steergain1](results/runs/swne_norocks_mu07_steergain1/run.png) | SW→NE | no | 0.7 | **no_progress** | 197.49 | 4.007 / 0.866 | 0.065 | 3.67 | 0.0214 / 0.0584 / 0.2174 | — | 56.75 | 374 |
-| [swne_rocks_mu03](results/runs/swne_rocks_mu03/run.png) | SW→NE | yes | 0.3 | **stuck** | 45.7 | 1.054 / 0.228 | 0.159 | 6.03 | 0.02 / 0.087 / 0.6317 | — | 0.0 | 100 |
-| [swne_rocks_mu05](results/runs/swne_rocks_mu05/run.png) | SW→NE | yes | 0.5 | **stuck** | 6.83 | 0.801 / 0.602 | 3.023 | 2.25 | 0.0127 / 0.0195 / 0.0257 | — | 0.0 | 63 |
-| [swne_rocks_mu07](results/runs/swne_rocks_mu07/run.png) | SW→NE | yes | 0.7 | **stuck** | 6.27 | 0.476 / 0.379 | 2.879 | 1.37 | 0.0178 / 0.027 / 0.0373 | — | 0.0 | 54 |
+| [nwse_norocks_mu03](../../results/runs/nwse_norocks_mu03/run.png) | NW→SE | no | 0.3 | **goal** | 120.87 | 0.27 / 0.081 | 1.624 | 3.57 | 0.0244 / 0.0565 / 1.0263 | 24.35 | 0.0 | 98 |
+| [nwse_norocks_mu05](../../results/runs/nwse_norocks_mu05/run.png) | NW→SE | no | 0.5 | **goal** | 120.18 | 0.137 / 0.045 | 1.373 | 2.68 | 0.0166 / 0.0389 / 0.0787 | 26.6 | 0.0 | 105 |
+| [nwse_norocks_mu07](../../results/runs/nwse_norocks_mu07/run.png) | NW→SE | no | 0.7 | **goal** | 120.28 | 0.149 / 0.049 | 0.942 | 2.79 | 0.0166 / 0.04 / 0.0683 | 27.0 | 0.0 | 103 |
+| [nwse_rocks_mu03](../../results/runs/nwse_rocks_mu03/run.png) | NW→SE | yes | 0.3 | **stuck** | 13.88 | 0.314 / 0.242 | 2.201 | 2.21 | 0.0084 / 0.0137 / 0.024 | — | 0.0 | 61 |
+| [nwse_rocks_mu05](../../results/runs/nwse_rocks_mu05/run.png) | NW→SE | yes | 0.5 | **stuck** | 14.26 | 0.289 / 0.245 | 2.201 | 1.47 | 0.0136 / 0.0213 / 0.029 | — | 0.0 | 68 |
+| [nwse_rocks_mu07](../../results/runs/nwse_rocks_mu07/run.png) | NW→SE | yes | 0.7 | **stuck** | 14.27 | 0.289 / 0.245 | 2.201 | 1.34 | 0.0117 / 0.0181 / 0.0297 | — | 0.0 | 64 |
+| [swne_norocks_mu03](../../results/runs/swne_norocks_mu03/run.png) | SW→NE | no | 0.3 | **goal** | 130.55 | 0.191 / 0.063 | 0.491 | 3.95 | 0.0206 / 0.07 / 0.1835 | 27.35 | 0.0 | 103 |
+| [swne_norocks_mu05](../../results/runs/swne_norocks_mu05/run.png) | SW→NE | no | 0.5 | **goal** | 119.64 | 0.119 / 0.041 | 1.659 | 2.68 | 0.0392 / 0.2236 / 0.4149 | 25.55 | 0.0 | 108 |
+| [swne_norocks_mu07](../../results/runs/swne_norocks_mu07/run.png) | SW→NE | no | 0.7 | **goal** | 119.4 | 0.146 / 0.048 | 1.069 | 2.72 | 0.0187 / 0.0675 / 0.1882 | 25.7 | 0.0 | 98 |
+| [swne_norocks_mu07_snapped](../../results/runs/swne_norocks_mu07_snapped/run.png) | SW→NE | no | 0.7 | **no_progress** | 66.06 | 0.241 / 0.066 | 0.102 | 1.85 | 0.0205 / 0.0405 / 0.0742 | — | 35.39 | 160 |
+| [swne_norocks_mu07_steergain1](../../results/runs/swne_norocks_mu07_steergain1/run.png) | SW→NE | no | 0.7 | **no_progress** | 197.49 | 4.007 / 0.866 | 0.065 | 3.67 | 0.0214 / 0.0584 / 0.2174 | — | 56.75 | 374 |
+| [swne_rocks_mu03](../../results/runs/swne_rocks_mu03/run.png) | SW→NE | yes | 0.3 | **stuck** | 45.7 | 1.054 / 0.228 | 0.159 | 6.03 | 0.02 / 0.087 / 0.6317 | — | 0.0 | 100 |
+| [swne_rocks_mu05](../../results/runs/swne_rocks_mu05/run.png) | SW→NE | yes | 0.5 | **stuck** | 6.83 | 0.801 / 0.602 | 3.023 | 2.25 | 0.0127 / 0.0195 / 0.0257 | — | 0.0 | 63 |
+| [swne_rocks_mu07](../../results/runs/swne_rocks_mu07/run.png) | SW→NE | yes | 0.7 | **stuck** | 6.27 | 0.476 / 0.379 | 2.879 | 1.37 | 0.0178 / 0.027 / 0.0373 | — | 0.0 | 54 |
 
 ### Stops logged
 
 | Run | Kind | t [s] | x, y [m] | ψ [deg] | ρ at heading | ρ worst | Heightmap range [m] | Files |
 |---|---|---|---|---|---|---|---|---|
-| nwse_rocks_mu03 | stuck | 15.95 | 14.882, 75.613 | 146.4 | 3.39 | 3.39 | 0.046 … 1.232 | [npz](results/runs/nwse_rocks_mu03/stop_0.npz), [png](results/runs/nwse_rocks_mu03/stop_0.png) |
-| nwse_rocks_mu05 | stuck | 16.0 | 15.201, 75.296 | 149.0 | 3.39 | 3.39 | 0.046 … 1.232 | [npz](results/runs/nwse_rocks_mu05/stop_0.npz), [png](results/runs/nwse_rocks_mu05/stop_0.png) |
-| nwse_rocks_mu07 | stuck | 16.0 | 15.203, 75.294 | 149.0 | 3.39 | 3.39 | 0.046 … 1.232 | [npz](results/runs/nwse_rocks_mu07/stop_0.npz), [png](results/runs/nwse_rocks_mu07/stop_0.png) |
-| swne_norocks_mu07_snapped | no_progress | 45.8 | 15.366, 9.015 | 56.1 | 3.39 | 3.39 | 0.15 … 0.357 | [npz](results/runs/swne_norocks_mu07_snapped/stop_0.npz), [png](results/runs/swne_norocks_mu07_snapped/stop_0.png) |
-| swne_norocks_mu07_steergain1 | no_progress | 114.2 | 87.233, 80.499 | 335.0 | 3.39 | 3.39 | 0.012 … 0.18 | [npz](results/runs/swne_norocks_mu07_steergain1/stop_0.npz), [png](results/runs/swne_norocks_mu07_steergain1/stop_0.png) |
-| swne_rocks_mu03 | stuck | 24.25 | 23.297, 44.397 | 26.7 | 3.39 | 0.562 | 0.074 … 0.732 | [npz](results/runs/swne_rocks_mu03/stop_0.npz), [png](results/runs/swne_rocks_mu03/stop_0.png) |
-| swne_rocks_mu05 | stuck | 16.95 | 14.193, 9.401 | 83.7 | 3.39 | 3.39 | 0.15 … 1.211 | [npz](results/runs/swne_rocks_mu05/stop_0.npz), [png](results/runs/swne_rocks_mu05/stop_0.png) |
-| swne_rocks_mu07 | stuck | 14.9 | 14.198, 9.06 | 72.2 | 3.39 | 3.39 | 0.15 … 1.211 | [npz](results/runs/swne_rocks_mu07/stop_0.npz), [png](results/runs/swne_rocks_mu07/stop_0.png) |
+| nwse_rocks_mu03 | stuck | 15.95 | 14.882, 75.613 | 146.4 | 3.39 | 3.39 | 0.046 … 1.232 | [npz](../../results/runs/nwse_rocks_mu03/stop_0.npz), [png](../../results/runs/nwse_rocks_mu03/stop_0.png) |
+| nwse_rocks_mu05 | stuck | 16.0 | 15.201, 75.296 | 149.0 | 3.39 | 3.39 | 0.046 … 1.232 | [npz](../../results/runs/nwse_rocks_mu05/stop_0.npz), [png](../../results/runs/nwse_rocks_mu05/stop_0.png) |
+| nwse_rocks_mu07 | stuck | 16.0 | 15.203, 75.294 | 149.0 | 3.39 | 3.39 | 0.046 … 1.232 | [npz](../../results/runs/nwse_rocks_mu07/stop_0.npz), [png](../../results/runs/nwse_rocks_mu07/stop_0.png) |
+| swne_norocks_mu07_snapped | no_progress | 45.8 | 15.366, 9.015 | 56.1 | 3.39 | 3.39 | 0.15 … 0.357 | [npz](../../results/runs/swne_norocks_mu07_snapped/stop_0.npz), [png](../../results/runs/swne_norocks_mu07_snapped/stop_0.png) |
+| swne_norocks_mu07_steergain1 | no_progress | 114.2 | 87.233, 80.499 | 335.0 | 3.39 | 3.39 | 0.012 … 0.18 | [npz](../../results/runs/swne_norocks_mu07_steergain1/stop_0.npz), [png](../../results/runs/swne_norocks_mu07_steergain1/stop_0.png) |
+| swne_rocks_mu03 | stuck | 24.25 | 23.297, 44.397 | 26.7 | 3.39 | 0.562 | 0.074 … 0.732 | [npz](../../results/runs/swne_rocks_mu03/stop_0.npz), [png](../../results/runs/swne_rocks_mu03/stop_0.png) |
+| swne_rocks_mu05 | stuck | 16.95 | 14.193, 9.401 | 83.7 | 3.39 | 3.39 | 0.15 … 1.211 | [npz](../../results/runs/swne_rocks_mu05/stop_0.npz), [png](../../results/runs/swne_rocks_mu05/stop_0.png) |
+| swne_rocks_mu07 | stuck | 14.9 | 14.198, 9.06 | 72.2 | 3.39 | 3.39 | 0.15 … 1.211 | [npz](../../results/runs/swne_rocks_mu07/stop_0.npz), [png](../../results/runs/swne_rocks_mu07/stop_0.png) |
 
 ### Basic sim (`python -m ssp run`, same settings)
 
@@ -362,7 +364,7 @@ Asked after stage 5:
 
 `footprint.py` plots both PRMM channels around isolated rock spikes at every data heading (`footprint.png`, `footprint.json`).
 
-![PRMM footprint](results/prmm_heading/footprint.png)
+![PRMM footprint](../../results/prmm_heading/footprint.png)
 
 - **ρ_lg is low along one axis, ρ_lr across it.**
   - ρ_lg is low over about ±1.1 m along one axis and only about ±0.25 m (the spike itself) across it.
@@ -432,7 +434,7 @@ What follows:
   - The tyre meets the spike before the spike is inside the wheelbase the PRMM rates: about 1.3 m ahead of mid-wheelbase for the front tyre.
   - This supports reading ρ at the leading edge.
 
-![survey](results/rock_survey/survey.png)
+![survey](../../results/rock_survey/survey.png)
 
 **Heading convention against the survey.** For each convention, ρ is read along every drive line with the vehicle centred on the line:
 

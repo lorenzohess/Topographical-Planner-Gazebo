@@ -6,3 +6,6 @@ __pycache__/
 *.obj
 /worlds/
 config/paths.toml
+.mypy_cache/
+.pytest_cache/
+*.zip
