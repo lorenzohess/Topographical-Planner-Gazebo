@@ -1,0 +1,18 @@
+name = "level7_full_rand3"
+description = "level7 route rand3 (routes.json), world start (655.0, -485.0), goal (665.0, -155.0); Unreal global path 367.9 m"
+
+[map]
+kind = "prmm"
+dataset = "level7_full"   # set costfield.prmm_heading = "ccw_from_x" (the loop's default)
+
+[start]
+x_m = 655.000
+y_m = 484.000
+psi_deg = 45.000   # compass; yaw 45.000 deg ccw from +x
+
+[goal]
+x_m = 665.000
+y_m = 814.000
+
+[friction]
+default_mu = 0.7

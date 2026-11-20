@@ -1,0 +1,18 @@
+name = "env1km_full_rand18"
+description = "env1km route rand18 (routes.json), world start (116.0, -944.9), goal (466.0, -994.9); Unreal global path 366.6 m"
+
+[map]
+kind = "prmm"
+dataset = "env1km_full"   # set costfield.prmm_heading = "ccw_from_x" (the loop's default)
+
+[start]
+x_m = 115.900
+y_m = 78.800
+psi_deg = 135.000   # compass; yaw -45.000 deg ccw from +x
+
+[goal]
+x_m = 465.900
+y_m = 28.800
+
+[friction]
+default_mu = 0.7

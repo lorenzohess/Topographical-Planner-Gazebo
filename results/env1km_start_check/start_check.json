@@ -1,0 +1,490 @@
+[
+ {
+  "route": "hard1",
+  "straight_m": 367.7,
+  "outcome": "frontier",
+  "driven_m": 995.34,
+  "left_start": true,
+  "first_move_s": 0.8,
+  "max_from_start_m": 224.7,
+  "closest_to_goal_m": 148.3,
+  "final_to_goal_m": 151.3,
+  "sim_s": 300.0,
+  "plan_p95_ms": 107.3,
+  "no_plan_ticks": 0,
+  "statuses": {
+   "frontier": 6000
+  },
+  "wall_s": 61.7
+ },
+ {
+  "route": "hard2",
+  "straight_m": 386.4,
+  "outcome": "frontier",
+  "driven_m": 793.77,
+  "left_start": true,
+  "first_move_s": 0.8,
+  "max_from_start_m": 223.5,
+  "closest_to_goal_m": 163.7,
+  "final_to_goal_m": 164.7,
+  "sim_s": 300.0,
+  "plan_p95_ms": 439.2,
+  "no_plan_ticks": 0,
+  "statuses": {
+   "frontier": 6000
+  },
+  "wall_s": 25.5
+ },
+ {
+  "route": "hard3",
+  "straight_m": 282.8,
+  "outcome": "goal_reached",
+  "driven_m": 359.7,
+  "left_start": true,
+  "first_move_s": 0.8,
+  "max_from_start_m": 285.9,
+  "closest_to_goal_m": 0.5,
+  "final_to_goal_m": 0.5,
+  "sim_s": 69.25,
+  "plan_p95_ms": 99.9,
+  "no_plan_ticks": 0,
+  "statuses": {
+   "goal": 1,
+   "frontier": 1350,
+   "goal_plan": 33,
+   "goal_reached": 1
+  },
+  "wall_s": 25.6
+ },
+ {
+  "route": "hard4",
+  "straight_m": 260.8,
+  "outcome": "frontier",
+  "driven_m": 652.02,
+  "left_start": true,
+  "first_move_s": 0.8,
+  "max_from_start_m": 11.9,
+  "closest_to_goal_m": 252.8,
+  "final_to_goal_m": 253.1,
+  "sim_s": 300.0,
+  "plan_p95_ms": 1737.5,
+  "no_plan_ticks": 0,
+  "statuses": {
+   "frontier": 6000
+  },
+  "wall_s": 23.6
+ },
+ {
+  "route": "hard5",
+  "straight_m": 360.6,
+  "outcome": "goal_reached",
+  "driven_m": 429.67,
+  "left_start": true,
+  "first_move_s": 0.8,
+  "max_from_start_m": 360.5,
+  "closest_to_goal_m": 0.3,
+  "final_to_goal_m": 0.3,
+  "sim_s": 78.3,
+  "plan_p95_ms": 45.7,
+  "no_plan_ticks": 0,
+  "statuses": {
+   "goal": 1,
+   "goal_reached": 1,
+   "goal_plan": 53,
+   "frontier": 1511
+  },
+  "wall_s": 15.6
+ },
+ {
+  "route": "rand1",
+  "straight_m": 399.6,
+  "outcome": "goal_reached",
+  "driven_m": 434.99,
+  "left_start": true,
+  "first_move_s": 0.8,
+  "max_from_start_m": 399.3,
+  "closest_to_goal_m": 0.4,
+  "final_to_goal_m": 0.4,
+  "sim_s": 79.25,
+  "plan_p95_ms": 80.1,
+  "no_plan_ticks": 0,
+  "statuses": {
+   "goal": 1,
+   "goal_plan": 46,
+   "frontier": 1537,
+   "goal_reached": 1
+  },
+  "wall_s": 16.7
+ },
+ {
+  "route": "rand10",
+  "straight_m": 234.3,
+  "outcome": "frontier",
+  "driven_m": 642.67,
+  "left_start": true,
+  "first_move_s": 0.8,
+  "max_from_start_m": 107.3,
+  "closest_to_goal_m": 137.1,
+  "final_to_goal_m": 139.4,
+  "sim_s": 300.0,
+  "plan_p95_ms": 204.8,
+  "no_plan_ticks": 0,
+  "statuses": {
+   "frontier": 6000
+  },
+  "wall_s": 17.2
+ },
+ {
+  "route": "rand11",
+  "straight_m": 354.4,
+  "outcome": "goal_reached",
+  "driven_m": 363.6,
+  "left_start": true,
+  "first_move_s": 0.8,
+  "max_from_start_m": 354.2,
+  "closest_to_goal_m": 0.4,
+  "final_to_goal_m": 0.4,
+  "sim_s": 66.4,
+  "plan_p95_ms": 13.1,
+  "no_plan_ticks": 0,
+  "statuses": {
+   "goal_plan": 44,
+   "goal_reached": 1,
+   "goal": 1,
+   "frontier": 1282
+  },
+  "wall_s": 14.0
+ },
+ {
+  "route": "rand12",
+  "straight_m": 234.3,
+  "outcome": "frontier",
+  "driven_m": 875.68,
+  "left_start": true,
+  "first_move_s": 0.8,
+  "max_from_start_m": 10.0,
+  "closest_to_goal_m": 231.3,
+  "final_to_goal_m": 231.7,
+  "sim_s": 300.0,
+  "plan_p95_ms": 5166.3,
+  "no_plan_ticks": 0,
+  "statuses": {
+   "frontier": 6000
+  },
+  "wall_s": 25.6
+ },
+ {
+  "route": "rand13",
+  "straight_m": 344.8,
+  "outcome": "goal_reached",
+  "driven_m": 383.6,
+  "left_start": true,
+  "first_move_s": 0.8,
+  "max_from_start_m": 344.5,
+  "closest_to_goal_m": 0.4,
+  "final_to_goal_m": 0.4,
+  "sim_s": 70.0,
+  "plan_p95_ms": 35.4,
+  "no_plan_ticks": 0,
+  "statuses": {
+   "goal_reached": 1,
+   "frontier": 1348,
+   "goal_plan": 50,
+   "goal": 1
+  },
+  "wall_s": 14.4
+ },
+ {
+  "route": "rand14",
+  "straight_m": 251.8,
+  "outcome": "goal_reached",
+  "driven_m": 269.54,
+  "left_start": true,
+  "first_move_s": 0.8,
+  "max_from_start_m": 252.2,
+  "closest_to_goal_m": 0.5,
+  "final_to_goal_m": 0.5,
+  "sim_s": 51.2,
+  "plan_p95_ms": 31.7,
+  "no_plan_ticks": 0,
+  "statuses": {
+   "goal": 1,
+   "goal_plan": 113,
+   "frontier": 909,
+   "goal_reached": 1
+  },
+  "wall_s": 13.6
+ },
+ {
+  "route": "rand15",
+  "straight_m": 183.8,
+  "outcome": "frontier",
+  "driven_m": 831.33,
+  "left_start": true,
+  "first_move_s": 0.8,
+  "max_from_start_m": 175.3,
+  "closest_to_goal_m": 11.3,
+  "final_to_goal_m": 12.0,
+  "sim_s": 300.0,
+  "plan_p95_ms": 271.4,
+  "no_plan_ticks": 0,
+  "statuses": {
+   "frontier": 6000
+  },
+  "wall_s": 18.8
+ },
+ {
+  "route": "rand16",
+  "straight_m": 158.1,
+  "outcome": "frontier",
+  "driven_m": 744.37,
+  "left_start": true,
+  "first_move_s": 0.8,
+  "max_from_start_m": 144.7,
+  "closest_to_goal_m": 17.7,
+  "final_to_goal_m": 17.8,
+  "sim_s": 300.0,
+  "plan_p95_ms": 763.3,
+  "no_plan_ticks": 0,
+  "statuses": {
+   "frontier": 6000
+  },
+  "wall_s": 24.8
+ },
+ {
+  "route": "rand17",
+  "straight_m": 262.5,
+  "outcome": "frontier",
+  "driven_m": 962.06,
+  "left_start": true,
+  "first_move_s": 0.8,
+  "max_from_start_m": 169.4,
+  "closest_to_goal_m": 143.7,
+  "final_to_goal_m": 147.9,
+  "sim_s": 300.0,
+  "plan_p95_ms": 265.6,
+  "no_plan_ticks": 0,
+  "statuses": {
+   "frontier": 6000
+  },
+  "wall_s": 18.3
+ },
+ {
+  "route": "rand18",
+  "straight_m": 353.6,
+  "outcome": "goal_reached",
+  "driven_m": 390.26,
+  "left_start": true,
+  "first_move_s": 0.8,
+  "max_from_start_m": 356.9,
+  "closest_to_goal_m": 0.4,
+  "final_to_goal_m": 0.4,
+  "sim_s": 71.2,
+  "plan_p95_ms": 24.5,
+  "no_plan_ticks": 0,
+  "statuses": {
+   "frontier": 1378,
+   "goal": 1,
+   "goal_plan": 44,
+   "goal_reached": 1
+  },
+  "wall_s": 13.7
+ },
+ {
+  "route": "rand19",
+  "straight_m": 330.2,
+  "outcome": "goal_reached",
+  "driven_m": 370.82,
+  "left_start": true,
+  "first_move_s": 0.8,
+  "max_from_start_m": 329.7,
+  "closest_to_goal_m": 0.5,
+  "final_to_goal_m": 0.5,
+  "sim_s": 67.7,
+  "plan_p95_ms": 70.4,
+  "no_plan_ticks": 0,
+  "statuses": {
+   "goal_plan": 44,
+   "goal": 1,
+   "frontier": 1308,
+   "goal_reached": 1
+  },
+  "wall_s": 14.6
+ },
+ {
+  "route": "rand2",
+  "straight_m": 310.6,
+  "outcome": "goal_plan",
+  "driven_m": 317.66,
+  "left_start": true,
+  "first_move_s": 0.8,
+  "max_from_start_m": 310.2,
+  "closest_to_goal_m": 0.5,
+  "final_to_goal_m": 0.5,
+  "sim_s": 300.0,
+  "plan_p95_ms": 11.6,
+  "no_plan_ticks": 0,
+  "statuses": {
+   "goal_plan": 4883,
+   "frontier": 1116,
+   "goal": 1
+  },
+  "wall_s": 14.4
+ },
+ {
+  "route": "rand20",
+  "straight_m": 180.3,
+  "outcome": "goal_reached",
+  "driven_m": 197.21,
+  "left_start": true,
+  "first_move_s": 0.8,
+  "max_from_start_m": 180.0,
+  "closest_to_goal_m": 0.4,
+  "final_to_goal_m": 0.4,
+  "sim_s": 36.45,
+  "plan_p95_ms": 37.1,
+  "no_plan_ticks": 0,
+  "statuses": {
+   "goal": 1,
+   "frontier": 680,
+   "goal_reached": 1,
+   "goal_plan": 47
+  },
+  "wall_s": 13.1
+ },
+ {
+  "route": "rand3",
+  "straight_m": 216.3,
+  "outcome": "goal_reached",
+  "driven_m": 249.37,
+  "left_start": true,
+  "first_move_s": 0.8,
+  "max_from_start_m": 216.1,
+  "closest_to_goal_m": 0.4,
+  "final_to_goal_m": 0.4,
+  "sim_s": 47.55,
+  "plan_p95_ms": 27.5,
+  "no_plan_ticks": 0,
+  "statuses": {
+   "goal_plan": 52,
+   "frontier": 897,
+   "goal": 1,
+   "goal_reached": 1
+  },
+  "wall_s": 13.1
+ },
+ {
+  "route": "rand4",
+  "straight_m": 376.4,
+  "outcome": "frontier",
+  "driven_m": 874.46,
+  "left_start": true,
+  "first_move_s": 0.8,
+  "max_from_start_m": 347.1,
+  "closest_to_goal_m": 40.6,
+  "final_to_goal_m": 42.1,
+  "sim_s": 300.0,
+  "plan_p95_ms": 99.4,
+  "no_plan_ticks": 0,
+  "statuses": {
+   "frontier": 6000
+  },
+  "wall_s": 19.1
+ },
+ {
+  "route": "rand5",
+  "straight_m": 269.3,
+  "outcome": "goal_reached",
+  "driven_m": 288.61,
+  "left_start": true,
+  "first_move_s": 0.8,
+  "max_from_start_m": 268.9,
+  "closest_to_goal_m": 0.4,
+  "final_to_goal_m": 0.4,
+  "sim_s": 53.85,
+  "plan_p95_ms": 50.8,
+  "no_plan_ticks": 0,
+  "statuses": {
+   "goal_reached": 1,
+   "goal": 1,
+   "goal_plan": 44,
+   "frontier": 1031
+  },
+  "wall_s": 14.1
+ },
+ {
+  "route": "rand6",
+  "straight_m": 317.8,
+  "outcome": "frontier",
+  "driven_m": 780.8,
+  "left_start": true,
+  "first_move_s": 0.8,
+  "max_from_start_m": 224.6,
+  "closest_to_goal_m": 104.0,
+  "final_to_goal_m": 107.9,
+  "sim_s": 300.0,
+  "plan_p95_ms": 402.6,
+  "no_plan_ticks": 0,
+  "statuses": {
+   "frontier": 6000
+  },
+  "wall_s": 22.8
+ },
+ {
+  "route": "rand7",
+  "straight_m": 169.7,
+  "outcome": "frontier",
+  "driven_m": 955.17,
+  "left_start": true,
+  "first_move_s": 0.8,
+  "max_from_start_m": 155.7,
+  "closest_to_goal_m": 33.7,
+  "final_to_goal_m": 34.6,
+  "sim_s": 300.0,
+  "plan_p95_ms": 152.2,
+  "no_plan_ticks": 0,
+  "statuses": {
+   "frontier": 6000
+  },
+  "wall_s": 19.1
+ },
+ {
+  "route": "rand8",
+  "straight_m": 192.4,
+  "outcome": "goal_reached",
+  "driven_m": 208.6,
+  "left_start": true,
+  "first_move_s": 0.8,
+  "max_from_start_m": 192.0,
+  "closest_to_goal_m": 0.3,
+  "final_to_goal_m": 0.3,
+  "sim_s": 38.5,
+  "plan_p95_ms": 48.4,
+  "no_plan_ticks": 0,
+  "statuses": {
+   "goal": 1,
+   "goal_plan": 51,
+   "frontier": 717,
+   "goal_reached": 1
+  },
+  "wall_s": 13.1
+ },
+ {
+  "route": "rand9",
+  "straight_m": 252.4,
+  "outcome": "frontier",
+  "driven_m": 649.56,
+  "left_start": true,
+  "first_move_s": 0.8,
+  "max_from_start_m": 7.2,
+  "closest_to_goal_m": 245.6,
+  "final_to_goal_m": 245.7,
+  "sim_s": 300.0,
+  "plan_p95_ms": 241.4,
+  "no_plan_ticks": 0,
+  "statuses": {
+   "frontier": 6000
+  },
+  "wall_s": 14.7
+ }
+]

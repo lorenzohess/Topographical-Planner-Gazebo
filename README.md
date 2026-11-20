@@ -2,7 +2,7 @@
 
 This repository has the state-lattice planner on the PRMM in a closed loop with Gazebo Harmonic, on ROS 2 Jazzy. The PRMM (Passability Ratio Mobility Map) is a map of the passability ratio ρ for each cell and each heading. The planner is `ssp`, in `vendor/basic-simulation-planner`. The loop imports it and does not copy it. The vehicle is an MRZR: a box body on four wheels (the default), or the detailed model of the teammate.
 
-The loop is the set of nodes in `src/`: perception stub, planner, controller, stepper, and run monitor. Gazebo stays paused. At each tick, the stepper advances Gazebo by 50 ms of sim time. Then the nodes plan and control on the new state. Thus the planning time does not add sim time.
+The loop is the set of nodes in `src/`: perception stub, planner, controller, stepper, and run monitor. In the default step mode `lockstep`, Gazebo stays paused. At each tick, the stepper advances Gazebo by 50 ms of sim time. Then the nodes plan and control on the new state. Thus the planning time does not add sim time. With `step_mode:=realtime`, Gazebo operates at real time, and the planning time adds sim time.
 
 ```
 Gazebo ──▶ stepper ──▶ perception stub ──▶ planner ──▶ controller ──▶ Gazebo
@@ -60,16 +60,19 @@ For a run of 20 s, the outcome is `timeout` after 361 ticks. To open the Gazebo 
 |---|---|---|
 | [docs/setup.md](docs/setup.md) | Procedure | Requirements, installation on Ubuntu 24.04, on Ubuntu 22.04 with a container, and on other Linux, and the speed test |
 | [docs/operation.md](docs/operation.md) | Procedure | Worlds, runs, the Gazebo window, prmmviz, batch runs, scripted runner, bicycle loop, replay, other tools, troubleshooting |
+| [docs/sweeps.md](docs/sweeps.md) | Procedure and reference | Parameter sweeps: modes, frontier candidates, metrics, spec files, operation, and output |
 | [docs/configuration.md](docs/configuration.md) | Reference | Each launch argument and node parameter, with its default value |
 | [docs/architecture.md](docs/architecture.md) | Reference | Packages, nodes, topics, messages, the sequence of a tick, QoS, and launch files |
 | [docs/planner.md](docs/planner.md) | Explanation and reference | Perception stub, search, start of the search, speed rule, footprint check, plan cache, controller, and run monitor |
 | [docs/data.md](docs/data.md) | Reference | Terrains, PRMM datasets, scenarios, worlds, grid layout, heading convention, vehicle, and the files of a run |
 | [docs/vendored-code.md](docs/vendored-code.md) | Reference | The folders of `vendor/` and each change to them |
 | [docs/status.md](docs/status.md) | Reference | Measurements with their dates, reports, known problems, and open questions |
+| [docs/tasks.md](docs/tasks.md) | Reference | Tasks for later work |
 | [docs/theory/README.md](docs/theory/README.md) | Reference | The three presentations of the literature review, with their topics |
 | [docs/history/RESULTS.md](docs/history/RESULTS.md) | History | The results of the cloud agent of 2026-10-28 |
 | [docs/deploy-brief.md](docs/deploy-brief.md) | Procedure for an agent | Installation of the loop on the Ubuntu 22.04 desktop computer |
 | [docs/handoff-2026-11-18.md](docs/handoff-2026-11-18.md) | Reference | State of the repository after the documentation task, and the open items |
+| [old/README.md](old/README.md) | Reference | The tools of the study of 2026-10 |
 | [CLAUDE.md](CLAUDE.md) | Procedure for agents | Environment, build, tests, and the rules for changes |
 
 ## Layout

@@ -1,0 +1,97 @@
+{
+ "package": "/home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/maps/level7",
+ "kind": "tilt",
+ "mu": 0.5,
+ "A": {
+  "tilt.enabled": true,
+  "tilt.risk_lambda": 0.0
+ },
+ "B": {
+  "tilt.enabled": true,
+  "tilt.risk_lambda": 1.0
+ },
+ "pairs": 360,
+ "candidates": 4,
+ "top": [
+  {
+   "scenario": "level7_full_rstilt_mu0p5_1",
+   "start": [
+    372.5,
+    412.5,
+    0.7854
+   ],
+   "goal": [
+    316.5,
+    739.5
+   ],
+   "straight_m": 331.8,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 429.0,
+   "len_b_m": 406.5,
+   "saving": 0.052,
+   "apart_m": 33.0,
+   "risky_b_m": 35.0
+  },
+  {
+   "scenario": "level7_full_rstilt_mu0p5_2",
+   "start": [
+    287.5,
+    298.5,
+    0.7854
+   ],
+   "goal": [
+    418.5,
+    580.5
+   ],
+   "straight_m": 310.9,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 375.2,
+   "len_b_m": 354.5,
+   "saving": 0.055,
+   "apart_m": 25.5,
+   "risky_b_m": 27.0
+  },
+  {
+   "scenario": "level7_full_rstilt_mu0p5_3",
+   "start": [
+    306.5,
+    283.5,
+    0.7854
+   ],
+   "goal": [
+    418.5,
+    580.5
+   ],
+   "straight_m": 317.4,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 382.3,
+   "len_b_m": 361.6,
+   "saving": 0.054,
+   "apart_m": 25.5,
+   "risky_b_m": 27.0
+  },
+  {
+   "scenario": "level7_full_rstilt_mu0p5_4",
+   "start": [
+    760.5,
+    856.5,
+    -2.2455
+   ],
+   "goal": [
+    664.5,
+    673.5
+   ],
+   "straight_m": 206.7,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 230.4,
+   "len_b_m": 222.8,
+   "saving": 0.033,
+   "apart_m": 12.7,
+   "risky_b_m": 16.0
+  }
+ ]
+}

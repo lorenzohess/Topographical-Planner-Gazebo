@@ -1,0 +1,238 @@
+{
+ "sweep": "l7_fixed_hard3",
+ "keys": [
+  "mu",
+  "costfield.risk_lambda",
+  "costfield.geometric_check",
+  "costfield.dynamic_check",
+  "vehicle.speed_kmh",
+  "planner.allow_reverse",
+  "window_m"
+ ],
+ "candidates": [
+  {
+   "params": {
+    "mu": 0.3,
+    "costfield.risk_lambda": 0.0,
+    "costfield.geometric_check": true,
+    "costfield.dynamic_check": false,
+    "vehicle.speed_kmh": 10,
+    "planner.allow_reverse": false,
+    "window_m": 10
+   },
+   "found_on": [
+    "hard3"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.3,
+    "costfield.risk_lambda": 0.5,
+    "costfield.geometric_check": false,
+    "costfield.dynamic_check": false,
+    "vehicle.speed_kmh": 10,
+    "planner.allow_reverse": false,
+    "window_m": 10
+   },
+   "found_on": [
+    "hard3"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.3,
+    "costfield.risk_lambda": 0.5,
+    "costfield.geometric_check": false,
+    "costfield.dynamic_check": false,
+    "vehicle.speed_kmh": 20,
+    "planner.allow_reverse": false,
+    "window_m": 10
+   },
+   "found_on": [
+    "hard3"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.3,
+    "costfield.risk_lambda": 0.5,
+    "costfield.geometric_check": true,
+    "costfield.dynamic_check": false,
+    "vehicle.speed_kmh": 20,
+    "planner.allow_reverse": false,
+    "window_m": 10
+   },
+   "found_on": [
+    "hard3"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.3,
+    "costfield.risk_lambda": 1.0,
+    "costfield.geometric_check": true,
+    "costfield.dynamic_check": false,
+    "vehicle.speed_kmh": 30,
+    "planner.allow_reverse": true,
+    "window_m": 10
+   },
+   "found_on": [
+    "hard3"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "costfield.risk_lambda": 0.5,
+    "costfield.geometric_check": true,
+    "costfield.dynamic_check": false,
+    "vehicle.speed_kmh": 30,
+    "planner.allow_reverse": true,
+    "window_m": 10
+   },
+   "found_on": [
+    "hard3"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "costfield.risk_lambda": 1.0,
+    "costfield.geometric_check": false,
+    "costfield.dynamic_check": false,
+    "vehicle.speed_kmh": 10,
+    "planner.allow_reverse": false,
+    "window_m": 10
+   },
+   "found_on": [
+    "hard3"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "costfield.risk_lambda": 1.0,
+    "costfield.geometric_check": false,
+    "costfield.dynamic_check": false,
+    "vehicle.speed_kmh": 30,
+    "planner.allow_reverse": false,
+    "window_m": 30
+   },
+   "found_on": [
+    "hard3"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "costfield.risk_lambda": 1.0,
+    "costfield.geometric_check": true,
+    "costfield.dynamic_check": false,
+    "vehicle.speed_kmh": 10,
+    "planner.allow_reverse": false,
+    "window_m": 10
+   },
+   "found_on": [
+    "hard3"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "costfield.risk_lambda": 0.0,
+    "costfield.geometric_check": false,
+    "costfield.dynamic_check": false,
+    "vehicle.speed_kmh": 30,
+    "planner.allow_reverse": false,
+    "window_m": 30
+   },
+   "found_on": [
+    "hard3"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "costfield.risk_lambda": 0.0,
+    "costfield.geometric_check": false,
+    "costfield.dynamic_check": true,
+    "vehicle.speed_kmh": 20,
+    "planner.allow_reverse": true,
+    "window_m": 10
+   },
+   "found_on": [
+    "hard3"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "costfield.risk_lambda": 0.5,
+    "costfield.geometric_check": true,
+    "costfield.dynamic_check": false,
+    "vehicle.speed_kmh": 10,
+    "planner.allow_reverse": true,
+    "window_m": 10
+   },
+   "found_on": [
+    "hard3"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "costfield.risk_lambda": 0.5,
+    "costfield.geometric_check": true,
+    "costfield.dynamic_check": false,
+    "vehicle.speed_kmh": 30,
+    "planner.allow_reverse": false,
+    "window_m": 30
+   },
+   "found_on": [
+    "hard3"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "costfield.risk_lambda": 0.5,
+    "costfield.geometric_check": true,
+    "costfield.dynamic_check": true,
+    "vehicle.speed_kmh": 10,
+    "planner.allow_reverse": false,
+    "window_m": 10
+   },
+   "found_on": [
+    "hard3"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "costfield.risk_lambda": 0.5,
+    "costfield.geometric_check": true,
+    "costfield.dynamic_check": true,
+    "vehicle.speed_kmh": 20,
+    "planner.allow_reverse": false,
+    "window_m": 10
+   },
+   "found_on": [
+    "hard3"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "costfield.risk_lambda": 1.0,
+    "costfield.geometric_check": false,
+    "costfield.dynamic_check": false,
+    "vehicle.speed_kmh": 10,
+    "planner.allow_reverse": false,
+    "window_m": 10
+   },
+   "found_on": [
+    "hard3"
+   ]
+  }
+ ]
+}

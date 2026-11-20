@@ -1,0 +1,9 @@
+{
+  "outcome": "goal",
+  "scenario": "terrain_0100_sw_ne",
+  "mu": 0.7,
+  "rocks": true,
+  "t_goal": 56.0,
+  "ticks": 1087,
+  "stops": []
+}

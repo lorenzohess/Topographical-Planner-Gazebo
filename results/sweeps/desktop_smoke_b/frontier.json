@@ -1,0 +1,40 @@
+{
+ "sweep": "desktop_smoke_b",
+ "keys": [
+  "mu",
+  "window_m",
+  "costfield.risk_lambda"
+ ],
+ "candidates": [
+  {
+   "params": {
+    "mu": 0.7,
+    "window_m": 10,
+    "costfield.risk_lambda": 1.0
+   },
+   "found_on": [
+    "hard3"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "window_m": 30,
+    "costfield.risk_lambda": 1.0
+   },
+   "found_on": [
+    "hard3"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "window_m": 60,
+    "costfield.risk_lambda": 1.0
+   },
+   "found_on": [
+    "hard3"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+# Random mode: the frontier candidates of l7_fixed_hard3 on the 20 random routes of Level7
+# (maps/level7/routes.json, rand1 .. rand20), each at the friction it was found at.
+name = "l7_random"
+mode = "random"
+candidates_from = "l7_fixed_hard3"
+routes = ["level7_full_rand1", "level7_full_rand2", "level7_full_rand3", "level7_full_rand4",
+          "level7_full_rand5", "level7_full_rand6", "level7_full_rand7", "level7_full_rand8",
+          "level7_full_rand9", "level7_full_rand10", "level7_full_rand11", "level7_full_rand12",
+          "level7_full_rand13", "level7_full_rand14", "level7_full_rand15", "level7_full_rand16",
+          "level7_full_rand17", "level7_full_rand18", "level7_full_rand19", "level7_full_rand20"]
+workers = 2
+seed = 1
+
+[fixed]
+rocks = true
+"planner.max_expansions" = 5000

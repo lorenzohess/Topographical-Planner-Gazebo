@@ -19,7 +19,7 @@ import math
 import numpy as np
 import rclpy
 from lattice_loop.ros_conv import declare
-from geometry_msgs.msg import Twist
+from geometry_msgs.msg import TwistStamped
 from nav_msgs.msg import Odometry
 from rclpy.node import Node
 
@@ -43,7 +43,7 @@ class SlideTest(Node):
         self.t_settle = declare(self, 'settle_s', 3.0)
         self.mu = declare(self, 'mu', 0.7)
         self.out = declare(self, 'out', 'slide.json')
-        self.pub = self.create_publisher(Twist, '/cmd_vel', 10)
+        self.pub = self.create_publisher(TwistStamped, '/cmd_vel', 10)
         self.create_subscription(Odometry, '/ground_truth/odom', self.on_odom, 50)
         self.samples = []
         self.t_start = None
@@ -68,12 +68,15 @@ class SlideTest(Node):
             self.get_logger().info(f'start: R = {self.R} m, v {self.v0} -> {self.v1} m/s')
         tr = t - self.t_start
         v = self.v_cmd(tr)
-        msg = Twist()
-        msg.linear.x = v
-        msg.angular.z = v / self.R
+        msg = TwistStamped()
+        msg.header.stamp = self.get_clock().now().to_msg()
+        msg.twist.linear.x = v
+        msg.twist.angular.z = v / self.R
         self.pub.publish(msg)
         if tr > 8.0 + (self.v1 - self.v0) / self.ramp + 2.0:
-            self.pub.publish(Twist())
+            stop = TwistStamped()
+            stop.header.stamp = self.get_clock().now().to_msg()
+            self.pub.publish(stop)
             self.finish()
 
     def on_odom(self, m: Odometry):

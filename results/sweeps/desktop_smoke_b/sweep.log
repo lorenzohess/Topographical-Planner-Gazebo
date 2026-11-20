@@ -1,0 +1,8 @@
+2026-11-19 01:23:33 sweep desktop_smoke_b (fixed): 6 runs, 0 done, 6 to run now, 3 workers, code fe25ba7830
+2026-11-19 01:24:48 [1/6] desktop_hard3_mu0p7_w30_lam0: goal, 166.95 m, wall 74 s; about 0.0 h left
+2026-11-19 01:24:52 [2/6] desktop_hard3_mu0p7_w30_lam1: goal, 166.72 m, wall 74 s; about 0.0 h left
+2026-11-19 01:25:09 [3/6] desktop_hard3_mu0p7_w60_lam1: goal, 166.7 m, wall 85 s; about 0.0 h left
+2026-11-19 01:25:58 [4/6] desktop_hard3_mu0p7_w10_lam0: goal, 166.99 m, wall 70 s; about 0.0 h left
+2026-11-19 01:26:10 [5/6] desktop_hard3_mu0p7_w10_lam1: goal, 166.99 m, wall 61 s; about 0.0 h left
+2026-11-19 01:26:11 [6/6] desktop_hard3_mu0p7_w60_lam0: goal, 166.7 m, wall 79 s; about 0.0 h left
+2026-11-19 01:26:11 report: /home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/results/sweeps/desktop_smoke_b/report.md

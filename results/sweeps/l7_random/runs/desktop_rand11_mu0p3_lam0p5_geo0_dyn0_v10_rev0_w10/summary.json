@@ -1,0 +1,54 @@
+{
+  "outcome": "no_path",
+  "scenario": "level7_full_rand11",
+  "mu": 0.3,
+  "rocks": true,
+  "t_goal": null,
+  "ticks": 881,
+  "stops": [
+    {
+      "kind": "no_path",
+      "t": 46.0,
+      "x": 619.974,
+      "y": 224.068,
+      "psi_deg": 195.9,
+      "rho_at_heading": 1.792,
+      "rho_worst": 0.392,
+      "heightmap_file": "/home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/maps/level7/terrain/level7_full/heightmap.npy",
+      "heightmap_origin_rc": [
+        2211,
+        6170
+      ],
+      "height_range_m": [
+        -69.985,
+        -67.451
+      ],
+      "file": "stop_0.npz"
+    }
+  ],
+  "vehicle": "gazebo",
+  "vehicle_model": "box",
+  "world": "level7_full_mu03",
+  "window_m": 10.0,
+  "start_mode": "committed",
+  "rho_point": "leading",
+  "prmm_heading": "ccw_from_x",
+  "crop_margin_m": 10.0,
+  "footprint": "underbody",
+  "footprint_margin_m": 0.1,
+  "wheel_slip": "true",
+  "slip_scale": 1.0,
+  "steer_p_gain": 10.0,
+  "step_mode": "lockstep",
+  "plan_time_cap_s": 0.0,
+  "heuristic_cell_m": 1.0,
+  "ssp_overrides": {
+    "planner.max_expansions": 5000,
+    "costfield.risk_lambda": 0.5,
+    "costfield.geometric_check": false,
+    "costfield.dynamic_check": false,
+    "vehicle.speed_kmh": 10,
+    "planner.allow_reverse": false
+  },
+  "lower_speed": true
+}

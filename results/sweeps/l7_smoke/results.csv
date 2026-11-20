@@ -1,0 +1,5 @@
+name,route,scenario,window_m,costfield.risk_lambda,mu,speed_kmh,outcome,driven_m,relative_length,time_to_goal_s,sim_time_to_goal_s,risk_exposure_m,min_rho_heading,length_rho_lt_1_m,slide_roll_m,plan_time_mean_s,plan_time_p95_s,plan_time_max_s,reverse_m,gear_changes,dead_end_rejections,final_goal_distance_m,peak_lat_accel_mps2,min_rho_lead,no_plan_ticks,sim_time_s,wall_s,frontier
+desktop_hard3_mu0p7_w10_lam0,hard3,level7_full_hard3,10,0.0,0.7,20.0,goal,166.99,1.002,30.06,33.3,0.0,3.109,0.0,0.0,0.0058,0.0076,0.1041,0.0,0,0,0.13,2.29,3.39,0,33.95,74.3,True
+desktop_hard3_mu0p7_w10_lam1,hard3,level7_full_hard3,10,1.0,0.7,20.0,goal,166.99,1.002,30.06,33.3,0.0,3.109,0.0,0.0,0.0067,0.0081,0.1219,0.0,0,0,0.13,2.29,3.39,0,33.95,56.1,False
+desktop_hard3_mu0p7_w60_lam0,hard3,level7_full_hard3,60,0.0,0.7,20.0,goal,166.7,1.0,30.01,33.2,0.0,2.741,0.0,0.0,0.052,0.0918,0.2072,0.0,0,0,0.29,2.29,2.759,0,33.55,170.1,False
+desktop_hard3_mu0p7_w60_lam1,hard3,level7_full_hard3,60,1.0,0.7,20.0,goal,166.7,1.0,30.01,33.2,0.0,2.741,0.0,0.0,0.0488,0.08,0.212,0.0,0,0,0.29,2.29,2.759,0,33.55,172.8,True

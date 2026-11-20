@@ -6,14 +6,16 @@ Gazebo server (headless) with a world and the MRZR, plus the ROS <-> Gazebo brid
     ... gui:=true      also opens the Gazebo window
 
 world: a terrain world .sdf (from scripts/make_worlds.sh) or `flat` (a ground plane with flat_mu,
-written to run_dir). A terrain world is run from a copy next to it with real_time_factor 0 and
-without the Sensors/IMU systems (lattice_loop_gz.worlds.loop_copy).
+written to run_dir). A terrain world is run from a copy next to it with real_time_factor (0: no
+wall-clock throttling, for lock-step runs; 1: real time) and without the Sensors/IMU systems
+(lattice_loop_gz.worlds.loop_copy).
 
 Bridged (ROS <- Gazebo unless noted):
     /clock                      rosgraph_msgs/Clock
     /ground_truth/odom          nav_msgs/Odometry      true pose and twist of base_link (map = world)
-    /cmd_vel                    geometry_msgs/Twist    ROS -> Gazebo (Ackermann plugin)
-    /gz/cmd_vel                 geometry_msgs/Twist    Gazebo's /cmd_vel, echoed back (the stepper checks it)
+    /cmd_vel                    geometry_msgs/TwistStamped  ROS -> Gazebo (Ackermann plugin)
+    /gz/cmd_vel                 geometry_msgs/TwistStamped  Gazebo's /cmd_vel, echoed back with its stamp
+                                                            (the stepper checks it)
     /world/<name>/control       ros_gz_interfaces/srv/ControlWorld (service; the stepper uses it)
 """
 
@@ -44,14 +46,15 @@ def setup(context):
     run_dir = os.path.abspath(arg(context, 'run_dir'))
     os.makedirs(run_dir, exist_ok=True)
     world = arg(context, 'world')
+    rtf = float(arg(context, 'real_time_factor'))
     if world == 'flat':
         mu = float(arg(context, 'flat_mu'))
-        sdf = flat_world(os.path.join(run_dir, 'flat_world.sdf'), mu, name='flat')
+        sdf = flat_world(os.path.join(run_dir, 'flat_world.sdf'), mu, name='flat', real_time_factor=rtf)
     else:
         from stateLattice.world_files import ensure_terrain_mesh, find_world
         src = find_world(world)
         ensure_terrain_mesh(src)
-        sdf = loop_copy(src)
+        sdf = loop_copy(src, real_time_factor=rtf, sensors=arg(context, 'chase_camera').lower() in ('true', '1'))
     name = world_name(sdf)
 
     x, y = float(arg(context, 'x')), float(arg(context, 'y'))
@@ -65,6 +68,10 @@ def setup(context):
     package, filename = VEHICLES[vehicle]
     xacro_path = os.path.join(get_package_share_directory(package), 'urdf', filename)
     mappings = {k: arg(context, k) for k in ('wheel_slip', 'slip_scale', 'wheel_mu', 'gt_odom_rate', 'steer_p_gain')}
+    if arg(context, 'chase_camera').lower() in ('true', '1'):
+        if vehicle != 'box':
+            raise RuntimeError('chase_camera:=true needs vehicle:=box')
+        mappings['chase_camera'] = 'true'
     urdf = xacro.process_file(xacro_path, mappings=mappings).toxml()
     urdf_path = os.path.join(run_dir, 'mrzr_d4.urdf')
     with open(urdf_path, 'w') as f:
@@ -97,12 +104,13 @@ def setup(context):
         Node(package='ros_gz_bridge', executable='parameter_bridge', name='loop_bridge', output='screen',
              arguments=['/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock',
                         '/ground_truth/odom@nav_msgs/msg/Odometry[gz.msgs.Odometry',
-                        '/cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist',
+                        '/cmd_vel@geometry_msgs/msg/TwistStamped]gz.msgs.Twist',
                         f'/world/{name}/control@ros_gz_interfaces/srv/ControlWorld'],
              parameters=[{'use_sim_time': True}]),
-        # Gazebo's /cmd_vel back to ROS as /gz/cmd_vel: the stepper steps once the tick's command is on it
+        # Gazebo's /cmd_vel back to ROS as /gz/cmd_vel, with the stamp of the command: the stepper
+        # steps once the command of the tick is on it
         Node(package='ros_gz_bridge', executable='parameter_bridge', name='cmd_echo_bridge', output='screen',
-             arguments=['/cmd_vel@geometry_msgs/msg/Twist[gz.msgs.Twist'],
+             arguments=['/cmd_vel@geometry_msgs/msg/TwistStamped[gz.msgs.Twist'],
              remappings=[('/cmd_vel', '/gz/cmd_vel')]),
     ]
 
@@ -117,6 +125,7 @@ def generate_launch_description():
         'yaw_deg': ('0.0', 'spawn yaw [deg], ROS convention'),
         'z_offset': ('0.1', 'spawn height above the highest ground within 2 m [m]'),
         'paused': ('true', 'start paused (lock-step) or running'),
+        'real_time_factor': ('0', 'real_time_factor of the world: 0 = as fast as possible (lock-step), 1 = real time'),
         'vehicle': ('box', 'box (body at wheel-center height, as the PRMM assumes) or detailed (MRZR D4 model)'),
         'wheel_slip': ('true', 'WheelSlip on the four tires'),
         'slip_scale': ('1.0', 'multiplies the slip compliances (1: F_z / C_alpha)'),
@@ -126,6 +135,8 @@ def generate_launch_description():
         'record_path': ('', 'Gazebo state log directory ("" = no log)'),
         'record_period': ('0.02', 'Gazebo state log period [s of sim time]'),
         'gui': ('false', 'also open the Gazebo window (a GUI client on the headless server)'),
+        'chase_camera': ('false', 'box vehicle: a camera 6 m behind it, gz topic /chase_cam (for videos); '
+                                  'adds the Sensors system to the world'),
     }
     return LaunchDescription(
         [DeclareLaunchArgument(k, default_value=v, description=d) for k, (v, d) in args.items()]

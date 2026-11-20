@@ -17,17 +17,25 @@ def world_name(sdf_path: str) -> str:
 
 
 def loop_copy(sdf_path: str, real_time_factor: float = 0.0, sensors: bool = False) -> str:
-    """Copy of a world next to it (relative URIs keep working), for lock-stepped runs:
-    real_time_factor 0 (no wall-clock throttling of the steps), and without the Sensors and IMU
-    systems when `sensors` is false (the MRZR has no sensors; the Sensors system starts a
-    renderer). Returns the copy's path. The world name is unchanged."""
+    """Copy of a world next to it (relative URIs keep working), with real_time_factor (0, for
+    lock-stepped runs: no wall-clock throttling of the steps; 1: real time), and without the
+    Sensors and IMU systems when `sensors` is false (the MRZR has no sensors; the Sensors system
+    starts a renderer). With `sensors` true it keeps them, or adds the Sensors system (the chase
+    camera of a recording); the copy is then <name>_loop[_rtf..]_sensors.sdf. Returns the copy's path: <name>_loop.sdf for real_time_factor 0, else
+    <name>_loop_rtf<factor>.sdf. The world name is unchanged."""
     text = open(sdf_path).read()
     text = re.sub(r'<real_time_factor>[^<]*</real_time_factor>',
                   f'<real_time_factor>{real_time_factor:g}</real_time_factor>', text)
     if not sensors:
         text = re.sub(r'\s*<plugin filename="gz-sim-sensors-system".*?</plugin>', '', text, flags=re.S)
         text = re.sub(r'\s*<plugin filename="gz-sim-imu-system"[^>]*/>', '', text)
-    out = sdf_path[:-4] + '_loop.sdf'
+    if sensors and 'gz-sim-sensors-system' not in text:     # e.g. the chase camera of a recording
+        text = text.replace('<plugin filename="gz-sim-physics-system"',
+                            '<plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">'
+                            '<render_engine>ogre2</render_engine></plugin>\n    <plugin filename="gz-sim-physics-system"', 1)
+    tag = '' if real_time_factor == 0 else f'_rtf{real_time_factor:g}'.replace('.', 'p')
+    tag += '_sensors' if sensors else ''
+    out = sdf_path[:-4] + f'_loop{tag}.sdf'
     tmp = f'{out}.{os.getpid()}.tmp'         # runs started together never read a half-written copy
     with open(tmp, 'w') as f:
         f.write(text)
@@ -80,7 +88,7 @@ def terrain_height(sdf_path: str, x: float, y: float, reach_m: float = 2.0):
     hpath, mpath = os.path.join(folder, 'heights.npy'), os.path.join(folder, 'metadata.json')
     if not (os.path.exists(hpath) and os.path.exists(mpath)):
         return None
-    z = np.load(hpath)
+    z = np.load(hpath, mmap_mode='r')             # a 1 km map has 10^8 cells
     params = json.load(open(mpath))['params']
     sx, sy = params['size']
     x0, y0 = params.get('origin', [-sx / 2, -sy / 2])

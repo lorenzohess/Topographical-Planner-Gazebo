@@ -65,17 +65,21 @@ def local_map_to_msg(lm: LocalMap, header) -> LocalMapMsg:
     m.header = header
     m.cell_m = float(lm.cell_m)
     m.origin_col, m.origin_row = int(lm.origin_col), int(lm.origin_row)
-    m.rows, m.cols = int(lm.mu.shape[0]), int(lm.mu.shape[1])
+    m.rows, m.cols = int(lm.shape[0]), int(lm.shape[1])
     m.headings_deg = _f32(lm.headings)
-    m.rho_lg = _f32(lm.rho_lg)
-    m.rho_lr = _f32(lm.rho_lr)
-    m.mu = _f32(lm.mu)
+    if lm.has_layers:                   # else the bounds only (empty layers)
+        m.rho_lg = _f32(lm.rho_lg)
+        m.rho_lr = _f32(lm.rho_lr)
+        m.mu = _f32(lm.mu)
     return m
 
 
 def local_map_from_msg(m: LocalMapMsg) -> LocalMap:
     n = len(m.headings_deg)
     shape = (n, m.rows, m.cols)
+    if len(m.mu) == 0 and m.rows * m.cols > 0:          # bounds only: the planner fills the layers
+        return LocalMap(stamp_s(m.header.stamp), m.cell_m, m.origin_col, m.origin_row,
+                        np.frombuffer(m.headings_deg, np.float32).copy(), None, None, None, m.rows, m.cols)
     return LocalMap(stamp_s(m.header.stamp), m.cell_m, m.origin_col, m.origin_row,
                     np.frombuffer(m.headings_deg, np.float32).copy(),
                     np.frombuffer(m.rho_lg, np.float32).reshape(shape),

@@ -1,0 +1,69 @@
+{
+  "run": "desktop_nwse_rocks",
+  "outcome": "no_progress",
+  "scenario": "terrain_0100_nw_se",
+  "mu": 0.7,
+  "rocks": true,
+  "vehicle": "gazebo",
+  "start_mode": "committed",
+  "window_m": 20.0,
+  "rho_point": "leading",
+  "crop_margin_m": 10.0,
+  "prmm_heading": "cw_from_y",
+  "driven_m": 173.73,
+  "reverse_m": 28.51,
+  "gear_changes": 17,
+  "tracking_error_max_m": 0.591,
+  "tracking_error_rms_m": 0.123,
+  "cross_track_max_m": 0.357,
+  "min_rho_heading": 2.08,
+  "min_rho_at": [
+    60.29,
+    30.45
+  ],
+  "length_rho_lt_1_m": 0.0,
+  "length_rho_lt_tau_safe_m": 0.0,
+  "min_rho_worst": 0.361,
+  "min_rho_lead": 1.996,
+  "min_rho_lead_at": [
+    60.2,
+    30.31
+  ],
+  "length_rho_lead_lt_1_m": 0.0,
+  "peak_lat_accel_mps2": 3.23,
+  "p99_lat_accel_mps2": 2.66,
+  "max_speed_mps": 5.83,
+  "max_v_plan_mps": 5.85,
+  "max_over_cap_mps": 0.0,
+  "replans": 53,
+  "searches": 53,
+  "plan_time_mean_s": 0.0745,
+  "plan_time_p95_s": 0.2552,
+  "plan_time_max_s": 0.3048,
+  "no_plan_ticks": 0,
+  "lowered_target_ticks": 0,
+  "sim_time_to_goal_s": null,
+  "sim_time_s": 66.55,
+  "final_goal_distance_m": 24.27,
+  "stops": [
+    {
+      "kind": "no_progress",
+      "t": 68.55,
+      "x": 85.528,
+      "y": 32.991,
+      "psi_deg": 339.9,
+      "rho_at_heading": 3.39,
+      "rho_worst": 3.39,
+      "heightmap_file": "heightmap.npy",
+      "heightmap_origin_rc": [
+        300,
+        825
+      ],
+      "height_range_m": [
+        0.0,
+        0.55
+      ],
+      "file": "stop_0.npz"
+    }
+  ]
+}

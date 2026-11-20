@@ -3,7 +3,8 @@
     sub /vehicle/state       nav_msgs/Odometry
     sub /planner/path        nav_msgs/Path (orientation = facing; the gear is inferred)
     sub /planner/speed_cap   lattice_loop_msgs/SpeedCap
-    pub /cmd_vel             geometry_msgs/Twist: linear.x = v, angular.z = v * kappa
+    pub /cmd_vel             geometry_msgs/TwistStamped: linear.x = v, angular.z = v * kappa, the stamp of the
+                             tick (the stepper waits until Gazebo has the command of the tick)
     pub /controller/debug    lattice_loop_msgs/ControllerDebug
     pub /controller/ack      std_msgs/Header: this tick's stamp, after /cmd_vel (the stepper waits for it)
 """
@@ -13,7 +14,7 @@ from __future__ import annotations
 import math
 
 import rclpy
-from geometry_msgs.msg import Twist
+from geometry_msgs.msg import TwistStamped
 from nav_msgs.msg import Odometry
 from nav_msgs.msg import Path as PathMsg
 from rclpy.node import Node
@@ -35,7 +36,7 @@ class ControllerNode(Node):
         self.inbox: dict[str, dict[int, object]] = {'state': {}, 'path': {}, 'cap': {}}
         self.last_ns = -1
         self.last_t = None
-        self.pub_cmd = self.create_publisher(Twist, '/cmd_vel', RELIABLE)
+        self.pub_cmd = self.create_publisher(TwistStamped, '/cmd_vel', RELIABLE)
         self.pub_dbg = self.create_publisher(ControllerDebug, '/controller/debug', RELIABLE)
         self.pub_ack = self.create_publisher(Header, '/controller/ack', RELIABLE)
         self.create_subscription(Odometry, '/vehicle/state', lambda m: self.put('state', m), LATCHED)
@@ -63,9 +64,9 @@ class ControllerNode(Node):
         xy, yaw = path_from_msg(path)
         out = self.tracker.update(s['x'], s['y'], s['yaw'], s['v'], xy, yaw, cap.v_plan, cap.stop_at_end, dt,
                                   v_target=cap.v_target, yaw_rate=s['wz'])
-        cmd = Twist()
-        cmd.linear.x = float(out.v_cmd)
-        cmd.angular.z = float(out.v_cmd * out.kappa)
+        cmd = TwistStamped(header=state.header)
+        cmd.twist.linear.x = float(out.v_cmd)
+        cmd.twist.angular.z = float(out.v_cmd * out.kappa)
         self.pub_cmd.publish(cmd)
         self.pub_dbg.publish(ControllerDebug(
             header=state.header, gear=int(out.gear), v_ref=float(out.v_ref), v_cmd=float(out.v_cmd),

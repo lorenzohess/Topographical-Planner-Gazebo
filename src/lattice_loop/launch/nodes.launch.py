@@ -24,6 +24,13 @@ def generate_launch_description():
                    parameters=[sim, common, {'run_dir': LC('run_dir'), 'rocks': LC('rocks'),
                                              'max_sim_time_s': LC('max_sim_time_s'),
                                              'stuck_time_s': LC('stuck_time_s'),
+                                             'prmm_heading': LC('prmm_heading'), 'rho_point': LC('rho_point'),
+                                             'crop_margin_m': ParameterValue(LC('crop_margin_m'), value_type=float),
+                                             'window_m': ParameterValue(LC('window_m'), value_type=float),
+                                             'start_mode': LC('start_mode'), 'footprint': LC('footprint'),
+                                             'heuristic_cell_m': ParameterValue(LC('heuristic_cell_m'), value_type=float),
+                                             'footprint_margin_m': ParameterValue(LC('footprint_margin_m'), value_type=float),
+                                             'ssp_overrides': ParameterValue(LC('ssp_overrides'), value_type=str),
                                              'meta_json': ParameterValue(LC('meta_json'), value_type=str)}])
     return LaunchDescription(
         [DeclareLaunchArgument(k, default_value=v, description=d) for k, (v, d) in ARGS.items()] + [
@@ -34,7 +41,10 @@ def generate_launch_description():
                                            'lower_speed': LC('lower_speed'), 'rho_point': LC('rho_point'),
                                            'prmm_heading': LC('prmm_heading'), 'footprint': LC('footprint'),
                                            'footprint_margin_m': LC('footprint_margin_m'),
-                                           'vehicle': LC('vehicle'), 'reuse_same_start': LC('reuse_same_start')}]),
+                                           'vehicle': LC('vehicle'), 'reuse_same_start': LC('reuse_same_start'),
+                                           'plan_time_cap_s': LC('plan_time_cap_s'),
+                                           'ssp_overrides': ParameterValue(LC('ssp_overrides'), value_type=str),
+                                           'heuristic_cell_m': ParameterValue(LC('heuristic_cell_m'), value_type=float)}]),
             Node(package='lattice_loop', executable='controller', name='controller', output='screen',
                  parameters=[sim, {'lookahead_min_m': LC('lookahead_min_m'),
                                    'lookahead_gain_s': LC('lookahead_gain_s'), 'a_lat_max': LC('a_lat_max'),

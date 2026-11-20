@@ -1,0 +1,96 @@
+[INFO] [launch]: All log files can be found below /home/lh/.ros/log/2026-11-19-05-22-22-095255-faith-647706
+[INFO] [launch]: Default logging verbosity is set to INFO
+[vehicle_world] world level7_full_mu03 (/home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/worlds/level7_full_mu03/level7_full_mu03_loop.sdf); mrzr_d4 (box) at (645.00, 504.00, -71.695), yaw -90.0 deg; xacro {'wheel_slip': 'true', 'slip_scale': '1.0', 'wheel_mu': '1.0', 'gt_odom_rate': '100', 'steer_p_gain': '10.0', 'gt_odom': 'true'}
+[INFO] [gz-1]: process started with pid [647716]
+[INFO] [create-2]: process started with pid [647717]
+[INFO] [parameter_bridge-3]: process started with pid [647718]
+[INFO] [parameter_bridge-4]: process started with pid [647719]
+[INFO] [gz_stepper-5]: process started with pid [647720]
+[INFO] [perception_stub-6]: process started with pid [647721]
+[INFO] [planner-7]: process started with pid [647722]
+[INFO] [controller-8]: process started with pid [647723]
+[INFO] [run_monitor-9]: process started with pid [647724]
+[parameter_bridge-4] [INFO] [1795083742.877982658] [cmd_echo_bridge]: Creating GZ->ROS Bridge: [/cmd_vel (gz.msgs.Twist) -> /cmd_vel (geometry_msgs/msg/TwistStamped)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1795083742.914231849] [loop_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1795083742.919089025] [loop_bridge]: Creating GZ->ROS Bridge: [/ground_truth/odom (gz.msgs.Odometry) -> /ground_truth/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1795083742.943211936] [loop_bridge]: Creating ROS->GZ Bridge: [/cmd_vel (geometry_msgs/msg/TwistStamped) -> /cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1795083742.947853727] [loop_bridge]: Creating ROS->GZ service bridge [/world/level7_full_mu03/control (ros_gz_interfaces/srv/ControlWorld -> /)]
+[create-2] [INFO] [1795083744.014351572] [ros_gz_sim]: Entity creation successful.
+[perception_stub-6] [INFO] [1795083744.054406780] [perception_stub]: level7_full_hard3, mu 0.3: crop half-size 40.0 m, bounds only
+[INFO] [create-2]: process has finished cleanly [pid 647717]
+[controller-8] [INFO] [1795083744.461700115] [controller]: TrackerParams(wheelbase_m=2.04178, max_steer_deg=20.0, lookahead_min_m=1.5, lookahead_gain_s=0.25, lookahead_max_m=6.0, v_rev_max=2.0, a_brake=2.0, stop_tol_m=0.1, cusp_speed=0.25, a_lat_max=2.5, preview_m=15.0, steer_feedback=0.0, kappa_filter_s=0.1, kp=0.5, ki=0.4, i_max=2.0)
+[gz_stepper-5] [INFO] [1795083744.539785055] [gz_stepper]: waiting for /world/level7_full_mu03/control
+[gz-1] [1;36mDbg[0m ODE Heightfield AABB: min = {-484.45, -484.45, -0.05} max = {484.45, 484.45, 148.477}
+[gz_stepper-5] [INFO] [1795083759.233994553] [gz_stepper]: settled at t = 2.000 s; mode lockstep, 50 steps per tick
+[gz_stepper-5] [INFO] [1795083769.237128465] [gz_stepper]: tick t = 2.000 s: waiting for /controller/ack for 10 s
+[gz_stepper-5] [INFO] [1795083779.243828093] [gz_stepper]: tick t = 2.000 s: waiting for /controller/ack for 20 s
+[gz_stepper-5] [INFO] [1795083789.249034444] [gz_stepper]: tick t = 2.000 s: waiting for /controller/ack for 30 s
+[gz_stepper-5] [INFO] [1795083799.251249905] [gz_stepper]: tick t = 2.000 s: waiting for /controller/ack for 40 s
+[planner-7] [INFO] [1795083803.233430984] [planner]: level7_full_hard3, mu 0.3, window 60.0 m, ssp overrides {'planner.max_expansions': 5000, 'costfield.risk_lambda': 0.0, 'costfield.geometric_check': False, 'costfield.dynamic_check': True, 'vehicle.speed_kmh': 30, 'planner.allow_reverse': False}, start committed, footprint underbody of the box vehicle, x -0.10..2.14 m, y +-0.57 m (margin 0.1 m), 2079688 cells traced; outline on the map, PRMM heading ccw_from_x, search time cap none; lattice ['lattice_3183f7e0117d.json', 'lattice_9d415b74211e.json']; goal (515.0, 404.0), heuristic 2.28 s
+[parameter_bridge-3] [INFO] [1795083803.452196813] [loop_bridge]: Passing message from ROS geometry_msgs/msg/TwistStamped to Gazebo gz.msgs.Twist (showing msg only once per type)
+[planner-7] [WARN] [1795083810.795804517] [planner]: t = 4.80 s: expansion_cap from (6319, 4828, 9) at (642.52, 493.32)
+[planner-7] [WARN] [1795083812.817643350] [planner]: t = 4.85 s: expansion_cap from (6319, 4828, 9) at (642.35, 492.98)
+[planner-7] [WARN] [1795083814.680134274] [planner]: t = 4.90 s: expansion_cap from (6319, 4828, 9) at (642.18, 492.65)
+[planner-7] [WARN] [1795083816.626018369] [planner]: t = 4.95 s: expansion_cap from (6319, 4828, 9) at (642.00, 492.32)
+[planner-7] [WARN] [1795083818.336503624] [planner]: t = 5.00 s: expansion_cap from (6319, 4828, 9) at (641.83, 492.00)
+[planner-7] [WARN] [1795083819.816105522] [planner]: t = 5.05 s: expansion_cap from (6319, 4828, 9) at (641.65, 491.69)
+[planner-7] [WARN] [1795083821.525968595] [planner]: t = 5.10 s: expansion_cap from (6319, 4828, 9) at (641.46, 491.39)
+[planner-7] [WARN] [1795083823.181340559] [planner]: t = 5.15 s: expansion_cap from (6319, 4828, 9) at (641.29, 491.09)
+[planner-7] [WARN] [1795083825.286932215] [planner]: t = 5.20 s: expansion_cap from (6319, 4828, 9) at (641.11, 490.80)
+[planner-7] [WARN] [1795083827.437090668] [planner]: t = 5.25 s: expansion_cap from (6319, 4828, 9) at (640.94, 490.52)
+[planner-7] [WARN] [1795083829.205729164] [planner]: t = 5.30 s: expansion_cap from (6319, 4828, 9) at (640.78, 490.24)
+[planner-7] [WARN] [1795083830.800746377] [planner]: t = 5.35 s: expansion_cap from (6319, 4828, 9) at (640.62, 489.97)
+[planner-7] [WARN] [1795083832.380448414] [planner]: t = 5.40 s: expansion_cap from (6319, 4828, 9) at (640.46, 489.70)
+[gz_stepper-5] [INFO] [1795083835.936510350] [gz_stepper]: t = 7.00 s, 100 ticks, 767 ms/tick (Gazebo 49, nodes 718); last 100 ticks 767 ms/tick (Gazebo 49, nodes 718)
+[planner-7] [WARN] [1795083844.941012303] [planner]: t = 10.80 s: expansion_cap from (6040, 4619, 11) at (614.31, 472.33)
+[planner-7] [WARN] [1795083847.578779567] [planner]: t = 10.85 s: expansion_cap from (6040, 4619, 11) at (613.97, 472.15)
+[planner-7] [WARN] [1795083850.003758039] [planner]: t = 10.90 s: expansion_cap from (6040, 4619, 11) at (613.63, 471.98)
+[planner-7] [WARN] [1795083852.440535572] [planner]: t = 10.95 s: expansion_cap from (6040, 4619, 11) at (613.29, 471.80)
+[planner-7] [WARN] [1795083854.926561777] [planner]: t = 11.00 s: expansion_cap from (6040, 4619, 11) at (612.97, 471.62)
+[planner-7] [WARN] [1795083857.560281439] [planner]: t = 11.05 s: expansion_cap from (6040, 4619, 11) at (612.65, 471.44)
+[planner-7] [WARN] [1795083860.278880498] [planner]: t = 11.10 s: expansion_cap from (6040, 4619, 11) at (612.34, 471.27)
+[gz_stepper-5] [INFO] [1795083863.160611387] [gz_stepper]: t = 12.00 s, 200 ticks, 520 ms/tick (Gazebo 48, nodes 471); last 100 ticks 272 ms/tick (Gazebo 47, nodes 225)
+[planner-7] [WARN] [1795083870.917540948] [planner]: t = 13.90 s: expansion_cap from (5890, 4538, 11) at (599.11, 465.17)
+[planner-7] [WARN] [1795083875.536809126] [planner]: t = 13.95 s: expansion_cap from (5890, 4538, 11) at (598.76, 465.03)
+[planner-7] [WARN] [1795083879.782643324] [planner]: t = 14.00 s: expansion_cap from (5890, 4538, 11) at (598.41, 464.88)
+[planner-7] [WARN] [1795083884.340938789] [planner]: t = 14.05 s: expansion_cap from (5890, 4538, 11) at (598.08, 464.71)
+[planner-7] [WARN] [1795083888.586377994] [planner]: t = 14.10 s: expansion_cap from (5890, 4538, 11) at (597.75, 464.53)
+[planner-7] [WARN] [1795083892.916825507] [planner]: t = 14.15 s: expansion_cap from (5890, 4538, 11) at (597.44, 464.33)
+[gz_stepper-5] [INFO] [1795083899.282730828] [gz_stepper]: t = 17.00 s, 300 ticks, 467 ms/tick (Gazebo 48, nodes 419); last 100 ticks 361 ms/tick (Gazebo 47, nodes 315)
+[gz_stepper-5] [INFO] [1795083909.151327847] [gz_stepper]: t = 22.00 s, 400 ticks, 375 ms/tick (Gazebo 48, nodes 326); last 100 ticks 99 ms/tick (Gazebo 50, nodes 48)
+[planner-7] [WARN] [1795083911.899047762] [planner]: t = 22.45 s: expansion_cap from (5558, 4368, 11) at (566.46, 447.25)
+[planner-7] [WARN] [1795083913.493294304] [planner]: t = 22.50 s: expansion_cap from (5558, 4368, 11) at (566.15, 447.05)
+[planner-7] [WARN] [1795083915.183634814] [planner]: t = 22.55 s: expansion_cap from (5558, 4368, 11) at (565.84, 446.85)
+[planner-7] [WARN] [1795083916.619650880] [planner]: t = 22.60 s: expansion_cap from (5558, 4368, 11) at (565.53, 446.67)
+[planner-7] [WARN] [1795083918.301399342] [planner]: t = 22.65 s: expansion_cap from (5558, 4368, 11) at (565.22, 446.50)
+[planner-7] [WARN] [1795083920.130532324] [planner]: t = 22.70 s: expansion_cap from (5558, 4368, 11) at (564.91, 446.33)
+[planner-7] [WARN] [1795083921.980900459] [planner]: t = 22.75 s: expansion_cap from (5558, 4368, 11) at (564.61, 446.18)
+[planner-7] [WARN] [1795083924.346167397] [planner]: t = 22.80 s: expansion_cap from (5558, 4368, 11) at (564.30, 446.02)
+[gz_stepper-5] [INFO] [1795083934.490866303] [gz_stepper]: t = 27.00 s, 500 ticks, 351 ms/tick (Gazebo 49, nodes 302); last 100 ticks 253 ms/tick (Gazebo 51, nodes 202)
+[gz_stepper-5] [INFO] [1795083943.120859704] [gz_stepper]: t = 32.00 s, 600 ticks, 306 ms/tick (Gazebo 48, nodes 258); last 100 ticks 86 ms/tick (Gazebo 46, nodes 41)
+[gz_stepper-5] [INFO] [1795083950.809755347] [gz_stepper]: t = 37.00 s, 700 ticks, 274 ms/tick (Gazebo 48, nodes 226); last 100 ticks 77 ms/tick (Gazebo 46, nodes 31)
+[gz_stepper-5] [INFO] [1795083957.551039968] [gz_stepper]: t = 42.00 s, 800 ticks, 248 ms/tick (Gazebo 48, nodes 200); last 100 ticks 67 ms/tick (Gazebo 45, nodes 22)
+[run_monitor-9] [INFO] [1795083963.317265561] [run_monitor]: goal reached at t = 46.70 s
+[run_monitor-9] [INFO] [1795083963.504762404] [run_monitor]: run finished: goal after 896 ticks -> /home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/results/sweeps/l7_fixed_hard3/runs/desktop_hard3_mu0p3_lam0_geo0_dyn1_v30_rev0_w60
+[gz_stepper-5] [INFO] [1795083963.509609153] [gz_stepper]: loop done: goal
+[gz_stepper-5] [ERROR] [1795083963.510875220] [gz_stepper]: no ground-truth odometry stamped 46.900 s; stopping
+[gz_stepper-5] [INFO] [1795083963.511477469] [gz_stepper]: stepper stops at t = 46.900 s after 897 ticks
+[INFO] [run_monitor-9]: process has finished cleanly [pid 647724]
+[INFO] [controller-8]: sending signal 'SIGINT' to process[controller-8]
+[INFO] [planner-7]: sending signal 'SIGINT' to process[planner-7]
+[INFO] [perception_stub-6]: sending signal 'SIGINT' to process[perception_stub-6]
+[INFO] [gz_stepper-5]: sending signal 'SIGINT' to process[gz_stepper-5]
+[INFO] [parameter_bridge-4]: sending signal 'SIGINT' to process[parameter_bridge-4]
+[INFO] [parameter_bridge-3]: sending signal 'SIGINT' to process[parameter_bridge-3]
+[INFO] [gz-1]: sending signal 'SIGINT' to process[gz-1]
+[parameter_bridge-4] [INFO] [1795083963.548932099] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-3] [INFO] [1795083963.555130214] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [gz_stepper-5]: process has died [pid 647720, exit code -2, cmd '/home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/install/lattice_loop_gz/lib/lattice_loop_gz/gz_stepper --ros-args -r __node:=gz_stepper --params-file /tmp/launch_params_a747lxsr'].
+[INFO] [gz-1]: process has finished cleanly [pid 647716]
+[INFO] [launch]: process[gz-1] was required: shutting down launched system
+[INFO] [parameter_bridge-4]: process has finished cleanly [pid 647719]
+[INFO] [parameter_bridge-3]: process has finished cleanly [pid 647718]
+[INFO] [controller-8]: process has finished cleanly [pid 647723]
+[INFO] [perception_stub-6]: process has finished cleanly [pid 647721]
+[INFO] [planner-7]: process has finished cleanly [pid 647722]
+wall time 222 s

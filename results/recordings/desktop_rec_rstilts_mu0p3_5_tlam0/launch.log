@@ -1,0 +1,72 @@
+[INFO] [launch]: All log files can be found below /home/lh/.ros/log/2026-11-19-18-58-10-523782-faith-1651170
+[INFO] [launch]: Default logging verbosity is set to INFO
+[vehicle_world] world level7_full_mu03 (/home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/worlds_vis/desktop_rstilts_mu0p3_5/level7_full_mu03/level7_full_mu03_loop_sensors.sdf); mrzr_d4 (box) at (633.50, 827.50, -55.244), yaw -45.0 deg; xacro {'wheel_slip': 'true', 'slip_scale': '1.0', 'wheel_mu': '1.0', 'gt_odom_rate': '100', 'steer_p_gain': '10.0', 'chase_camera': 'true', 'gt_odom': 'true'}
+[INFO] [gz-1]: process started with pid [1651188]
+[INFO] [create-2]: process started with pid [1651189]
+[INFO] [parameter_bridge-3]: process started with pid [1651190]
+[INFO] [parameter_bridge-4]: process started with pid [1651191]
+[INFO] [gz_stepper-5]: process started with pid [1651192]
+[INFO] [perception_stub-6]: process started with pid [1651193]
+[INFO] [planner-7]: process started with pid [1651194]
+[INFO] [controller-8]: process started with pid [1651195]
+[INFO] [run_monitor-9]: process started with pid [1651196]
+[parameter_bridge-4] [INFO] [1795132691.108830485] [cmd_echo_bridge]: Creating GZ->ROS Bridge: [/cmd_vel (gz.msgs.Twist) -> /cmd_vel (geometry_msgs/msg/TwistStamped)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1795132691.120976456] [loop_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1795132691.121714501] [loop_bridge]: Creating GZ->ROS Bridge: [/ground_truth/odom (gz.msgs.Odometry) -> /ground_truth/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1795132691.128673073] [loop_bridge]: Creating ROS->GZ Bridge: [/cmd_vel (geometry_msgs/msg/TwistStamped) -> /cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1795132691.133125416] [loop_bridge]: Creating ROS->GZ service bridge [/world/level7_full_mu03/control (ros_gz_interfaces/srv/ControlWorld -> /)]
+[perception_stub-6] [INFO] [1795132691.670800846] [perception_stub]: level7_full_rstilts_mu0p3_5, mu 0.3: crop half-size 20.0 m, bounds only
+[create-2] [INFO] [1795132691.681680192] [ros_gz_sim]: Entity creation successful.
+[gz_stepper-5] [INFO] [1795132691.770332782] [gz_stepper]: waiting for /world/level7_full_mu03/control
+[INFO] [create-2]: process has finished cleanly [pid 1651189]
+[controller-8] [INFO] [1795132691.986278475] [controller]: TrackerParams(wheelbase_m=2.04178, max_steer_deg=20.0, lookahead_min_m=1.5, lookahead_gain_s=0.25, lookahead_max_m=6.0, v_rev_max=2.0, a_brake=2.0, stop_tol_m=0.1, cusp_speed=0.25, a_lat_max=2.5, preview_m=15.0, steer_feedback=0.0, kappa_filter_s=0.1, kp=0.5, ki=0.4, i_max=2.0)
+[gz-1] libEGL warning: pci id for fd 62: 10de:1e07, driver (null)
+[gz-1] 
+[gz-1] pci id for fd 63: 10de:1e07, driver (null)
+[gz-1] pci id for fd 64: 10de:1e07, driver (null)
+[gz-1] libEGL warning: egl: failed to create dri2 screen
+[gz-1] libEGL warning: pci id for fd 62: 10de:1e07, driver (null)
+[gz-1] 
+[gz-1] pci id for fd 63: 10de:1e07, driver (null)
+[gz-1] pci id for fd 64: 10de:1e07, driver (null)
+[gz-1] libEGL warning: egl: failed to create dri2 screen
+[gz-1] libEGL warning: pci id for fd 62: 10de:1e07, driver (null)
+[gz-1] 
+[gz-1] [1;36mDbg[0m ODE Heightfield AABB: min = {-484.45, -484.45, -0.05} max = {484.45, 484.45, 148.477}
+[gz_stepper-5] [INFO] [1795132708.156275060] [gz_stepper]: settled at t = 2.000 s; mode lockstep, 50 steps per tick
+[gz_stepper-5] [INFO] [1795132718.160775855] [gz_stepper]: tick t = 2.000 s: waiting for /controller/ack for 10 s
+[planner-7] [INFO] [1795132725.138813950] [planner]: level7_full_rstilts_mu0p3_5, mu 0.3, window 20.0 m, ssp overrides {'tilt.enabled': True, 'tilt.risk_lambda': 0.0}, start committed, footprint underbody of the box vehicle, x -0.10..2.14 m, y +-0.57 m (margin 0.1 m), 1202536 cells traced; outline on the map, PRMM heading ccw_from_x, search time cap none; lattice ['lattice_8c5d268088e6.json', 'lattice_5283ea43a5ad.json']; goal (738.5, 694.5), heuristic 1.93 s
+[parameter_bridge-3] [INFO] [1795132725.294571594] [loop_bridge]: Passing message from ROS geometry_msgs/msg/TwistStamped to Gazebo gz.msgs.Twist (showing msg only once per type)
+[gz_stepper-5] [INFO] [1795132730.232308537] [gz_stepper]: t = 7.00 s, 100 ticks, 221 ms/tick (Gazebo 35, nodes 185); last 100 ticks 221 ms/tick (Gazebo 35, nodes 185)
+[gz_stepper-5] [INFO] [1795132735.183912632] [gz_stepper]: t = 12.00 s, 200 ticks, 135 ms/tick (Gazebo 36, nodes 100); last 100 ticks 50 ms/tick (Gazebo 36, nodes 14)
+[gz_stepper-5] [INFO] [1795132740.387005084] [gz_stepper]: t = 17.00 s, 300 ticks, 107 ms/tick (Gazebo 36, nodes 71); last 100 ticks 52 ms/tick (Gazebo 38, nodes 14)
+[gz_stepper-5] [INFO] [1795132745.615394588] [gz_stepper]: t = 22.00 s, 400 ticks, 94 ms/tick (Gazebo 37, nodes 57); last 100 ticks 52 ms/tick (Gazebo 39, nodes 13)
+[gz_stepper-5] [INFO] [1795132750.859799958] [gz_stepper]: t = 27.00 s, 500 ticks, 85 ms/tick (Gazebo 37, nodes 48); last 100 ticks 52 ms/tick (Gazebo 39, nodes 14)
+[gz_stepper-5] [INFO] [1795132755.946251201] [gz_stepper]: t = 32.00 s, 600 ticks, 80 ms/tick (Gazebo 37, nodes 42); last 100 ticks 51 ms/tick (Gazebo 37, nodes 14)
+[gz_stepper-5] [INFO] [1795132761.028824550] [gz_stepper]: t = 37.00 s, 700 ticks, 76 ms/tick (Gazebo 37, nodes 38); last 100 ticks 51 ms/tick (Gazebo 37, nodes 14)
+[gz_stepper-5] [INFO] [1795132766.195197742] [gz_stepper]: t = 42.00 s, 800 ticks, 73 ms/tick (Gazebo 37, nodes 35); last 100 ticks 52 ms/tick (Gazebo 38, nodes 13)
+[gz_stepper-5] [INFO] [1795132771.332450426] [gz_stepper]: t = 47.00 s, 900 ticks, 70 ms/tick (Gazebo 37, nodes 33); last 100 ticks 51 ms/tick (Gazebo 38, nodes 13)
+[run_monitor-9] [WARN] [1795132776.298649214] [run_monitor]: stop: {'kind': 'no_progress', 't': 51.35, 'x': 637.112, 'y': 809.54, 'psi_deg': 206.1, 'rho_at_heading': 3.39, 'rho_worst': 3.39, 'heightmap_file': '/home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/maps/level7/terrain/level7_full/heightmap.npy', 'heightmap_origin_rc': [8065, 6341], 'height_range_m': [-56.726, -55.466], 'file': 'stop_0.npz'}
+[run_monitor-9] [INFO] [1795132776.376103337] [run_monitor]: run finished: no_progress after 988 ticks -> /home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/results/recordings/desktop_rec_rstilts_mu0p3_5_tlam0
+[gz_stepper-5] [INFO] [1795132776.379779280] [gz_stepper]: loop done: no_progress
+[gz_stepper-5] [INFO] [1795132776.380436503] [gz_stepper]: stepper stops at t = 51.900 s after 998 ticks
+[gz_stepper-5] [INFO] [1795132776.382943643] [gz_stepper]: loop done: no_progress
+[INFO] [run_monitor-9]: process has finished cleanly [pid 1651196]
+[INFO] [controller-8]: sending signal 'SIGINT' to process[controller-8]
+[INFO] [planner-7]: sending signal 'SIGINT' to process[planner-7]
+[INFO] [perception_stub-6]: sending signal 'SIGINT' to process[perception_stub-6]
+[INFO] [gz_stepper-5]: sending signal 'SIGINT' to process[gz_stepper-5]
+[INFO] [parameter_bridge-4]: sending signal 'SIGINT' to process[parameter_bridge-4]
+[INFO] [parameter_bridge-3]: sending signal 'SIGINT' to process[parameter_bridge-3]
+[INFO] [gz-1]: sending signal 'SIGINT' to process[gz-1]
+[parameter_bridge-4] [INFO] [1795132776.408372677] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-3] [INFO] [1795132776.410198623] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [gz_stepper-5]: process has died [pid 1651192, exit code -2, cmd '/home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/install/lattice_loop_gz/lib/lattice_loop_gz/gz_stepper --ros-args -r __node:=gz_stepper --params-file /tmp/launch_params_bnnq_5jk'].
+[INFO] [parameter_bridge-3]: process has finished cleanly [pid 1651190]
+[INFO] [parameter_bridge-4]: process has finished cleanly [pid 1651191]
+[INFO] [controller-8]: process has finished cleanly [pid 1651195]
+[INFO] [perception_stub-6]: process has finished cleanly [pid 1651193]
+[INFO] [planner-7]: process has finished cleanly [pid 1651194]
+[INFO] [gz-1]: process has finished cleanly [pid 1651188]
+[INFO] [launch]: process[gz-1] was required: shutting down launched system
+wall time 86 s

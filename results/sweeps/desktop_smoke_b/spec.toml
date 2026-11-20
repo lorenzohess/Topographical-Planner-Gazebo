@@ -1,0 +1,15 @@
+# Test of the sweep harness: Level7 full map, route hard3, 4 runs.
+name = "desktop_smoke_b"
+mode = "fixed"
+routes = ["level7_full_hard3"]
+workers = 3
+seed = 1
+
+[fixed]
+rocks = true
+"planner.max_expansions" = 5000
+
+[grid]
+mu = [0.7]
+window_m = [10, 30, 60]
+"costfield.risk_lambda" = [0.0, 1.0]

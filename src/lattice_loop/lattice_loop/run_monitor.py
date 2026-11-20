@@ -5,6 +5,9 @@ controller's debug output and command, and the published path. Outcomes:
     goal       the planner reports goal_reached (the run ends once the vehicle is stopped, or 5 s later)
     stuck      commanded to move (|v_cmd| > 0.3 m/s) but slower than 0.05 m/s for stuck_time_s
     no_path    no plan and stopped for stuck_time_s
+    limit      no plan because the search ran out of its budget (expansion_cap, time_cap), and
+               stopped for limit_time_s (each tick searches again at the full budget, so a stop
+               at the limit costs much wall time)
     no_progress  not 1 m closer to the goal for progress_time_s (the sim's "loop")
     flipped    |roll| or |pitch| above 60 deg
     timeout    max_sim_time_s of sim time
@@ -22,7 +25,7 @@ from pathlib import Path
 
 import numpy as np
 import rclpy
-from geometry_msgs.msg import Twist
+from geometry_msgs.msg import TwistStamped
 from nav_msgs.msg import Odometry
 from nav_msgs.msg import Path as PathMsg
 from rclpy.node import Node
@@ -30,18 +33,17 @@ from std_msgs.msg import String
 
 from lattice_loop_msgs.msg import ControllerDebug, PlannerStatus, SpeedCap
 
-from .maps import ROOT, friction_map, load_config, load_prmm, yaw_to_psi
+from .maps import cost_field, friction_map, load_config, load_prmm, terrain_grid, yaw_to_psi
 from .ros_conv import LATCHED, RELIABLE, path_from_msg, stamp_ns, state_of, declare
 from .vendor import add_paths
 
 add_paths()
-from ssp.costfield import CostField  # noqa: E402
 
 COLUMNS = ['t', 'x', 'y', 'z', 'roll', 'pitch', 'yaw', 'v', 'vy', 'wz',
            'v_plan', 'v_target', 'stop_at_end', 'plan_time_s', 'searches', 'expansions', 'rejected',
            'tracking_error_m', 'goal_distance_m', 'start_i', 'start_j', 'start_k',
            'gear', 'v_ref', 'v_cmd', 'kappa', 'cross_track_m', 'heading_error_rad', 'remaining_m',
-           'target_x', 'target_y', 'path_len_m', 'start_exempt_cells']
+           'target_x', 'target_y', 'path_len_m', 'start_exempt_cells', 'tilt_exempt_cells']
 
 
 class RunMonitor(Node):
@@ -54,17 +56,26 @@ class RunMonitor(Node):
         self.stuck_time = declare(self, 'stuck_time_s', 10.0)
         self.progress_time = declare(self, 'progress_time_s', 40.0)
         self.max_sim = declare(self, 'max_sim_time_s', 300.0)
+        self.limit_time = declare(self, 'limit_time_s', 2.0)
         self.meta = json.loads(declare(self, 'meta_json', '{}') or '{}')
+        # The planner's configuration, also for launches without a meta (the bicycle loop).
+        for k, v in (('prmm_heading', 'ccw_from_x'), ('rho_point', 'leading'), ('crop_margin_m', 10.0),
+                     ('window_m', 20.0), ('start_mode', 'committed'), ('footprint', 'underbody'),
+                     ('footprint_margin_m', 0.1), ('heuristic_cell_m', 1.0)):
+            self.meta.setdefault(k, declare(self, k, v))
+        self.meta.setdefault('ssp_overrides', json.loads(declare(self, 'ssp_overrides', '{}') or '{}'))
         self.run_dir.mkdir(parents=True, exist_ok=True)
-        cfg = load_config(self.scenario, self.mu)
+        cfg = load_config(self.scenario, self.mu, {'costfield.prmm_heading': self.meta['prmm_heading'],
+                                                   **self.meta['ssp_overrides']})
         prmm = load_prmm(cfg)
-        self.cf = CostField(prmm, cfg['costfield'], friction_map(cfg, prmm), cfg['vehicle'])
+        self.cf = cost_field(prmm, cfg, friction_map(cfg, prmm))
+        self.terrain, self.terrain_cell = terrain_grid(cfg['scenario']['map']['dataset'])
         self.inbox = {k: {} for k in ('state', 'status', 'cap', 'path', 'dbg', 'cmd')}
         self.rows: list[list[float]] = []
         self.statuses: list[str] = []
         self.paths: list[np.ndarray] = []
         self.stops: list[dict] = []
-        self.last_cmd = Twist()
+        self.last_cmd = TwistStamped()
         self.slow_since = None
         self.best_goal_d = (math.inf, 0.0)      # closest approach to the goal and when
         self.t_goal = None
@@ -76,9 +87,9 @@ class RunMonitor(Node):
         self.create_subscription(SpeedCap, '/planner/speed_cap', lambda m: self.put('cap', m), RELIABLE)
         self.create_subscription(PathMsg, '/planner/path', lambda m: self.put('path', m), RELIABLE)
         self.create_subscription(ControllerDebug, '/controller/debug', lambda m: self.put('dbg', m), RELIABLE)
-        self.create_subscription(Twist, '/cmd_vel', self.on_cmd, RELIABLE)
+        self.create_subscription(TwistStamped, '/cmd_vel', self.on_cmd, RELIABLE)
 
-    def on_cmd(self, m: Twist):
+    def on_cmd(self, m: TwistStamped):
         self.last_cmd = m
 
     def put(self, kind, m):
@@ -102,7 +113,7 @@ class RunMonitor(Node):
                           ps.expansions, ps.rejected, ps.tracking_error_m, ps.goal_distance_m,
                           ps.start_i, ps.start_j, ps.start_k, dbg.gear, dbg.v_ref, dbg.v_cmd, dbg.kappa,
                           dbg.cross_track_m, dbg.heading_error_rad, dbg.remaining_m, dbg.target_x, dbg.target_y, plen,
-                          ps.start_exempt_cells])
+                          ps.start_exempt_cells, ps.tilt_exempt_cells])
         self.statuses.append(ps.status)
         self.paths.append(np.c_[np.full(len(xy), len(self.rows) - 1), xy, yaw] if len(xy) else np.zeros((0, 4)))
         if len(self.rows) % 200 == 0:
@@ -134,9 +145,15 @@ class RunMonitor(Node):
         if abs(s['v']) < 0.05 and (moving_cmd or no_plan):
             if self.slow_since is None:
                 self.slow_since = t
+            elif (ps.status in ('expansion_cap', 'time_cap') and not moving_cmd
+                  and t - self.slow_since >= self.limit_time):
+                self.log_stop(s, 'limit')
+                return self.finish('limit')
             elif t - self.slow_since >= self.stuck_time:
-                self.log_stop(s, 'stuck' if moving_cmd else 'no_path')
-                return self.finish('stuck' if moving_cmd else 'no_path')
+                kind = ('stuck' if moving_cmd else
+                        'limit' if ps.status in ('expansion_cap', 'time_cap') else 'no_path')
+                self.log_stop(s, kind)
+                return self.finish(kind)
         else:
             self.slow_since = None
 
@@ -144,17 +161,22 @@ class RunMonitor(Node):
         """Position, rho and the local heightmap where the vehicle stopped."""
         psi = float(yaw_to_psi(s['yaw']))
         rho_h, rho_w = self.cf.truth(s['x'], s['y'], psi)
-        r0, c0 = int(round(s['y'] / 0.1)), int(round(s['x'] / 0.1))
+        cell = self.cf.cell_m
+        r0, c0 = int(round(s['y'] / cell)), int(round(s['x'] / cell))
         win = 30
         rs = slice(max(0, r0 - win), r0 + win + 1)
         cs = slice(max(0, c0 - win), c0 + win + 1)
         hfile = 'heightmap.npy' if self.rocks else 'heightmap_base.npy'
-        h = np.load(ROOT / 'vendor' / 'terrain' / 'terrain_0100' / hfile)[rs, cs]
-        worst = self.cf.worst[rs, cs]
+        # the terrain on the PRMM grid, or the (coarser) Gazebo terrain, read at the PRMM cells
+        hmap = np.load(self.terrain / hfile, mmap_mode='r')
+        tr = np.clip(np.rint(np.arange(rs.start, rs.stop) * cell / self.terrain_cell).astype(int), 0, hmap.shape[0] - 1)
+        tc = np.clip(np.rint(np.arange(cs.start, cs.stop) * cell / self.terrain_cell).astype(int), 0, hmap.shape[1] - 1)
+        h = np.asarray(hmap[np.ix_(tr, tc)])
+        worst = np.asarray(self.cf.worst[rs, cs])
         n = len(self.stops)
         info = {'kind': kind, 't': round(s['t'], 2), 'x': round(s['x'], 3), 'y': round(s['y'], 3),
                 'psi_deg': round(psi, 1), 'rho_at_heading': round(float(rho_h), 3), 'rho_worst': round(float(rho_w), 3),
-                'heightmap_file': hfile, 'heightmap_origin_rc': [rs.start, cs.start],
+                'heightmap_file': str(self.terrain / hfile), 'heightmap_origin_rc': [rs.start, cs.start],
                 'height_range_m': [round(float(h.min()), 3), round(float(h.max()), 3)], 'file': f'stop_{n}.npz'}
         np.savez_compressed(self.run_dir / f'stop_{n}.npz', height=h, rho_worst=worst, origin_rc=[rs.start, cs.start])
         try:
@@ -162,7 +184,7 @@ class RunMonitor(Node):
             matplotlib.use('Agg')
             import matplotlib.pyplot as plt
             fig, ax = plt.subplots(1, 2, figsize=(9, 4))
-            ext = [cs.start * 0.1 - 0.05, (cs.stop - 1) * 0.1 + 0.05, rs.start * 0.1 - 0.05, (rs.stop - 1) * 0.1 + 0.05]
+            ext = [(cs.start - 0.5) * cell, (cs.stop - 0.5) * cell, (rs.start - 0.5) * cell, (rs.stop - 0.5) * cell]
             im = ax[0].imshow(h, origin='lower', extent=ext, cmap='terrain')
             fig.colorbar(im, ax=ax[0], label='height [m]')
             im = ax[1].imshow(worst, origin='lower', extent=ext, cmap='RdYlGn', vmin=0.5, vmax=2.0)
@@ -170,7 +192,7 @@ class RunMonitor(Node):
             for a in ax:
                 a.plot(s['x'], s['y'], 'k^')
                 a.arrow(s['x'], s['y'], math.cos(s['yaw']), math.sin(s['yaw']), head_width=0.2, color='k')
-            ax[0].set_title(f'{hfile} around the stop')
+            ax[0].set_title(f'{self.terrain.name}/{hfile} around the stop')
             ax[1].set_title(f'rho at heading {float(rho_h):.2f}, worst {float(rho_w):.2f}')
             fig.tight_layout()
             fig.savefig(self.run_dir / f'stop_{n}.png', dpi=110)

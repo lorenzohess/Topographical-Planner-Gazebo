@@ -1,0 +1,21 @@
+# Fixed-spawn sweep: Level7 full map, route hard3 (the hardest route of the Unreal sweep),
+# full factorial over the Unreal sweep's parameters plus reverse gear and the search window.
+# 3 x 2 x 2 x 3 x 3 x 2 x 3 = 648 runs.
+name = "l7_fixed_hard3"
+mode = "fixed"
+routes = ["level7_full_hard3"]
+workers = 2
+seed = 1
+
+[fixed]
+rocks = true
+"planner.max_expansions" = 5000
+
+[grid]
+mu = [0.3, 0.5, 0.7]
+"costfield.risk_lambda" = [0.0, 0.5, 1.0]
+"costfield.geometric_check" = [true, false]
+"costfield.dynamic_check" = [true, false]
+"vehicle.speed_kmh" = [10, 20, 30]
+"planner.allow_reverse" = [true, false]
+window_m = [10, 30, 60]

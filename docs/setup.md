@@ -12,7 +12,7 @@ After the installation, do the procedure "Make sure that the installation works"
 
 | Item | Requirement |
 |---|---|
-| Operating system | Ubuntu 24.04, or a container with Ubuntu 24.04. ROS 2 Jazzy has Debian packages for Ubuntu 24.04. It has no Debian packages for Ubuntu 22.04. |
+| Operating system | Ubuntu 24.04, or a container with Ubuntu 24.04. ROS 2 Jazzy has Debian packages for Ubuntu 24.04. It has no Debian packages for Ubuntu 22.04. On 2026-11-18, REP 2000 (`https://github.com/ros-infrastructure/rep/blob/master/rep-2000.rst`) gave Ubuntu 22.04 as Tier 3 for Jazzy, with a build from source only. |
 | GPU | Only for the Gazebo window. The runs operate without a window. |
 | Repository | `git@github.com:lorenzohess/Topographical-Planner-Gazebo.git` (`origin`) |
 | prmm-tools | `git@gitlab03.wpi.edu:rbe-550/passability-ratio-mobility-map-tools.git`, in a folder `prmm-tools` next to the repository. Only prmmviz uses it. |
@@ -189,7 +189,7 @@ Do these steps in the container, or on Ubuntu 24.04, in the repository.
    ls /opt/ros/jazzy/opt/gz_tools_vendor/bin/gz
    ```
 
-4. Do the unit tests. The output must be `17 passed`:
+4. Do the unit tests. On 2026-11-19 the output was `34 passed`:
 
    ```bash
    cd src/lattice_loop && python3 -m pytest -q test && cd ../..
@@ -197,29 +197,48 @@ Do these steps in the container, or on Ubuntu 24.04, in the repository.
 
 5. Do the speed test.
 
+## Lattice generator
+
+The planner reads its lattice (the set of motion primitives) from the cache of `ssp`, `vendor/basic-simulation-planner/cache/lattice/`. A configuration with a new turning radius needs a new lattice, for example a new speed with `geometric_model = "steady_state"`, a new vehicle value, or the tilt check (a new `design_mu`). The generator of Nav2 (`nav2_smac_planner/lattice_primitives`, Python) makes the new lattice. The loop finds it in `NAV2_DIR` (a navigation2 checkout) or in `cache/nav2/`. Git ignores `cache/`.
+
+The lattices in the cache come from the generator of Nav2 `main` at commit `0d17014` (2026-01-27, "Parallelize motion primitive generation and add trajectory_distinctness_ratio"). On 2026-11-19 this generator made the cached lattice `lattice_4e980827b25c.json` again with the same 80 primitives. The generator of the branch `jazzy` (commit `c704655`) made 88 different primitives from the same configuration. Thus use commit `0d17014`.
+
+On 2026-11-19, on the desktop, these commands put the generator in `cache/nav2/`. Operate them on the host, in the repository:
+
+```bash
+git clone -q --depth 1 --branch jazzy --filter=blob:none --sparse https://github.com/ros-navigation/navigation2 cache/nav2
+cd cache/nav2 && git sparse-checkout set nav2_smac_planner/lattice_primitives
+git fetch -q --depth 1 --filter=blob:none origin 0d17014fbb1b1a66e316017b6bab8ef18d243159
+git checkout -q 0d17014fbb1b1a66e316017b6bab8ef18d243159 && cd ../..
+```
+
+The generator uses a process pool. Parallel runs that need the same new lattice each make it. Thus make the lattices before a sweep: `lattice_loop_gz.sweep` does this (`Sweep.prepare`). [status.md](status.md), "Tilt check", gives the time of the lattices of 2026-11-19.
+
 ## Speed test
 
 The speed test is one run of 20 s of sim time, with rocks. The time of the run depends on the speed of one CPU core. If no wall-clock limit applies, the results of a run do not depend on the computer. [status.md](status.md) gives the wall-clock limits as open question 5.
 
-1. Keep the Gazebo discovery on the local computer:
-
-   ```bash
-   export GZ_IP=127.0.0.1
-   ```
-
-2. Operate the run:
+1. Operate the run:
 
    ```bash
    src/lattice_loop_gz/scripts/run_loop.sh speedtest terrain_0100_sw_ne 0.7 true max_sim_time_s:=20 bag:=false gzlog:=false
    ```
 
-3. Read the lines of the stepper:
+2. Read the lines of the stepper:
 
    ```bash
    grep "ms/tick" results/runs/speedtest/launch.log
    ```
 
-Each line gives the mean wall time of all ticks from the first tick. The line also gives the part of Gazebo and the part of the nodes. The first ticks are slower, because the first search of a run takes some seconds. [status.md](status.md) gives the equation for the mean of the last 100 ticks.
+Each line gives the mean wall time of all ticks from the first tick, and then the mean of the last 100 ticks. Each mean also gives the part of Gazebo and the part of the nodes. The first ticks are slower, because the first search of a run takes some seconds.
+
+| Line on 2026-11-18 (desktop computer, i5-7600K) | Mean from the first tick | Mean of the last 100 ticks |
+|---|---|---|
+| `t = 7.00 s, 100 ticks` | 200 ms (Gazebo 33, nodes 166) | 200 ms (Gazebo 33, nodes 166) |
+| `t = 12.00 s, 200 ticks` | 127 ms (Gazebo 32, nodes 94) | 54 ms (Gazebo 31, nodes 22) |
+| `t = 17.00 s, 300 ticks` | 107 ms (Gazebo 32, nodes 75) | 68 ms (Gazebo 31, nodes 38) |
+
+On the desktop computer, the run took 40 s of wall time. The lines of the laptop are from before the change of 2026-11-18, and do not have the mean of the last 100 ticks:
 
 | Line on 2026-11-18 (i5-1135G7) | Mean from the first tick |
 |---|---|
@@ -227,4 +246,4 @@ Each line gives the mean wall time of all ticks from the first tick. The line al
 | `t = 12.00 s, 200 ticks` | 150 ms (Gazebo 52, nodes 98) |
 | `t = 17.00 s, 300 ticks` | 134 ms (Gazebo 52, nodes 82) |
 
-The last line of `launch.log` gives the wall time of the run: 53 s on 2026-11-18. The run gives the outcome `timeout` after 361 ticks.
+The last line of `launch.log` gives the wall time of the run: 53 s on the laptop on 2026-11-18. The run gives the outcome `timeout` after 361 ticks.

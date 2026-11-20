@@ -72,6 +72,15 @@ The crop margin covers the parts of a search that are outside its window, measur
 
 The planner uses the lattice search of `ssp` without a change. The theory is on the state-lattice slides 12 to 26. `ssp` builds the lattice one time, at the start of the run, at v_target. The heuristic is the cost-to-go from the goal over the full map. The planner calculates it one time for each goal.
 
+The loop calculates the heuristic on blocks of `heuristic_cell_m` (default 1.0 m, 10 × 10 cells) (`coarse_cost_to_go` in `heuristic.py`):
+
+- The cost multiplier of a block is the smallest multiplier of its passable cells, at the most permissive heading.
+- A block is blocked only if all its cells are blocked.
+- The Dijkstra search of `ssp` (`cost_to_go`) operates on the blocks.
+- A cell reads the value of its block minus √2 × `heuristic_cell_m`. The search uses the larger of this value and the straight-line distance to the goal.
+
+With `heuristic_cell_m:=0.1`, the planner uses the heuristic of `ssp` on each cell. On 2026-11-18, the heuristic of `level7_c400` took 21.6 s and 6.0 GB on each cell, and 0.21 s on blocks of 1 m. On `terrain_0100`, the scripted runner gave the same runs with 0.1 m and with 1.0 m.
+
 The search uses a square window around the start node. If the goal is in the window, the search ends only at the goal. Else it ends at a local goal on the edge of the window. The dead-end check of `ssp` examines each local goal. The vehicle must be able to get a distance away from it in forward travel. Else the node is in a pocket, and the search takes the next exit. The planner keeps the pockets in memory for each check speed.
 
 A valid edge passes these checks at each cell that it crosses:
@@ -83,7 +92,7 @@ A valid edge passes these checks at each cell that it crosses:
 The loop differs from the basic simulation of `ssp` in four points:
 
 - The search uses only the cells of the crop. A cell outside the crop is not valid. In `ssp`, the search uses the full map.
-- The heuristic and the dead-end check use the full map, as prior knowledge.
+- The heuristic and the dead-end check use the full map, as prior knowledge. The heuristic uses blocks of `heuristic_cell_m`.
 - The cost field examines edges at v_plan, which can change at each tick. In `ssp`, the speed is constant.
 - The loop adds the footprint check.
 
@@ -96,7 +105,7 @@ The loop differs from the basic simulation of `ssp` in four points:
 | Dead-end check | 30 m, at most 20000 nodes |
 | Reverse | The primitives of the opposite heading, driven backwards, with a cost factor of 2.0 |
 | Penalties of Nav2 | 1.05 for a turn, 0.05 for a change of direction |
-| Limits of one search | 300000 expansions, 60 s of wall time |
+| Limits of one search | 300000 expansions. A time limit applies only from the second tick, with `plan_time_cap_s`: no limit in a lock-step run, and 2.0 s of wall time with `step_mode:=realtime`. |
 
 ## Start of the search
 
@@ -169,6 +178,32 @@ The rectangles are in the vehicle frame: x forward from the rear-axle center, y 
 | Resolution of the heading for the traced entries | 1° |
 | Traced entries, `box` and `underbody` | 581640 |
 
+## Tilt check
+
+The tilt check is an addition of the loop (`tilt.py`). It is off by default. Set `tilt.enabled` to `true` with `ssp_overrides`, `--ssp` of the scripted runner, or a key of a sweep. The plan of 2026-11-19 is in [tilt-plan.md](tilt-plan.md). The dynamic check of `ssp` stays on with the tilt check. The two checks use the same vehicle values ([configuration.md](configuration.md), "Vehicle values").
+
+The slope layer gives the slope of the ground at the scale of the vehicle. For each cell, it is the slope (z_x, z_y) of the least-squares plane through the base heights (`heightmap_base.npy`, without rocks) of all cells within 1.0 m (`tilt.r_fit_m`). ρ covers the rocks. [data.md](data.md), "Slope layer cache", gives the files.
+
+At each pose along an edge, each 0.1 m, the planner calculates the tilt margin m at the cell of the center of gravity (CG). The CG is a_2 = 0.935 m ahead of the rear axle, in the direction that the vehicle faces. m compares the force that the tires must supply with the force that they can supply, for four limits:
+
+| Limit | Margin |
+|---|---|
+| Slide | m_slide = μ f_n / √(f_x² + f_y²) |
+| Side tip | m_side = s f_n / (2 h \|f_y\|) |
+| Tip back (about the rear axle) | m_back = a_2 f_n / (h f_x), if f_x > 0 |
+| Tip forward (about the front axle) | m_fwd = a_1 f_n / (h \|f_x\|), if f_x < 0 |
+
+m is the smallest of the four. m = 1 is at a limit. f_x, f_y and f_n are the force per unit mass from the ground, along the vehicle axes on the plane: f_x = g e_x,z, f_y = a_y + g e_y,z, f_n = g e_n,z. a_y = v² κ forward and −v² κ in reverse, with v = v_plan and κ the signed curvature of the primitive (left > 0). On flat ground, m_slide = μ g / |a_y| and m_side = (s / 2h) g / |a_y|, the same as models 2 and 3 of `ssp`.
+
+- An edge is not valid if m < m_lethal at a pose. m_lethal = m_safe − λ_t (m_safe − m_min), the same rule as the lethal threshold of ρ. With the defaults (m_min 1.0, m_safe 1.5, λ_t = `tilt.risk_lambda` 0.5), m_lethal = 1.25.
+- Between m_lethal and m_safe, each metre costs w r(m), with r(m) = clamp((m_safe − m) / (m_safe − m_min), 0, 1) and w = `costfield.risk_weight` (4.0). The cost of a metre is then 1 + w φ(ρ) + w r(m).
+- With m_safe = 1.5, the tilt check also limits the turns on flat ground: a_y ≤ min(μ g, a_y^T) / m_lethal. For this reason, with `tilt.enabled`, `load_config` divides `lattice.design_mu` by m_safe. The lattice then has turns with m ≥ m_safe on flat ground at v_target, for example a radius of 6.74 m at 20 km/h and μ 0.7. On 2026-11-19 the division by m_lethal gave a radius of 5.62 m, smaller than the radius of model 1b (5.72 m). Thus the tightest turns had m = 1.27 on flat ground, just above m_lethal = 1.25, and failed on small slopes. On Level7 `hard3`, the vehicle then drove a loop and a detour of 301 m in place of 166 m ([status.md](status.md), "Tilt check").
+- The heuristic h_2D also blocks the cells where the vehicle slides at rest at each heading: μ / tan σ < m_lethal. At rest, m_slide does not change with the heading.
+- If m at rest at the search start is below m_lethal, the tilt check does not use the CG cells within 0.5 m (`tilt.start_exempt_m`) of the CG at the start. The planner writes a warning. `/planner/status` and `run.npz` give the number of exempt cells (`tilt_exempt_cells`).
+- The dead-end check also uses the tilt check.
+
+At rest, with the vehicle values of the loop, m = 1 at these slopes: slide 35.0° (μ 0.7), 26.6° (μ 0.5), 16.7° (μ 0.3); side tip 44.3°; tip back 56.7°; tip forward 61.0°. With m_lethal 1.5 at rest, slide limits the slope to 25.0° (μ 0.7), 18.4° (μ 0.5), and 11.3° (μ 0.3).
+
 ## Plan cache
 
 The map does not change during a run. Thus a search from the same start node at the same v_plan gives the same result. In the committed mode, with `reuse_same_start:=true`, the planner keeps the results of its searches. The key of a result is the start node, the start mode, and v_plan. If the key of a new search is in the cache, the planner uses the stored result. It does not search again.
@@ -234,16 +269,17 @@ A PID on the true speed adds to the reference. The command is never more than th
 
 ## Run monitor
 
-The run monitor records each tick and decides the outcome of the run. At a stop of the kinds `stuck`, `no_path`, and `no_progress`, it saves the position, ρ, and the heightmap around the vehicle.
+The run monitor records each tick and decides the outcome of the run. At a stop of the kinds `stuck`, `no_path`, `limit`, and `no_progress`, it saves the position, ρ, and the heightmap around the vehicle.
 
 | Outcome | Condition |
 |---|---|
 | `goal` | The planner gives `goal_reached`. After the vehicle stops, or after 5 s, the run ends. |
 | `stuck` | The command is faster than 0.3 m/s, but the vehicle is slower than 0.05 m/s for `stuck_time_s` (10 s) |
 | `no_path` | No plan, and the vehicle is slower than 0.05 m/s for `stuck_time_s` (10 s) |
+| `limit` | No plan because the search got to its expansion limit or its time limit (`expansion_cap`, `time_cap`), and the vehicle is slower than 0.05 m/s for `limit_time_s` (2 s). Also after `stuck_time_s`, if the last search got to its limit. |
 | `no_progress` | The vehicle does not get 1 m nearer to the goal in `progress_time_s` (40 s) |
 | `flipped` | \|roll\| or \|pitch\| is more than 60° |
 | `timeout` | The sim time gets to `max_sim_time_s` (300 s) |
 | `interrupted` | The launch stops before an outcome |
 
-The times in the table are sim time. The outcome `no_progress` is the counterpart of the outcome `loop` of the `ssp` simulation. The run monitor always reads the heightmap of `terrain_0100` for a stop.
+The times in the table are sim time. The outcome `no_progress` is the counterpart of the outcome `loop` of the `ssp` simulation. For a stop, the run monitor reads the heightmap of the dataset of the scenario ([data.md](data.md), "Data roots").

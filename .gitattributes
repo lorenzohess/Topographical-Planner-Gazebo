@@ -2,3 +2,5 @@
 *.mcap filter=lfs diff=lfs merge=lfs -text
 *.db3 filter=lfs diff=lfs merge=lfs -text
 *.tlog filter=lfs diff=lfs merge=lfs -text
+# Side-by-side videos of the recordings (results/recordings/side_by_side/) go through Git LFS.
+results/recordings/side_by_side/*.mp4 filter=lfs diff=lfs merge=lfs -text

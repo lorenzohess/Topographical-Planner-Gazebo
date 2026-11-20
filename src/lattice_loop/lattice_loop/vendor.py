@@ -26,7 +26,12 @@ def add_paths() -> Path:
     for p in (root / "vendor" / "basic-simulation-planner", root / "vendor" / "prmmlib" / "src"):
         if str(p) not in sys.path:
             sys.path.insert(0, str(p))
-    nav2 = os.environ.get("NAV2_DIR")      # Nav2 lattice generator: only needed on a lattice cache miss
-    if nav2 and nav2 not in sys.path:
-        sys.path.append(nav2)
+    # Nav2 lattice generator: only needed on a lattice cache miss. NAV2_DIR, else cache/nav2/ (a sparse
+    # checkout of navigation2, docs/setup.md) if it exists.
+    nav2 = os.environ.get("NAV2_DIR") or (str(root / "cache" / "nav2") if (root / "cache" / "nav2").is_dir() else None)
+    if nav2:
+        # the generator imports its own modules (helper, trajectory, ...) as top-level modules
+        for p in (nav2, str(Path(nav2) / "nav2_smac_planner" / "lattice_primitives")):
+            if p not in sys.path:
+                sys.path.append(p)
     return root

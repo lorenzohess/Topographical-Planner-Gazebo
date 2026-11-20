@@ -1,0 +1,473 @@
+[INFO] [launch]: All log files can be found below /home/lh/.ros/log/2026-11-19-08-38-50-175543-faith-918842
+[INFO] [launch]: Default logging verbosity is set to INFO
+[vehicle_world] world level7_full_mu07 (/home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/worlds/level7_full_mu07/level7_full_mu07_loop.sdf); mrzr_d4 (box) at (685.00, 274.00, -71.855), yaw -218.3 deg; xacro {'wheel_slip': 'true', 'slip_scale': '1.0', 'wheel_mu': '1.0', 'gt_odom_rate': '100', 'steer_p_gain': '10.0', 'gt_odom': 'true'}
+[INFO] [gz-1]: process started with pid [918851]
+[INFO] [create-2]: process started with pid [918852]
+[INFO] [parameter_bridge-3]: process started with pid [918853]
+[INFO] [parameter_bridge-4]: process started with pid [918854]
+[INFO] [gz_stepper-5]: process started with pid [918855]
+[INFO] [perception_stub-6]: process started with pid [918856]
+[INFO] [planner-7]: process started with pid [918857]
+[INFO] [controller-8]: process started with pid [918858]
+[INFO] [run_monitor-9]: process started with pid [918859]
+[parameter_bridge-4] [INFO] [1795095530.604123893] [cmd_echo_bridge]: Creating GZ->ROS Bridge: [/cmd_vel (gz.msgs.Twist) -> /cmd_vel (geometry_msgs/msg/TwistStamped)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1795095531.041815507] [loop_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1795095531.044775914] [loop_bridge]: Creating GZ->ROS Bridge: [/ground_truth/odom (gz.msgs.Odometry) -> /ground_truth/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1795095531.053646565] [loop_bridge]: Creating ROS->GZ Bridge: [/cmd_vel (geometry_msgs/msg/TwistStamped) -> /cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1795095531.057878206] [loop_bridge]: Creating ROS->GZ service bridge [/world/level7_full_mu07/control (ros_gz_interfaces/srv/ControlWorld -> /)]
+[create-2] [INFO] [1795095531.755071234] [ros_gz_sim]: Entity creation successful.
+[INFO] [create-2]: process has finished cleanly [pid 918852]
+[gz_stepper-5] [INFO] [1795095533.474283001] [gz_stepper]: waiting for /world/level7_full_mu07/control
+[controller-8] [INFO] [1795095534.072708784] [controller]: TrackerParams(wheelbase_m=2.04178, max_steer_deg=20.0, lookahead_min_m=1.5, lookahead_gain_s=0.25, lookahead_max_m=6.0, v_rev_max=2.0, a_brake=2.0, stop_tol_m=0.1, cusp_speed=0.25, a_lat_max=2.5, preview_m=15.0, steer_feedback=0.0, kappa_filter_s=0.1, kp=0.5, ki=0.4, i_max=2.0)
+[perception_stub-6] [INFO] [1795095534.139694826] [perception_stub]: level7_full_rand11, mu 0.7: crop half-size 15.0 m, bounds only
+[gz-1] [1;36mDbg[0m ODE Heightfield AABB: min = {-484.45, -484.45, -0.05} max = {484.45, 484.45, 148.477}
+[gz_stepper-5] [INFO] [1795095550.090798059] [gz_stepper]: settled at t = 2.000 s; mode lockstep, 50 steps per tick
+[planner-7] [INFO] [1795095554.832215365] [planner]: level7_full_rand11, mu 0.7, window 10.0 m, ssp overrides {'planner.max_expansions': 5000, 'costfield.risk_lambda': 1.0, 'costfield.geometric_check': False, 'costfield.dynamic_check': False, 'vehicle.speed_kmh': 10, 'planner.allow_reverse': False}, start committed, footprint underbody of the box vehicle, x -0.10..2.14 m, y +-0.57 m (margin 0.1 m), 2026600 cells traced; outline on the map, PRMM heading ccw_from_x, search time cap none; lattice ['lattice_56b90f7bdd54.json', 'lattice_3183f7e0117d.json']; goal (565.0, 164.0), heuristic 1.91 s
+[parameter_bridge-3] [INFO] [1795095555.034672259] [loop_bridge]: Passing message from ROS geometry_msgs/msg/TwistStamped to Gazebo gz.msgs.Twist (showing msg only once per type)
+[gz_stepper-5] [INFO] [1795095561.271121742] [gz_stepper]: t = 7.00 s, 100 ticks, 112 ms/tick (Gazebo 44, nodes 68); last 100 ticks 112 ms/tick (Gazebo 44, nodes 68)
+[gz_stepper-5] [INFO] [1795095567.976419687] [gz_stepper]: t = 12.00 s, 200 ticks, 89 ms/tick (Gazebo 43, nodes 46); last 100 ticks 67 ms/tick (Gazebo 43, nodes 24)
+[gz_stepper-5] [INFO] [1795095574.521469215] [gz_stepper]: t = 17.00 s, 300 ticks, 81 ms/tick (Gazebo 44, nodes 38); last 100 ticks 65 ms/tick (Gazebo 45, nodes 21)
+[gz_stepper-5] [INFO] [1795095581.127665395] [gz_stepper]: t = 22.00 s, 400 ticks, 78 ms/tick (Gazebo 44, nodes 33); last 100 ticks 66 ms/tick (Gazebo 46, nodes 20)
+[gz_stepper-5] [INFO] [1795095587.691544681] [gz_stepper]: t = 27.00 s, 500 ticks, 75 ms/tick (Gazebo 45, nodes 30); last 100 ticks 66 ms/tick (Gazebo 45, nodes 20)
+[gz_stepper-5] [INFO] [1795095594.913667752] [gz_stepper]: t = 32.00 s, 600 ticks, 75 ms/tick (Gazebo 45, nodes 30); last 100 ticks 72 ms/tick (Gazebo 45, nodes 27)
+[gz_stepper-5] [INFO] [1795095601.605094572] [gz_stepper]: t = 37.00 s, 700 ticks, 74 ms/tick (Gazebo 45, nodes 28); last 100 ticks 67 ms/tick (Gazebo 47, nodes 20)
+[gz_stepper-5] [INFO] [1795095608.422014435] [gz_stepper]: t = 42.00 s, 800 ticks, 73 ms/tick (Gazebo 45, nodes 28); last 100 ticks 68 ms/tick (Gazebo 47, nodes 21)
+[planner-7] [WARN] [1795095613.310887327] [planner]: t = 45.60 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095613.311594843] [planner]: t = 45.60 s: no_path from (6089, 2051, 11) at (608.89, 205.13)
+[planner-7] [WARN] [1795095613.363957520] [planner]: t = 45.65 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095613.366126428] [planner]: t = 45.65 s: no_path from (6089, 2051, 11) at (608.90, 205.13)
+[planner-7] [WARN] [1795095613.418081210] [planner]: t = 45.70 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095613.421502212] [planner]: t = 45.70 s: no_path from (6089, 2051, 11) at (608.90, 205.12)
+[planner-7] [WARN] [1795095613.470164712] [planner]: t = 45.75 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095613.470996824] [planner]: t = 45.75 s: no_path from (6089, 2051, 11) at (608.90, 205.12)
+[planner-7] [WARN] [1795095613.526739365] [planner]: t = 45.80 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095613.527626413] [planner]: t = 45.80 s: no_path from (6089, 2051, 11) at (608.91, 205.12)
+[planner-7] [WARN] [1795095613.586684004] [planner]: t = 45.85 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095613.587451360] [planner]: t = 45.85 s: no_path from (6089, 2051, 11) at (608.91, 205.11)
+[planner-7] [WARN] [1795095613.655692693] [planner]: t = 45.90 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095613.657969763] [planner]: t = 45.90 s: no_path from (6089, 2051, 11) at (608.91, 205.11)
+[planner-7] [WARN] [1795095613.723491678] [planner]: t = 45.95 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095613.727933935] [planner]: t = 45.95 s: no_path from (6089, 2051, 11) at (608.91, 205.11)
+[planner-7] [WARN] [1795095613.782855864] [planner]: t = 46.00 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095613.787479435] [planner]: t = 46.00 s: no_path from (6089, 2051, 11) at (608.92, 205.11)
+[planner-7] [WARN] [1795095613.859484851] [planner]: t = 46.05 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095613.862427765] [planner]: t = 46.05 s: no_path from (6089, 2051, 11) at (608.92, 205.11)
+[planner-7] [WARN] [1795095613.930069355] [planner]: t = 46.10 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095613.930730969] [planner]: t = 46.10 s: no_path from (6089, 2051, 11) at (608.92, 205.10)
+[planner-7] [WARN] [1795095613.988417577] [planner]: t = 46.15 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095613.989054518] [planner]: t = 46.15 s: no_path from (6089, 2051, 11) at (608.92, 205.10)
+[planner-7] [WARN] [1795095614.050834617] [planner]: t = 46.20 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095614.053821938] [planner]: t = 46.20 s: no_path from (6089, 2051, 11) at (608.92, 205.10)
+[planner-7] [WARN] [1795095614.115840171] [planner]: t = 46.25 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095614.119356665] [planner]: t = 46.25 s: no_path from (6089, 2051, 11) at (608.92, 205.10)
+[planner-7] [WARN] [1795095614.196320669] [planner]: t = 46.30 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095614.199454849] [planner]: t = 46.30 s: no_path from (6089, 2051, 11) at (608.92, 205.10)
+[planner-7] [WARN] [1795095614.261471995] [planner]: t = 46.35 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095614.262101760] [planner]: t = 46.35 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095614.316597820] [planner]: t = 46.40 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095614.317336614] [planner]: t = 46.40 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095614.386389173] [planner]: t = 46.45 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095614.387722225] [planner]: t = 46.45 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095614.443702495] [planner]: t = 46.50 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095614.447477573] [planner]: t = 46.50 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095614.506822835] [planner]: t = 46.55 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095614.509241683] [planner]: t = 46.55 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095614.566137514] [planner]: t = 46.60 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095614.569910854] [planner]: t = 46.60 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095614.628997304] [planner]: t = 46.65 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095614.629699909] [planner]: t = 46.65 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095614.706584239] [planner]: t = 46.70 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095614.707204539] [planner]: t = 46.70 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095614.772360548] [planner]: t = 46.75 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095614.778219022] [planner]: t = 46.75 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095614.853534489] [planner]: t = 46.80 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095614.854166483] [planner]: t = 46.80 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095614.937728887] [planner]: t = 46.85 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095614.938743005] [planner]: t = 46.85 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095615.003341271] [planner]: t = 46.90 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095615.003983980] [planner]: t = 46.90 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095615.105305539] [planner]: t = 46.95 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095615.107481724] [planner]: t = 46.95 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[gz_stepper-5] [INFO] [1795095615.177355105] [gz_stepper]: t = 47.00 s, 900 ticks, 72 ms/tick (Gazebo 45, nodes 27); last 100 ticks 68 ms/tick (Gazebo 46, nodes 21)
+[planner-7] [WARN] [1795095615.196576187] [planner]: t = 47.00 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095615.198734331] [planner]: t = 47.00 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095615.254007770] [planner]: t = 47.05 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095615.254825734] [planner]: t = 47.05 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095615.343768123] [planner]: t = 47.10 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095615.346463298] [planner]: t = 47.10 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095615.439125123] [planner]: t = 47.15 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095615.445100919] [planner]: t = 47.15 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095615.502762221] [planner]: t = 47.20 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095615.503439658] [planner]: t = 47.20 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095615.566025677] [planner]: t = 47.25 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095615.567313415] [planner]: t = 47.25 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095615.631282452] [planner]: t = 47.30 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095615.633232822] [planner]: t = 47.30 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095615.683044118] [planner]: t = 47.35 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095615.683661583] [planner]: t = 47.35 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095615.747548082] [planner]: t = 47.40 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095615.748173872] [planner]: t = 47.40 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095615.806868173] [planner]: t = 47.45 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095615.807483442] [planner]: t = 47.45 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095615.864281588] [planner]: t = 47.50 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095615.865925469] [planner]: t = 47.50 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095615.922065351] [planner]: t = 47.55 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095615.922747453] [planner]: t = 47.55 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095615.979846032] [planner]: t = 47.60 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095615.983040723] [planner]: t = 47.60 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095616.032318970] [planner]: t = 47.65 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095616.034379252] [planner]: t = 47.65 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095616.100557316] [planner]: t = 47.70 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095616.101816825] [planner]: t = 47.70 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095616.168515425] [planner]: t = 47.75 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095616.169991152] [planner]: t = 47.75 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095616.238635018] [planner]: t = 47.80 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095616.239586426] [planner]: t = 47.80 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095616.311328815] [planner]: t = 47.85 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095616.311965549] [planner]: t = 47.85 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095616.403323243] [planner]: t = 47.90 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095616.403948262] [planner]: t = 47.90 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095616.503158065] [planner]: t = 47.95 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095616.504002991] [planner]: t = 47.95 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095616.571634992] [planner]: t = 48.00 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095616.572280977] [planner]: t = 48.00 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095616.644239585] [planner]: t = 48.05 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095616.644868506] [planner]: t = 48.05 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095616.719555161] [planner]: t = 48.10 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095616.720715613] [planner]: t = 48.10 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095616.791796956] [planner]: t = 48.15 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095616.792411480] [planner]: t = 48.15 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095616.847151536] [planner]: t = 48.20 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095616.847762396] [planner]: t = 48.20 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095616.910253151] [planner]: t = 48.25 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095616.912210329] [planner]: t = 48.25 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095616.970564449] [planner]: t = 48.30 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095616.972035901] [planner]: t = 48.30 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095617.029697386] [planner]: t = 48.35 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095617.030313780] [planner]: t = 48.35 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095617.096838625] [planner]: t = 48.40 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095617.097754098] [planner]: t = 48.40 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095617.158752494] [planner]: t = 48.45 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095617.162029329] [planner]: t = 48.45 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095617.222049028] [planner]: t = 48.50 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095617.223804272] [planner]: t = 48.50 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095617.285680209] [planner]: t = 48.55 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095617.286748949] [planner]: t = 48.55 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095617.342502044] [planner]: t = 48.60 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095617.343123726] [planner]: t = 48.60 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095617.401537495] [planner]: t = 48.65 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095617.403312700] [planner]: t = 48.65 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095617.467833864] [planner]: t = 48.70 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095617.471529853] [planner]: t = 48.70 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095617.537659549] [planner]: t = 48.75 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095617.538779762] [planner]: t = 48.75 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095617.601849787] [planner]: t = 48.80 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095617.606175097] [planner]: t = 48.80 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095617.687249449] [planner]: t = 48.85 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095617.688321860] [planner]: t = 48.85 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095617.756618649] [planner]: t = 48.90 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095617.758426071] [planner]: t = 48.90 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095617.822510076] [planner]: t = 48.95 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095617.823123655] [planner]: t = 48.95 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095617.904504120] [planner]: t = 49.00 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095617.906341058] [planner]: t = 49.00 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095617.986455569] [planner]: t = 49.05 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095617.987064874] [planner]: t = 49.05 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095618.078138539] [planner]: t = 49.10 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095618.081410436] [planner]: t = 49.10 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095618.171344480] [planner]: t = 49.15 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095618.172820517] [planner]: t = 49.15 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095618.244705950] [planner]: t = 49.20 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095618.245615166] [planner]: t = 49.20 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095618.322323680] [planner]: t = 49.25 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095618.324478235] [planner]: t = 49.25 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095618.394487462] [planner]: t = 49.30 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095618.395654374] [planner]: t = 49.30 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095618.458682747] [planner]: t = 49.35 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095618.464090599] [planner]: t = 49.35 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095618.532775171] [planner]: t = 49.40 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095618.535145464] [planner]: t = 49.40 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095618.603174627] [planner]: t = 49.45 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095618.604777125] [planner]: t = 49.45 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095618.665358777] [planner]: t = 49.50 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095618.666378956] [planner]: t = 49.50 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095618.721494774] [planner]: t = 49.55 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095618.728770209] [planner]: t = 49.55 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095618.783583871] [planner]: t = 49.60 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095618.784226734] [planner]: t = 49.60 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095618.841369654] [planner]: t = 49.65 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095618.842176907] [planner]: t = 49.65 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095618.904308062] [planner]: t = 49.70 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095618.905303228] [planner]: t = 49.70 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095618.963616715] [planner]: t = 49.75 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095618.964254974] [planner]: t = 49.75 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095619.026360691] [planner]: t = 49.80 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095619.029741048] [planner]: t = 49.80 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095619.081811216] [planner]: t = 49.85 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095619.082452999] [planner]: t = 49.85 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095619.150397814] [planner]: t = 49.90 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095619.152874404] [planner]: t = 49.90 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095619.218160234] [planner]: t = 49.95 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095619.219157056] [planner]: t = 49.95 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095619.289880659] [planner]: t = 50.00 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095619.290868944] [planner]: t = 50.00 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095619.359068838] [planner]: t = 50.05 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095619.359679278] [planner]: t = 50.05 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095619.426532091] [planner]: t = 50.10 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095619.428372552] [planner]: t = 50.10 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095619.483005532] [planner]: t = 50.15 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095619.483991676] [planner]: t = 50.15 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095619.544594190] [planner]: t = 50.20 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095619.545266647] [planner]: t = 50.20 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095619.611180401] [planner]: t = 50.25 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095619.614132852] [planner]: t = 50.25 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095619.681543650] [planner]: t = 50.30 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095619.682664337] [planner]: t = 50.30 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095619.754837770] [planner]: t = 50.35 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095619.760003086] [planner]: t = 50.35 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095619.839993195] [planner]: t = 50.40 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095619.840581181] [planner]: t = 50.40 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095619.910673742] [planner]: t = 50.45 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095619.912729908] [planner]: t = 50.45 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095619.985776543] [planner]: t = 50.50 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095619.988351974] [planner]: t = 50.50 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095620.061497455] [planner]: t = 50.55 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095620.064113737] [planner]: t = 50.55 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095620.117872008] [planner]: t = 50.60 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095620.123279571] [planner]: t = 50.60 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095620.184849050] [planner]: t = 50.65 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095620.186250659] [planner]: t = 50.65 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095620.244489324] [planner]: t = 50.70 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095620.246102795] [planner]: t = 50.70 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095620.307309927] [planner]: t = 50.75 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095620.309532062] [planner]: t = 50.75 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095620.371907073] [planner]: t = 50.80 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095620.372554428] [planner]: t = 50.80 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095620.435888694] [planner]: t = 50.85 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095620.438188006] [planner]: t = 50.85 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095620.496381044] [planner]: t = 50.90 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095620.496988163] [planner]: t = 50.90 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095620.550396704] [planner]: t = 50.95 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095620.553130866] [planner]: t = 50.95 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095620.639231943] [planner]: t = 51.00 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095620.640533563] [planner]: t = 51.00 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095620.708238497] [planner]: t = 51.05 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095620.708859800] [planner]: t = 51.05 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095620.799200263] [planner]: t = 51.10 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095620.799816226] [planner]: t = 51.10 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095620.897415221] [planner]: t = 51.15 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095620.899857098] [planner]: t = 51.15 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095620.972814708] [planner]: t = 51.20 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095620.979363462] [planner]: t = 51.20 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095621.057820834] [planner]: t = 51.25 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095621.063407050] [planner]: t = 51.25 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095621.137758829] [planner]: t = 51.30 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095621.139631581] [planner]: t = 51.30 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095621.212077349] [planner]: t = 51.35 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095621.212710473] [planner]: t = 51.35 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095621.285075016] [planner]: t = 51.40 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095621.285778943] [planner]: t = 51.40 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095621.379151218] [planner]: t = 51.45 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095621.379758802] [planner]: t = 51.45 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095621.436595695] [planner]: t = 51.50 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095621.437338029] [planner]: t = 51.50 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095621.508100308] [planner]: t = 51.55 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095621.508733556] [planner]: t = 51.55 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095621.561375516] [planner]: t = 51.60 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095621.562041322] [planner]: t = 51.60 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095621.626650958] [planner]: t = 51.65 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095621.628001099] [planner]: t = 51.65 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095621.691101023] [planner]: t = 51.70 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095621.692547971] [planner]: t = 51.70 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095621.751288403] [planner]: t = 51.75 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095621.753415394] [planner]: t = 51.75 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095621.820348539] [planner]: t = 51.80 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095621.825129852] [planner]: t = 51.80 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095621.908160031] [planner]: t = 51.85 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095621.908817270] [planner]: t = 51.85 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095621.979474142] [planner]: t = 51.90 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095621.982029772] [planner]: t = 51.90 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095622.062698031] [planner]: t = 51.95 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095622.067717539] [planner]: t = 51.95 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[gz_stepper-5] [INFO] [1795095622.111467747] [gz_stepper]: t = 52.00 s, 1000 ticks, 72 ms/tick (Gazebo 46, nodes 26); last 100 ticks 69 ms/tick (Gazebo 50, nodes 19)
+[planner-7] [WARN] [1795095622.122654666] [planner]: t = 52.00 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095622.123282505] [planner]: t = 52.00 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095622.175121399] [planner]: t = 52.05 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095622.175732557] [planner]: t = 52.05 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095622.227399957] [planner]: t = 52.10 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095622.228034237] [planner]: t = 52.10 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095622.290490866] [planner]: t = 52.15 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095622.291118506] [planner]: t = 52.15 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095622.347370199] [planner]: t = 52.20 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095622.348048928] [planner]: t = 52.20 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095622.405720925] [planner]: t = 52.25 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095622.406336749] [planner]: t = 52.25 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095622.480896507] [planner]: t = 52.30 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095622.484641101] [planner]: t = 52.30 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095622.551534286] [planner]: t = 52.35 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095622.558273180] [planner]: t = 52.35 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095622.627208576] [planner]: t = 52.40 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095622.627857976] [planner]: t = 52.40 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095622.692803643] [planner]: t = 52.45 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095622.693443960] [planner]: t = 52.45 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095622.759844868] [planner]: t = 52.50 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095622.760457538] [planner]: t = 52.50 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095622.825230332] [planner]: t = 52.55 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095622.826610094] [planner]: t = 52.55 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095622.888534605] [planner]: t = 52.60 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095622.889730198] [planner]: t = 52.60 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095622.948595371] [planner]: t = 52.65 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095622.952609531] [planner]: t = 52.65 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095623.014287377] [planner]: t = 52.70 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095623.014952483] [planner]: t = 52.70 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095623.078888509] [planner]: t = 52.75 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095623.079516676] [planner]: t = 52.75 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095623.156376047] [planner]: t = 52.80 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095623.157017270] [planner]: t = 52.80 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095623.222330563] [planner]: t = 52.85 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095623.224721536] [planner]: t = 52.85 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095623.304340879] [planner]: t = 52.90 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095623.306883340] [planner]: t = 52.90 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095623.371147274] [planner]: t = 52.95 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095623.371763485] [planner]: t = 52.95 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095623.440706470] [planner]: t = 53.00 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095623.444347997] [planner]: t = 53.00 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095623.522501037] [planner]: t = 53.05 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095623.524339937] [planner]: t = 53.05 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095623.610697855] [planner]: t = 53.10 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095623.614136605] [planner]: t = 53.10 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095623.667807321] [planner]: t = 53.15 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095623.669241781] [planner]: t = 53.15 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095623.743974494] [planner]: t = 53.20 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095623.745062072] [planner]: t = 53.20 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095623.818259771] [planner]: t = 53.25 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095623.819074801] [planner]: t = 53.25 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095623.886083972] [planner]: t = 53.30 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095623.886705786] [planner]: t = 53.30 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095623.970170046] [planner]: t = 53.35 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095623.970826094] [planner]: t = 53.35 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095624.050881258] [planner]: t = 53.40 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095624.056427370] [planner]: t = 53.40 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095624.110424908] [planner]: t = 53.45 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095624.111040165] [planner]: t = 53.45 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095624.183353788] [planner]: t = 53.50 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095624.183998380] [planner]: t = 53.50 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095624.253818781] [planner]: t = 53.55 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095624.257911563] [planner]: t = 53.55 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095624.334474414] [planner]: t = 53.60 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095624.338372337] [planner]: t = 53.60 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095624.406516519] [planner]: t = 53.65 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095624.408946258] [planner]: t = 53.65 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095624.477664144] [planner]: t = 53.70 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095624.480044578] [planner]: t = 53.70 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095624.543474174] [planner]: t = 53.75 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095624.544097907] [planner]: t = 53.75 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095624.604558521] [planner]: t = 53.80 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095624.605248617] [planner]: t = 53.80 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095624.661899852] [planner]: t = 53.85 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095624.663675924] [planner]: t = 53.85 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095624.713706092] [planner]: t = 53.90 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095624.715199378] [planner]: t = 53.90 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095624.771471605] [planner]: t = 53.95 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095624.772615468] [planner]: t = 53.95 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095624.823317335] [planner]: t = 54.00 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095624.823974682] [planner]: t = 54.00 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095624.870021659] [planner]: t = 54.05 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095624.870670633] [planner]: t = 54.05 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095624.939465383] [planner]: t = 54.10 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095624.940695233] [planner]: t = 54.10 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095625.010438495] [planner]: t = 54.15 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095625.012425183] [planner]: t = 54.15 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095625.088948954] [planner]: t = 54.20 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095625.090885643] [planner]: t = 54.20 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095625.155702912] [planner]: t = 54.25 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095625.157735572] [planner]: t = 54.25 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095625.217674693] [planner]: t = 54.30 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095625.221128264] [planner]: t = 54.30 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095625.274068837] [planner]: t = 54.35 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095625.274692246] [planner]: t = 54.35 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095625.330507696] [planner]: t = 54.40 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095625.334415932] [planner]: t = 54.40 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095625.388707107] [planner]: t = 54.45 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095625.389303818] [planner]: t = 54.45 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095625.451900936] [planner]: t = 54.50 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095625.453519559] [planner]: t = 54.50 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095625.534284881] [planner]: t = 54.55 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095625.540656325] [planner]: t = 54.55 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095625.616962368] [planner]: t = 54.60 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095625.617621155] [planner]: t = 54.60 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095625.689151600] [planner]: t = 54.65 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095625.693435986] [planner]: t = 54.65 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095625.771125346] [planner]: t = 54.70 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095625.774561246] [planner]: t = 54.70 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095625.853605721] [planner]: t = 54.75 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095625.854621400] [planner]: t = 54.75 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095625.920276039] [planner]: t = 54.80 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095625.920871809] [planner]: t = 54.80 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095625.982395972] [planner]: t = 54.85 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095625.983205993] [planner]: t = 54.85 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095626.050226112] [planner]: t = 54.90 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095626.053576370] [planner]: t = 54.90 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095626.127058955] [planner]: t = 54.95 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095626.127704162] [planner]: t = 54.95 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095626.209852477] [planner]: t = 55.00 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095626.210471937] [planner]: t = 55.00 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095626.289781891] [planner]: t = 55.05 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095626.296262482] [planner]: t = 55.05 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095626.461249503] [planner]: t = 55.10 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095626.461885764] [planner]: t = 55.10 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095626.522198179] [planner]: t = 55.15 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095626.526752886] [planner]: t = 55.15 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095626.601746022] [planner]: t = 55.20 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095626.604354131] [planner]: t = 55.20 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095626.698915253] [planner]: t = 55.25 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095626.699584538] [planner]: t = 55.25 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095626.771183882] [planner]: t = 55.30 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095626.771780355] [planner]: t = 55.30 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095626.866180030] [planner]: t = 55.35 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095626.866796027] [planner]: t = 55.35 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095626.932495397] [planner]: t = 55.40 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095626.937005278] [planner]: t = 55.40 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095627.059914798] [planner]: t = 55.45 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095627.060574654] [planner]: t = 55.45 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095627.175668347] [planner]: t = 55.50 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095627.182119906] [planner]: t = 55.50 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095627.319735603] [planner]: t = 55.55 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095627.328582970] [planner]: t = 55.55 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095627.446351413] [planner]: t = 55.60 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095627.449610648] [planner]: t = 55.60 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095627.560555070] [planner]: t = 55.65 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095627.561365243] [planner]: t = 55.65 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095627.666442703] [planner]: t = 55.70 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095627.671939111] [planner]: t = 55.70 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095627.816215692] [planner]: t = 55.75 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095627.816878293] [planner]: t = 55.75 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095627.915204712] [planner]: t = 55.80 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095627.919788941] [planner]: t = 55.80 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[run_monitor-9] [WARN] [1795095628.009470903] [run_monitor]: stop: {'kind': 'no_path', 't': 55.5, 'x': 608.928, 'y': 205.099, 'psi_deg': 209.9, 'rho_at_heading': 3.39, 'rho_worst': 3.39, 'heightmap_file': '/home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/maps/level7/terrain/level7_full/heightmap.npy', 'heightmap_origin_rc': [2021, 6059], 'height_range_m': [-70.372, -68.119], 'file': 'stop_0.npz'}
+[planner-7] [WARN] [1795095628.020708267] [planner]: t = 55.85 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095628.021336335] [planner]: t = 55.85 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[planner-7] [WARN] [1795095628.097477650] [planner]: t = 55.90 s: footprint at the search start (6089, 2051, 11) covers 51 lethal cells; ignored in this search
+[planner-7] [WARN] [1795095628.099271030] [planner]: t = 55.90 s: no_path from (6089, 2051, 11) at (608.93, 205.10)
+[run_monitor-9] [INFO] [1795095628.100512232] [run_monitor]: run finished: no_path after 1071 ticks -> /home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/results/sweeps/l7_random/runs/desktop_rand11_mu0p7_lam1_geo0_dyn0_v10_rev0_w10
+[gz_stepper-5] [INFO] [1795095628.102434255] [gz_stepper]: stepper stops at t = 55.900 s after 1078 ticks
+[gz_stepper-5] [INFO] [1795095628.103760535] [gz_stepper]: loop done: no_path
+[INFO] [run_monitor-9]: process has finished cleanly [pid 918859]
+[INFO] [controller-8]: sending signal 'SIGINT' to process[controller-8]
+[INFO] [planner-7]: sending signal 'SIGINT' to process[planner-7]
+[INFO] [perception_stub-6]: sending signal 'SIGINT' to process[perception_stub-6]
+[INFO] [gz_stepper-5]: sending signal 'SIGINT' to process[gz_stepper-5]
+[INFO] [parameter_bridge-4]: sending signal 'SIGINT' to process[parameter_bridge-4]
+[INFO] [parameter_bridge-3]: sending signal 'SIGINT' to process[parameter_bridge-3]
+[INFO] [gz-1]: sending signal 'SIGINT' to process[gz-1]
+[parameter_bridge-4] [INFO] [1795095628.165429544] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-3] [INFO] [1795095628.167221865] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [gz_stepper-5]: process has died [pid 918855, exit code -2, cmd '/home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/install/lattice_loop_gz/lib/lattice_loop_gz/gz_stepper --ros-args -r __node:=gz_stepper --params-file /tmp/launch_params_wodd1184'].
+[INFO] [parameter_bridge-3]: process has finished cleanly [pid 918853]
+[INFO] [parameter_bridge-4]: process has finished cleanly [pid 918854]
+[INFO] [gz-1]: process has finished cleanly [pid 918851]
+[INFO] [launch]: process[gz-1] was required: shutting down launched system
+[INFO] [controller-8]: process has finished cleanly [pid 918858]
+[INFO] [perception_stub-6]: process has finished cleanly [pid 918856]
+[INFO] [planner-7]: process has finished cleanly [pid 918857]
+wall time 99 s

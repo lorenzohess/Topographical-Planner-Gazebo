@@ -16,6 +16,21 @@ Metrics:
     peak lateral accel.  max of |v * yaw rate| over the ticks (true twist; a 10 ms average)
     planning time        wall time of the searches of a tick (ticks without a search left out)
     sim time to goal     from the first tick to the planner's goal_reached
+    time to goal         driven length / the planner's speed (vehicle.speed_kmh), goal runs only
+    risk exposure        integral of phi(rho) ds along the driven path (rho at the heading, rear-axle
+                         centre, every 0.1 m); phi = clamp((tau_safe - rho) / (tau_safe - tau_min), 0, 1)^p,
+                         the risk term of ssp's cost, which does not depend on risk_lambda
+    slide/roll length    driven length where |v * yaw rate| > min(mu g, a_y^T): the vehicle would slide
+                         (model 2) or roll over (model 3)
+    dead-end rejections  window-edge nodes the dead-end check rejected, summed over the searches
+    tilt margin          (tilt.py) at every tick, at the CG (a_2 ahead of the rear axle along the yaw),
+                         on the slope layer, with the measured a_y = v * yaw rate and the run's mu,
+                         whether or not the planner used the tilt check: the smallest margin, the
+                         driven length with m < 1 (the vehicle would slide or tip) and with m < m_safe,
+                         and the tilt exposure, the integral of r(m) ds (r: the tilt risk term)
+    attitude error       RMS of the roll and of the pitch the slope layer predicts at the rear-axle
+                         centre minus those Gazebo measured, at ticks below 3 m/s
+    sideslip length      driven length where the measured lateral speed |vy| > 0.5 m/s
 """
 
 from __future__ import annotations
@@ -27,7 +42,8 @@ from pathlib import Path
 
 import numpy as np
 
-from .maps import friction_map, load_config, load_prmm, yaw_to_psi
+from . import tilt as tl
+from .maps import cost_field as mapped_cost_field, friction_map, load_config, load_prmm, yaw_to_psi
 from .vendor import add_paths
 
 add_paths()
@@ -36,12 +52,12 @@ from ssp.costfield import CostField  # noqa: E402
 _CF_CACHE: dict = {}
 
 
-def cost_field(scenario: str, mu: float, prmm_heading: str = 'cw_from_y') -> CostField:
-    key = (scenario, mu, prmm_heading)
+def cost_field(scenario: str, mu: float, prmm_heading: str = 'cw_from_y', overrides: dict | None = None) -> CostField:
+    key = (scenario, mu, prmm_heading, json.dumps(overrides or {}, sort_keys=True))
     if key not in _CF_CACHE:
-        cfg = load_config(scenario, mu, {'costfield.prmm_heading': prmm_heading})
+        cfg = load_config(scenario, mu, {'costfield.prmm_heading': prmm_heading, **(overrides or {})})
         prmm = load_prmm(cfg)
-        _CF_CACHE[key] = (CostField(prmm, cfg['costfield'], friction_map(cfg, prmm), cfg['vehicle']), cfg)
+        _CF_CACHE[key] = (mapped_cost_field(prmm, cfg, friction_map(cfg, prmm)), cfg)
     return _CF_CACHE[key]
 
 
@@ -65,12 +81,17 @@ def resample_path(x, y, yaw, step=0.1):
 def metrics(run_dir: Path) -> dict:
     T, status, paths, summ = load_run(run_dir)
     # rho as the run's planner read it (its PRMM heading convention)
-    cf, cfg = cost_field(summ['scenario'], float(summ['mu']), summ.get('prmm_heading', 'cw_from_y'))
+    ov = summ.get('ssp_overrides', {})
+    cf, cfg = cost_field(summ['scenario'], float(summ['mu']), summ.get('prmm_heading', 'cw_from_y'), ov)
     n = len(T['t'])
     out = {'run': run_dir.name, 'outcome': summ['outcome'], 'scenario': summ['scenario'], 'mu': summ['mu'],
            'rocks': summ.get('rocks'), **{k: summ[k] for k in ('vehicle', 'start_mode', 'window_m') if k in summ},
            'rho_point': summ.get('rho_point', 'rear_axle'), 'crop_margin_m': summ.get('crop_margin_m', 4.0),
-           'prmm_heading': summ.get('prmm_heading', 'cw_from_y')}
+           'prmm_heading': summ.get('prmm_heading', 'cw_from_y'),
+           'speed_kmh': cfg['vehicle']['speed_kmh'], 'risk_lambda': cfg['costfield']['risk_lambda'],
+           'geometric_check': cfg['costfield']['geometric_check'], 'dynamic_check': cfg['costfield']['dynamic_check'],
+           'allow_reverse': cfg['planner']['allow_reverse'], 'max_expansions': cfg['planner']['max_expansions'],
+           'ssp_overrides': ov}
     if n < 2:
         return out
     x, y, yaw, v, wz = T['x'], T['y'], T['yaw'], T['v'], T['wz']
@@ -88,6 +109,8 @@ def metrics(run_dir: Path) -> dict:
     rho_l, _ = cf.truth(xls, yls, yaw_to_psi(ylws))
     j_min = int(np.argmin(rho_l))
     a_lat = np.abs(v * wz)
+    a_lim = min(float(summ['mu']) * cfg['vehicle']['gravity_mps2'], cf.a_rollover)
+    over = (a_lat[1:] > a_lim) | (a_lat[:-1] > a_lim)
     searched = T['searches'] > 0
     pt = T['plan_time_s'][searched]
     t0 = T['t'][0]
@@ -108,6 +131,10 @@ def metrics(run_dir: Path) -> dict:
         'min_rho_lead': round(float(rho_l[j_min]), 3),
         'min_rho_lead_at': [round(float(xls[j_min]), 2), round(float(yls[j_min]), 2)],
         'length_rho_lead_lt_1_m': round(float((rho_l < 1.0).sum() * 0.1), 1),
+        'risk_exposure_m': round(float(np.asarray(cf.phi(rho_h)).sum() * 0.1), 2),
+        'slide_roll_m': round(float(step[over].sum()), 2),
+        'a_lat_limit_mps2': round(a_lim, 2),
+        'dead_end_rejections': int(T['rejected'].sum()),
         'peak_lat_accel_mps2': round(float(a_lat.max()), 2),
         'p99_lat_accel_mps2': round(float(np.percentile(a_lat, 99)), 2),
         'max_speed_mps': round(float(np.abs(v).max()), 2),
@@ -122,8 +149,54 @@ def metrics(run_dir: Path) -> dict:
         'lowered_target_ticks': int(np.sum(T['v_target'] < T['v_target'].max() - 1e-6)),
         'sim_time_to_goal_s': round(summ['t_goal'] - t0, 2) if summ.get('t_goal') else None,
         'sim_time_s': round(float(T['t'][-1] - t0), 2),
+        'time_to_goal_s': (round(float(step.sum()) / (cfg['vehicle']['speed_kmh'] / 3.6), 2)
+                           if summ['outcome'] == 'goal' else None),
         'final_goal_distance_m': round(float(math.hypot(x[-1] - gx, y[-1] - gy)), 2),
         'stops': summ.get('stops', []),
+    })
+    out.update(tilt_metrics(T, cfg, float(summ['mu']), step))
+    return out
+
+
+def tilt_metrics(T: dict, cfg: dict, mu: float, step: np.ndarray) -> dict:
+    tc = cfg['tilt']
+    out = {'tilt_enabled': bool(tc['enabled']), 'tilt_risk_lambda': tc['risk_lambda']}
+    try:
+        layers = tl.MappedTilt(cfg['scenario']['map']['dataset'], float(tc['r_fit_m']))
+    except FileNotFoundError:
+        return out                                   # no base heights for this map
+    P = tl.Params.from_cfg(cfg)
+    veh = P.veh
+    res = layers.cell_m
+    rows, cols = layers.shape
+    x, y, yaw, v = T['x'], T['y'], T['yaw'], T['v']
+
+    def at(px, py):
+        r = np.clip(np.rint(py / res).astype(int), 0, rows - 1)
+        c = np.clip(np.rint(px / res).astype(int), 0, cols - 1)
+        return np.asarray(layers.zx[r, c], float), np.asarray(layers.zy[r, c], float)
+
+    c, s = np.cos(yaw), np.sin(yaw)
+    p, q = at(x + veh.a2 * c, y + veh.a2 * s)
+    m = tl.margin(p, q, mu, c, s, v * T['wz'], veh)
+    seg = lambda mask: float(step[mask[1:] | mask[:-1]].sum())           # noqa: E731
+    i = int(np.argmin(m))
+    pa, qa = at(x, y)
+    th, ph = tl.attitude(pa, qa, c, s)
+    slow = np.abs(v) < 3.0
+    err_r = np.degrees(ph - T['roll'])[slow]
+    err_p = np.degrees(-th - T['pitch'])[slow]                          # ROS pitch > 0: nose down
+    out.update({
+        'tilt_margin_min': round(float(m[i]), 3),
+        'tilt_margin_min_at': [round(float(x[i]), 2), round(float(y[i]), 2)],
+        'tilt_lethal_m': round(seg(m < 1.0), 2),
+        'tilt_risk_m': round(seg(m < P.m_safe), 2),
+        'tilt_exposure_m': round(float((0.5 * (P.risk(m)[1:] + P.risk(m)[:-1]) * step).sum()), 2),
+        'max_roll_deg': round(float(np.degrees(np.abs(T['roll']).max())), 1),
+        'max_pitch_deg': round(float(np.degrees(np.abs(T['pitch']).max())), 1),
+        'roll_err_rms_deg': round(float(np.sqrt(np.mean(err_r ** 2))), 2) if len(err_r) else None,
+        'pitch_err_rms_deg': round(float(np.sqrt(np.mean(err_p ** 2))), 2) if len(err_p) else None,
+        'sideslip_m': round(seg(np.abs(T['vy']) > 0.5), 2),
     })
     return out
 
@@ -134,14 +207,22 @@ def plot(run_dir: Path, m: dict) -> Path:
     import matplotlib.pyplot as plt
     from matplotlib.gridspec import GridSpec
     T, status, paths, summ = load_run(run_dir)
-    cf, cfg = cost_field(summ['scenario'], float(summ['mu']))
+    cf, cfg = cost_field(summ['scenario'], float(summ['mu']), summ.get('prmm_heading', 'cw_from_y'),
+                         summ.get('ssp_overrides', {}))
     fig = plt.figure(figsize=(15, 8.5))
     gs = GridSpec(3, 2, width_ratios=[1.15, 1], figure=fig)
     ax = fig.add_subplot(gs[:, 0])
     res = cf.cell_m
-    ext = [-res / 2, (cf.cols - 0.5) * res, -res / 2, (cf.rows - 0.5) * res]
-    ax.imshow(np.clip(cf.worst, 0, 2.0), origin='lower', extent=ext, cmap='RdYlGn', vmin=0.5, vmax=2.0,
-              interpolation='nearest')
+    # the map around the run (start, goal, driven path) only: a 1 km map has 10^8 cells
+    sc = cfg['scenario']
+    px = np.r_[sc['start']['x_m'], sc['goal']['x_m'], T['x']]
+    py = np.r_[sc['start']['y_m'], sc['goal']['y_m'], T['y']]
+    c0, c1 = (max(0, int((px.min() - 20) / res)), min(cf.cols, int((px.max() + 20) / res) + 1))
+    r0, r1 = (max(0, int((py.min() - 20) / res)), min(cf.rows, int((py.max() + 20) / res) + 1))
+    step = max(1, int(max(r1 - r0, c1 - c0) // 2000))
+    ext = [(c0 - 0.5) * res, (c1 - 0.5) * res, (r0 - 0.5) * res, (r1 - 0.5) * res]
+    ax.imshow(np.clip(np.asarray(cf.worst[r0:r1:step, c0:c1:step]), 0, 2.0), origin='lower', extent=ext,
+              cmap='RdYlGn', vmin=0.5, vmax=2.0, interpolation='nearest')
     if len(paths):
         ticks = paths[:, 0].astype(int)
         for k in np.unique(ticks)[::5]:
@@ -152,15 +233,14 @@ def plot(run_dir: Path, m: dict) -> Path:
         ax.plot(T['x'], T['y'], 'k-', lw=1.6, label='driven (true pose)')
         rev = T['gear'] < 0
         ax.plot(T['x'][rev], T['y'][rev], '.', color='tab:purple', ms=3, label='reverse')
-    sc = cfg['scenario']
     ax.plot(sc['start']['x_m'], sc['start']['y_m'], 'bs', ms=8, label='start')
     ax.plot(sc['goal']['x_m'], sc['goal']['y_m'], 'r*', ms=14, label='goal')
     for st in summ.get('stops', []):
         ax.plot(st['x'], st['y'], 'mx', ms=12, mew=2.5, label=f"{st['kind']} ({st['x']:.1f}, {st['y']:.1f})")
     if m.get('min_rho_at'):
         ax.plot(*m['min_rho_at'], 'o', mfc='none', mec='m', ms=10, label=f"lowest rho {m['min_rho_heading']}")
-    ax.set_xlim(0, cf.cols * res)
-    ax.set_ylim(0, cf.rows * res)
+    ax.set_xlim(ext[0], ext[1])
+    ax.set_ylim(ext[2], ext[3])
     ax.set_xlabel('x [m]')
     ax.set_ylabel('y [m]')
     ax.set_title(f"{run_dir.name}: {m.get('outcome')}  (background: worst rho, red < 1 < green)", fontsize=10)

@@ -43,14 +43,15 @@ from typing import Any
 import numpy as np
 
 from . import footprint as fp
-from .maps import LocalMap, psi_to_yaw
+from . import tilt as tl
+from .heuristic import coarse_cost_to_go
+from .maps import LocalMap, MapSource, cost_field, psi_to_yaw
 from .vendor import add_paths
 
 add_paths()
 
 from ssp import lattice, vehicle  # noqa: E402
 from ssp.costfield import CostField  # noqa: E402
-from ssp.heuristic import cost_to_go  # noqa: E402
 from ssp.search import plan as ssp_plan  # noqa: E402
 from ssp.sim import prim_poses  # noqa: E402
 
@@ -174,16 +175,32 @@ def _first_gear_change(prefix: Path, found: Path) -> float:
 # ---- cost fields ------------------------------------------------------------------------------
 class LoopCostField(CostField):
     """ssp's cost field plus the footprint check, when footprint_on (the bins carry footprint
-    tables, footprint.attach). exempt: cells (bool, this field's grid) the check skips."""
+    tables, footprint.attach), and the tilt check, when tilt is set (tilt.Params; the bins carry
+    tilt tables, tilt.attach; zx, zy: the slope layers on this field's grid). exempt, tilt_exempt:
+    cells (bool, this field's grid) the footprint check and the tilt check skip."""
 
     footprint_on = False
     exempt = None
+    tilt = None
+    tilt_exempt = None
+    zx = zy = None
+
+    def set_tilt(self, params: "tl.Params", layers) -> None:
+        self.tilt, self.zx, self.zy = params, layers.zx, layers.zy
 
     def evaluate(self, i, j, b):
         valid, cost = super().evaluate(i, j, b)
+        if self.tilt is not None and valid.any():
+            valid, cost = tl.check(self, i, j, b.extra["tilt"], valid, cost)
         if self.footprint_on and valid.any():
             valid &= ~fp.lethal(self, i, j, b.extra["fp"], self.exempt)
         return valid, cost
+
+    def multiplier_lower_bound(self):
+        mult, lethal = super().multiplier_lower_bound()
+        if self.tilt is not None:
+            lethal = lethal | tl.static_blocked(self.zx, self.zy, self.mu, self.tilt.m_lethal)
+        return mult, lethal
 
 
 class CropCostField(LoopCostField):
@@ -195,13 +212,23 @@ class CropCostField(LoopCostField):
         self.oi, self.oj = lm.origin_col, lm.origin_row
         self.LG, self.LR = lm.rho_lg, lm.rho_lr
         self.rows, self.cols = lm.shape
-        if self.LG.size:
+        if lm.worst is not None:                     # views of the full map's layers
+            self.worst, self.best_ub = lm.worst, lm.best_ub
+        elif self.LG.size:
             self.worst = np.minimum(self.LG.min(0), self.LR.min(0))
             self.best_ub = np.minimum(self.LG.max(0), self.LR.max(0))
         else:
             self.worst = self.best_ub = np.zeros(lm.shape, np.float32)
         self.mu = lm.mu
-        self.a_lim = vehicle.lateral_accel_limit(self.vehicle, self.mu).astype(np.float32)
+        if full.tilt is not None:                    # views of the full map's slope layers
+            r0, c0 = lm.origin_row, lm.origin_col
+            self.zx = full.zx[r0:r0 + self.rows, c0:c0 + self.cols]
+            self.zy = full.zy[r0:r0 + self.rows, c0:c0 + self.cols]
+        if self.mu.size and self.mu.strides == (0, 0):     # one mu: a broadcast value, no array
+            self.a_lim = np.broadcast_to(vehicle.lateral_accel_limit(self.vehicle, self.mu[:1, :1])
+                                         .astype(np.float32), self.mu.shape)
+        else:
+            self.a_lim = vehicle.lateral_accel_limit(self.vehicle, self.mu).astype(np.float32)
 
     def evaluate(self, i, j, b):
         return super().evaluate(i - self.oi, j - self.oj, b)
@@ -229,6 +256,7 @@ class TickResult:
     expansions: int = 0
     rejected: int = 0
     start_exempt: int = 0               # lethal cells under the footprint at a search start, ignored
+    tilt_exempt: int = 0                # CG cells the tilt check ignored at a search start
     tracking_error_m: float = math.nan
     goal_distance_m: float = math.nan
     extra: dict = field(default_factory=dict)
@@ -240,7 +268,7 @@ class LoopPlanner:
                  v_min_kmh: float = 5.0, cusp_tolerance_m: float = 0.3, lookahead_m: float = 4.0,
                  reuse_same_start: bool = False, v_meas_tolerance: float = 0.1, commit_decel: float = 2.0,
                  commit_margin_m: float = 0.3, commit_max_m: float = 3.5,
-                 footprint: fp.Footprint | None = None):
+                 footprint: fp.Footprint | None = None, heuristic_cell_m: float = 1.0):
         if start_mode not in ("snapped", "committed"):
             raise ValueError(f"start_mode must be snapped or committed, not {start_mode!r}")
         self.cfg = cfg
@@ -257,12 +285,21 @@ class LoopPlanner:
                                                 # so the window stays inside the stub's crop
         self.motion, self.lattice_paths = lattice.load(cfg)     # built once, at v_target
         self.res = self.motion.res
-        self.full = LoopCostField(prmm, cfg["costfield"], friction, cfg["vehicle"])
+        self.full = cost_field(prmm, cfg, friction, LoopCostField)   # memory-mapped layers, no copy
+        self.source = MapSource(prmm, friction)                     # for crops sent as bounds only
+        self.heuristic_cell_m = heuristic_cell_m                     # block size of h_2D (heuristic.py)
         self.footprint = footprint                              # fp.Footprint or None
         self.footprint_entries = 0
         if footprint is not None:
             self.footprint_entries = fp.attach(self.motion, footprint, self.full.interp_params)
             self.full.footprint_on = True
+        self.tilt_entries = 0
+        if cfg.get("tilt", {}).get("enabled"):                   # tilt check (tilt.py)
+            self.tilt_layers = tl.load_tilt(cfg)
+            if self.tilt_layers.shape != tuple(prmm.shape):
+                raise ValueError(f"slope layers {self.tilt_layers.shape} do not match the PRMM {prmm.shape}")
+            self.full.set_tilt(tl.Params.from_cfg(cfg), self.tilt_layers)
+            self.tilt_entries = tl.attach(self.motion, self.full.tilt.veh)
         self.full.prepare(self.motion)
         self.speed = vehicle.speed_mps(cfg["vehicle"])          # speed the bins are prepared for
         self.v_target = self.speed
@@ -286,7 +323,7 @@ class LoopPlanner:
         if not self.full.in_bounds(gi, gj):
             raise ValueError(f"goal ({x}, {y}) is outside the PRMM")
         self.goal_m, self.goal_ij = (x, y), (gi, gj)
-        self.h2d = cost_to_go(self.full, self.goal_ij)
+        self.h2d = coarse_cost_to_go(self.full, self.goal_ij, self.heuristic_cell_m)
         self.trapped.clear()
         self.reset_plans()
         return time.perf_counter() - t0
@@ -309,6 +346,8 @@ class LoopPlanner:
         return int(round(x / self.res)), int(round(y / self.res)), int(diff.argmin())
 
     def set_local_map(self, lm: LocalMap) -> None:
+        if not lm.has_layers:                        # bounds only: the cells of the shared memory map
+            lm = self.source.fill(lm)
         self.crop = CropCostField(self.full, lm)
 
     def _set_speed(self, v: float) -> None:
@@ -335,13 +374,40 @@ class LoopPlanner:
         mask[r[bad], c[bad]] = True
         return mask, int(bad.sum())
 
+    def _tilt_exempt(self, start):
+        """If the tilt margin at rest at the start pose is below the lethal margin, the CG cells
+        within tilt.start_exempt_m of its CG, as a mask of the crop (else None), and their number."""
+        P = self.crop.tilt
+        if P is None:
+            return None, 0
+        i, j, k = start
+        th = self.motion.angles[k]
+        ci, cj = i + P.veh.a2 / self.res * math.cos(th), j + P.veh.a2 / self.res * math.sin(th)
+        r0, c0 = int(round(cj)) - self.crop.oj, int(round(ci)) - self.crop.oi
+        if not (0 <= r0 < self.crop.rows and 0 <= c0 < self.crop.cols):
+            return None, 0
+        m = tl.margin(float(self.crop.zx[r0, c0]), float(self.crop.zy[r0, c0]), float(self.crop.mu[r0, c0]),
+                      math.cos(th), math.sin(th), 0.0, P.veh)
+        if m >= P.m_lethal:
+            return None, 0
+        n = int(math.ceil(P.start_exempt_m / self.res))
+        rr, cc = np.mgrid[-n:n + 1, -n:n + 1]
+        disk = rr * rr + cc * cc <= n * n
+        r, c = rr[disk] + r0, cc[disk] + c0
+        ok = (r >= 0) & (r < self.crop.rows) & (c >= 0) & (c < self.crop.cols)
+        mask = np.zeros((self.crop.rows, self.crop.cols), bool)
+        mask[r[ok], c[ok]] = True
+        return mask, int(ok.sum())
+
     def _search(self, start, v_check):
         self._set_speed(v_check)
         self.crop.exempt, n_exempt = self._start_exempt(start)
+        self.crop.tilt_exempt, n_tilt = self._tilt_exempt(start)
         trapped, trapped_fwd = self.trapped.setdefault(round(v_check, 3), (set(), set()))
         r = ssp_plan(self.motion, self.crop, self.h2d, start, self.goal_ij, self.pc, trace=False,
                      trapped=trapped, trapped_fwd=trapped_fwd, escape_cf=self.full)
-        self.crop.exempt = None
+        self.crop.exempt = self.crop.tilt_exempt = None
+        r.stats["tilt_exempt"] = n_tilt
         return r, n_exempt
 
     def _advance(self, path: Path, seg: int, x: float, y: float):
@@ -386,6 +452,7 @@ class LoopPlanner:
             tot["expansions"] += r.stats["expansions"]
             tot["rejected"] += r.stats["rejected"]
             tot["start_exempt"] = max(tot["start_exempt"], n_exempt)
+            tot["tilt_exempt"] = max(tot["tilt_exempt"], r.stats.get("tilt_exempt", 0))
             status = r.status
             if r.status in ("goal", "frontier") and r.prims:
                 found = Path.from_plan(self.motion, r.nodes, r.prims, r.reverse)
@@ -444,7 +511,7 @@ class LoopPlanner:
         v_floor = 0.0 if v_meas <= self.v_target + self.v_tol else math.ceil(v_meas * 20.0) / 20.0
         reach = v_meas * v_meas / (2.0 * self.commit_decel) + self.commit_margin
         t0 = time.perf_counter()
-        tot = {"searches": 0, "expansions": 0, "rejected": 0, "start_exempt": 0}
+        tot = {"searches": 0, "expansions": 0, "rejected": 0, "start_exempt": 0, "tilt_exempt": 0}
         while True:
             if mode == "committed":
                 prefix = rest.until_prim_end(p)

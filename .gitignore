@@ -9,3 +9,16 @@ config/paths.toml
 .mypy_cache/
 .pytest_cache/
 *.zip
+/cache/
+/worlds_vis/
+# Large outputs that stay on the computer that made them (2026-11-19, docs/data.md "Files in git")
+/maps/*/prmm/
+/maps/*/terrain/
+results/recordings/*/frames/
+results/recordings/*/frames_overlay/
+results/recordings/*/*.mp4
+!results/recordings/side_by_side/*.mp4
+results/sweeps/*/runs/*/run.npz
+results/sweeps/*/runs/*/run.png
+results/runs/desktop_*/bag/
+results/runs/desktop_*/gzlog/

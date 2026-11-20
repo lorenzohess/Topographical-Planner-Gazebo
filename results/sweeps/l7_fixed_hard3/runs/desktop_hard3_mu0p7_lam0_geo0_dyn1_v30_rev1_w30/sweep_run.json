@@ -1,0 +1,30 @@
+{
+ "name": "desktop_hard3_mu0p7_lam0_geo0_dyn1_v30_rev1_w30",
+ "scenario": "level7_full_hard3",
+ "route": "hard3",
+ "params": {
+  "rocks": true,
+  "planner.max_expansions": 5000,
+  "mu": 0.7,
+  "costfield.risk_lambda": 0.0,
+  "costfield.geometric_check": false,
+  "costfield.dynamic_check": true,
+  "vehicle.speed_kmh": 30,
+  "planner.allow_reverse": true,
+  "window_m": 30,
+  "max_sim_time_s": 119
+ },
+ "keys": [
+  "mu",
+  "costfield.risk_lambda",
+  "costfield.geometric_check",
+  "costfield.dynamic_check",
+  "vehicle.speed_kmh",
+  "planner.allow_reverse",
+  "window_m"
+ ],
+ "wall_s": 89.3,
+ "attempt": 1,
+ "wall_limit_s": 537,
+ "code": "ba189e79fd"
+}

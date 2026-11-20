@@ -1,0 +1,21 @@
+{
+ "name": "desktop_hard3_mu0p7_w60_lam0",
+ "scenario": "level7_full_hard3",
+ "route": "hard3",
+ "params": {
+  "rocks": true,
+  "planner.max_expansions": 5000,
+  "mu": 0.7,
+  "window_m": 60,
+  "costfield.risk_lambda": 0.0,
+  "max_sim_time_s": 149
+ },
+ "keys": [
+  "mu",
+  "window_m",
+  "costfield.risk_lambda"
+ ],
+ "wall_s": 170.1,
+ "attempt": 1,
+ "wall_limit_s": 627
+}

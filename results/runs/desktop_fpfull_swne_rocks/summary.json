@@ -1,0 +1,44 @@
+{
+  "outcome": "stuck",
+  "scenario": "terrain_0100_sw_ne",
+  "mu": 0.7,
+  "rocks": true,
+  "t_goal": null,
+  "ticks": 600,
+  "stops": [
+    {
+      "kind": "stuck",
+      "t": 31.95,
+      "x": 24.542,
+      "y": 44.776,
+      "psi_deg": 43.6,
+      "rho_at_heading": 3.39,
+      "rho_worst": 0.713,
+      "heightmap_file": "heightmap.npy",
+      "heightmap_origin_rc": [
+        418,
+        215
+      ],
+      "height_range_m": [
+        0.074,
+        0.732
+      ],
+      "file": "stop_0.npz"
+    }
+  ],
+  "vehicle": "gazebo",
+  "vehicle_model": "box",
+  "world": "terrain_0100_mu07",
+  "window_m": 20.0,
+  "start_mode": "committed",
+  "rho_point": "leading",
+  "prmm_heading": "cw_from_y",
+  "crop_margin_m": 10.0,
+  "footprint": "full",
+  "footprint_margin_m": 0.1,
+  "wheel_slip": "true",
+  "slip_scale": 1.0,
+  "steer_p_gain": 10.0,
+  "step_mode": "lockstep",
+  "plan_time_cap_s": 0.0
+}

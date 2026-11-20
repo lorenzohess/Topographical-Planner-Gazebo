@@ -1,7 +1,7 @@
 """Kinematic bicycle stand-in for Gazebo + bridge + stepper: same topics, same lock-step.
 
     pub /clock, /vehicle/state (nav_msgs/Odometry of the rear-axle centre, frame map)
-    sub /cmd_vel (Twist: linear.x = v, angular.z = v kappa), /controller/ack, /loop/done
+    sub /cmd_vel (TwistStamped: linear.x = v, angular.z = v kappa), /controller/ack, /loop/done
 
 Each tick: publish the state at t, wait for /controller/ack stamped t, integrate tick_s with the
 latest command in substeps of substep_s, repeat. The model follows Gazebo's AckermannSteering
@@ -20,7 +20,7 @@ import threading
 import time
 
 import rclpy
-from geometry_msgs.msg import Twist
+from geometry_msgs.msg import Twist, TwistStamped
 from nav_msgs.msg import Odometry
 from rclpy.executors import MultiThreadedExecutor
 from rclpy.node import Node
@@ -54,13 +54,13 @@ class BicycleSim(Node):
         self.done = False
         self.pub_state = self.create_publisher(Odometry, '/vehicle/state', LATCHED)
         self.pub_clock = self.create_publisher(Clock, '/clock', 10)
-        self.create_subscription(Twist, '/cmd_vel', self.on_cmd, RELIABLE)
+        self.create_subscription(TwistStamped, '/cmd_vel', self.on_cmd, RELIABLE)
         self.create_subscription(Header, '/controller/ack', self.on_ack, RELIABLE)
         self.create_subscription(String, '/loop/done', self.on_done, 10)
 
-    def on_cmd(self, m: Twist):
+    def on_cmd(self, m: TwistStamped):
         with self.cv:
-            self.cmd = m
+            self.cmd = m.twist
 
     def on_ack(self, h: Header):
         with self.cv:

@@ -1,0 +1,18 @@
+name = "level7_full_rstilt_mu0p3_5"
+description = "route_search --kind tilt --mu 0.3 --seed 0: candidate 5; coarse routes 257.7 m (A) and 215.7 m (B)"
+
+[map]
+kind = "prmm"
+dataset = "level7_full"   # set costfield.prmm_heading = "ccw_from_x" (the loop's default)
+
+[start]
+x_m = 672.500
+y_m = 846.500
+psi_deg = 225.000   # compass; yaw -135.000 deg ccw from +x
+
+[goal]
+x_m = 746.500
+y_m = 694.500
+
+[friction]
+default_mu = 0.3

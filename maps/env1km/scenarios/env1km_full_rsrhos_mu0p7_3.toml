@@ -1,0 +1,18 @@
+name = "env1km_full_rsrhos_mu0p7_3"
+description = "route_search --kind rho --mu 0.7 --seed 0: candidate 3; coarse routes 233.8 m (A) and 219.3 m (B)"
+
+[map]
+kind = "prmm"
+dataset = "env1km_full"   # set costfield.prmm_heading = "ccw_from_x" (the loop's default)
+
+[start]
+x_m = 375.500
+y_m = 134.500
+psi_deg = 315.000   # compass; yaw 135.000 deg ccw from +x
+
+[goal]
+x_m = 287.500
+y_m = 278.500
+
+[friction]
+default_mu = 0.7

@@ -1,0 +1,16 @@
+{
+  "outcome": "goal",
+  "scenario": "terrain_0100_sw_ne",
+  "mu": 0.7,
+  "rocks": true,
+  "t_goal": 35.45,
+  "ticks": 680,
+  "stops": [],
+  "prmm_heading": "ccw_from_x",
+  "rho_point": "leading",
+  "crop_margin_m": 10.0,
+  "window_m": 20.0,
+  "start_mode": "committed",
+  "footprint": "underbody",
+  "footprint_margin_m": 0.1
+}

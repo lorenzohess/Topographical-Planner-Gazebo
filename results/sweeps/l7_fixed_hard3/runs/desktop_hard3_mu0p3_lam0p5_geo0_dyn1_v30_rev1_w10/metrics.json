@@ -1,0 +1,88 @@
+{
+  "run": "desktop_hard3_mu0p3_lam0p5_geo0_dyn1_v30_rev1_w10",
+  "outcome": "no_progress",
+  "scenario": "level7_full_hard3",
+  "mu": 0.3,
+  "rocks": true,
+  "vehicle": "gazebo",
+  "start_mode": "committed",
+  "window_m": 10.0,
+  "rho_point": "leading",
+  "crop_margin_m": 10.0,
+  "prmm_heading": "ccw_from_x",
+  "speed_kmh": 30,
+  "risk_lambda": 0.5,
+  "geometric_check": false,
+  "dynamic_check": true,
+  "allow_reverse": true,
+  "max_expansions": 5000,
+  "ssp_overrides": {
+    "planner.max_expansions": 5000,
+    "costfield.risk_lambda": 0.5,
+    "costfield.geometric_check": false,
+    "costfield.dynamic_check": true,
+    "vehicle.speed_kmh": 30,
+    "planner.allow_reverse": true
+  },
+  "driven_m": 83.52,
+  "reverse_m": 39.06,
+  "gear_changes": 11,
+  "tracking_error_max_m": 0.096,
+  "tracking_error_rms_m": 0.017,
+  "cross_track_max_m": 0.011,
+  "min_rho_heading": 3.39,
+  "min_rho_at": [
+    645.0,
+    498.4
+  ],
+  "length_rho_lt_1_m": 0.0,
+  "length_rho_lt_tau_safe_m": 0.0,
+  "min_rho_worst": 3.39,
+  "min_rho_lead": 3.39,
+  "min_rho_lead_at": [
+    645.01,
+    497.73
+  ],
+  "length_rho_lead_lt_1_m": 0.0,
+  "risk_exposure_m": 0.0,
+  "slide_roll_m": 0.0,
+  "a_lat_limit_mps2": 2.94,
+  "dead_end_rejections": 0,
+  "peak_lat_accel_mps2": 0.06,
+  "p99_lat_accel_mps2": 0.05,
+  "max_speed_mps": 4.54,
+  "max_v_plan_mps": 8.33,
+  "max_over_cap_mps": 0.0,
+  "replans": 3,
+  "searches": 3,
+  "plan_time_mean_s": 0.0345,
+  "plan_time_p95_s": 0.0858,
+  "plan_time_max_s": 0.0946,
+  "no_plan_ticks": 0,
+  "lowered_target_ticks": 0,
+  "sim_time_to_goal_s": null,
+  "sim_time_s": 42.6,
+  "time_to_goal_s": null,
+  "final_goal_distance_m": 160.03,
+  "stops": [
+    {
+      "kind": "no_progress",
+      "t": 44.6,
+      "x": 645.008,
+      "y": 497.309,
+      "psi_deg": 179.8,
+      "rho_at_heading": 3.39,
+      "rho_worst": 3.39,
+      "heightmap_file": "/home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/maps/level7/terrain/level7_full/heightmap.npy",
+      "heightmap_origin_rc": [
+        4943,
+        6420
+      ],
+      "height_range_m": [
+        -71.979,
+        -71.832
+      ],
+      "file": "stop_0.npz"
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+[INFO] [launch]: All log files can be found below /home/lh/.ros/log/2026-11-18-17-28-33-646735-faith-3953886
+[INFO] [launch]: Default logging verbosity is set to INFO
+[vehicle_world] world terrain_0100_norocks_mu07 (/home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/worlds/terrain_0100_norocks_mu07/terrain_0100_norocks_mu07_loop_rtf1.sdf); mrzr_d4 (box) at (9.60, 5.00, 0.394), yaw 45.0 deg; xacro {'wheel_slip': 'true', 'slip_scale': '1.0', 'wheel_mu': '1.0', 'gt_odom_rate': '100', 'steer_p_gain': '10.0', 'gt_odom': 'true'}
+[INFO] [gz-1]: process started with pid [3953908]
+[INFO] [create-2]: process started with pid [3953909]
+[INFO] [parameter_bridge-3]: process started with pid [3953910]
+[INFO] [parameter_bridge-4]: process started with pid [3953911]
+[INFO] [gz_stepper-5]: process started with pid [3953912]
+[INFO] [perception_stub-6]: process started with pid [3953913]
+[INFO] [planner-7]: process started with pid [3953914]
+[INFO] [controller-8]: process started with pid [3953915]
+[INFO] [run_monitor-9]: process started with pid [3953916]
+[parameter_bridge-4] [INFO] [1795040914.007818333] [cmd_echo_bridge]: Creating GZ->ROS Bridge: [/cmd_vel (gz.msgs.Twist) -> /cmd_vel (geometry_msgs/msg/TwistStamped)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1795040914.103675624] [loop_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1795040914.105263925] [loop_bridge]: Creating GZ->ROS Bridge: [/ground_truth/odom (gz.msgs.Odometry) -> /ground_truth/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1795040914.108877200] [loop_bridge]: Creating ROS->GZ Bridge: [/cmd_vel (geometry_msgs/msg/TwistStamped) -> /cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1795040914.111363945] [loop_bridge]: Creating ROS->GZ service bridge [/world/terrain_0100_norocks_mu07/control (ros_gz_interfaces/srv/ControlWorld -> /)]
+[create-2] [INFO] [1795040914.577408187] [ros_gz_sim]: Entity creation successful.
+[INFO] [create-2]: process has finished cleanly [pid 3953909]
+[controller-8] [INFO] [1795040914.802172974] [controller]: TrackerParams(wheelbase_m=2.04178, max_steer_deg=20.0, lookahead_min_m=1.5, lookahead_gain_s=0.25, lookahead_max_m=6.0, v_rev_max=2.0, a_brake=2.0, stop_tol_m=0.1, cusp_speed=0.25, a_lat_max=2.5, preview_m=15.0, steer_feedback=0.0, kappa_filter_s=0.1, kp=0.5, ki=0.4, i_max=2.0)
+[perception_stub-6] [INFO] [1795040914.819695450] [perception_stub]: terrain_0100_sw_ne, mu 0.7: crop half-size 20.0 m
+[gz_stepper-5] [INFO] [1795040915.103650046] [gz_stepper]: waiting for /world/terrain_0100_norocks_mu07/control
+[gz-1] [1;36mDbg[0m ODE Heightfield AABB: min = {-51.15, -51.15, -0.05} max = {51.15, 51.15, 0.7}
+[gz_stepper-5] [INFO] [1795040921.082909278] [gz_stepper]: settled at t = 2.000 s; mode realtime, 50 steps per tick
+[planner-7] [INFO] [1795040924.719022347] [planner]: terrain_0100_sw_ne, mu 0.7, window 20.0 m, start committed, footprint underbody of the box vehicle, x -0.10..2.14 m, y +-0.57 m (margin 0.1 m), 581640 cells traced; outline on the map, PRMM heading cw_from_y, search time cap 2 s from the second tick; lattice ['lattice_e985823c93f3.json']; goal (92.4, 88.1), heuristic 0.57 s
+[parameter_bridge-3] [INFO] [1795040929.391389091] [loop_bridge]: Passing message from ROS geometry_msgs/msg/TwistStamped to Gazebo gz.msgs.Twist (showing msg only once per type)
+[gz_stepper-5] [INFO] [1795040929.401531964] [gz_stepper]: Gazebo runs from t = 2.000 s; a state each 50 ms
+[gz_stepper-5] [INFO] [1795040934.884156569] [gz_stepper]: t = 7.00 s, 100 ticks, real-time factor 0.91; command delay 513 ms mean, 220 median, 1500 max of sim time (13 commands)
+[planner-7] [WARN] [1795040935.712025257] [planner]: t = 7.15 s: footprint at the search start (84, 78, 4) covers 92 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040935.722878304] [planner]: t = 7.50 s: footprint at the search start (83, 89, 4) covers 212 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040935.724447951] [planner]: t = 7.50 s: no_path from (83, 89, 4) at (8.30, 8.94)
+[planner-7] [WARN] [1795040935.737750933] [planner]: t = 7.55 s: footprint at the search start (83, 91, 4) covers 231 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040935.739013816] [planner]: t = 7.55 s: no_path from (83, 91, 4) at (8.28, 9.07)
+[planner-7] [WARN] [1795040935.750939054] [planner]: t = 7.60 s: footprint at the search start (83, 92, 4) covers 233 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040935.752381275] [planner]: t = 7.60 s: no_path from (83, 92, 4) at (8.26, 9.18)
+[planner-7] [WARN] [1795040935.764276893] [planner]: t = 7.65 s: footprint at the search start (82, 93, 4) covers 234 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040935.765552180] [planner]: t = 7.65 s: no_path from (82, 93, 4) at (8.24, 9.29)
+[planner-7] [WARN] [1795040935.777350205] [planner]: t = 7.70 s: footprint at the search start (82, 94, 4) covers 238 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040935.778679344] [planner]: t = 7.70 s: no_path from (82, 94, 4) at (8.22, 9.40)
+[planner-7] [WARN] [1795040935.792284673] [planner]: t = 7.75 s: footprint at the search start (82, 95, 4) covers 236 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040935.793752251] [planner]: t = 7.75 s: no_path from (82, 95, 4) at (8.21, 9.49)
+[planner-7] [WARN] [1795040935.810270204] [planner]: t = 7.80 s: footprint at the search start (82, 96, 4) covers 234 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040935.810872232] [planner]: t = 7.80 s: no_path from (82, 96, 4) at (8.19, 9.58)
+[planner-7] [WARN] [1795040935.859826869] [planner]: t = 7.85 s: footprint at the search start (82, 97, 5) covers 223 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040935.860437049] [planner]: t = 7.85 s: no_path from (82, 97, 5) at (8.17, 9.66)
+[planner-7] [WARN] [1795040935.921164483] [planner]: t = 7.90 s: footprint at the search start (82, 97, 5) covers 223 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040935.922043495] [planner]: t = 7.90 s: no_path from (82, 97, 5) at (8.15, 9.74)
+[planner-7] [WARN] [1795040935.992062857] [planner]: t = 7.95 s: footprint at the search start (81, 98, 5) covers 211 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040935.992672138] [planner]: t = 7.95 s: no_path from (81, 98, 5) at (8.13, 9.81)
+[planner-7] [WARN] [1795040936.034907018] [planner]: t = 8.00 s: footprint at the search start (81, 99, 5) covers 205 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040936.037678794] [planner]: t = 8.00 s: no_path from (81, 99, 5) at (8.12, 9.87)
+[planner-7] [WARN] [1795040936.097933608] [planner]: t = 8.05 s: footprint at the search start (81, 99, 5) covers 205 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040936.098555041] [planner]: t = 8.05 s: no_path from (81, 99, 5) at (8.10, 9.93)
+[planner-7] [WARN] [1795040936.170571118] [planner]: t = 8.10 s: footprint at the search start (81, 100, 5) covers 200 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040936.171894871] [planner]: t = 8.10 s: no_path from (81, 100, 5) at (8.09, 9.98)
+[planner-7] [WARN] [1795040936.213583960] [planner]: t = 8.15 s: footprint at the search start (81, 100, 5) covers 200 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040936.214738672] [planner]: t = 8.15 s: no_path from (81, 100, 5) at (8.08, 10.01)
+[planner-7] [WARN] [1795040936.292030440] [planner]: t = 8.20 s: footprint at the search start (81, 100, 5) covers 200 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040936.295559949] [planner]: t = 8.20 s: no_path from (81, 100, 5) at (8.07, 10.05)
+[planner-7] [WARN] [1795040936.312139260] [planner]: t = 8.25 s: footprint at the search start (81, 101, 5) covers 197 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040936.312714511] [planner]: t = 8.25 s: no_path from (81, 101, 5) at (8.07, 10.07)
+[planner-7] [WARN] [1795040936.368687482] [planner]: t = 8.30 s: footprint at the search start (81, 101, 5) covers 197 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040936.369287521] [planner]: t = 8.30 s: no_path from (81, 101, 5) at (8.06, 10.08)
+[planner-7] [WARN] [1795040936.423097456] [planner]: t = 8.35 s: footprint at the search start (81, 101, 5) covers 197 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040936.423706526] [planner]: t = 8.35 s: no_path from (81, 101, 5) at (8.06, 10.09)
+[planner-7] [WARN] [1795040936.486912205] [planner]: t = 8.40 s: footprint at the search start (81, 101, 5) covers 197 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040936.487518235] [planner]: t = 8.40 s: no_path from (81, 101, 5) at (8.06, 10.09)
+[planner-7] [WARN] [1795040936.532911252] [planner]: t = 8.45 s: footprint at the search start (81, 101, 5) covers 197 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040936.533520360] [planner]: t = 8.45 s: no_path from (81, 101, 5) at (8.07, 10.08)
+[planner-7] [WARN] [1795040936.576781585] [planner]: t = 8.50 s: footprint at the search start (81, 101, 5) covers 197 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040936.577427060] [planner]: t = 8.50 s: no_path from (81, 101, 5) at (8.07, 10.06)
+[planner-7] [WARN] [1795040936.631634306] [planner]: t = 8.55 s: footprint at the search start (81, 100, 5) covers 200 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040936.632391250] [planner]: t = 8.55 s: no_path from (81, 100, 5) at (8.08, 10.04)
+[planner-7] [WARN] [1795040936.668025703] [planner]: t = 8.60 s: footprint at the search start (81, 100, 5) covers 200 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040936.668627093] [planner]: t = 8.60 s: no_path from (81, 100, 5) at (8.09, 10.01)
+[planner-7] [WARN] [1795040936.732120491] [planner]: t = 8.65 s: footprint at the search start (81, 100, 5) covers 200 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040936.732743159] [planner]: t = 8.65 s: no_path from (81, 100, 5) at (8.09, 9.98)
+[planner-7] [WARN] [1795040936.793243614] [planner]: t = 8.70 s: footprint at the search start (81, 99, 5) covers 205 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040936.793837506] [planner]: t = 8.70 s: no_path from (81, 99, 5) at (8.10, 9.93)
+[planner-7] [WARN] [1795040936.834520348] [planner]: t = 8.75 s: footprint at the search start (81, 99, 5) covers 205 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040936.835128241] [planner]: t = 8.75 s: no_path from (81, 99, 5) at (8.12, 9.88)
+[planner-7] [WARN] [1795040936.894228831] [planner]: t = 8.80 s: footprint at the search start (81, 98, 5) covers 211 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040936.894857770] [planner]: t = 8.80 s: no_path from (81, 98, 5) at (8.13, 9.82)
+[planner-7] [WARN] [1795040936.933743001] [planner]: t = 8.85 s: footprint at the search start (81, 98, 5) covers 211 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040936.934379375] [planner]: t = 8.85 s: no_path from (81, 98, 5) at (8.14, 9.76)
+[planner-7] [WARN] [1795040936.996446641] [planner]: t = 8.90 s: footprint at the search start (82, 97, 5) covers 223 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040936.997070455] [planner]: t = 8.90 s: no_path from (82, 97, 5) at (8.16, 9.69)
+[planner-7] [WARN] [1795040937.045741557] [planner]: t = 8.95 s: footprint at the search start (82, 96, 4) covers 234 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040937.046709429] [planner]: t = 8.95 s: no_path from (82, 96, 4) at (8.17, 9.62)
+[planner-7] [WARN] [1795040937.080415967] [planner]: t = 9.00 s: footprint at the search start (82, 96, 4) covers 234 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040937.081328498] [planner]: t = 9.00 s: no_path from (82, 96, 4) at (8.19, 9.55)
+[planner-7] [WARN] [1795040937.144347520] [planner]: t = 9.05 s: footprint at the search start (82, 95, 4) covers 236 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040937.144975781] [planner]: t = 9.05 s: no_path from (82, 95, 4) at (8.20, 9.48)
+[planner-7] [WARN] [1795040937.191745024] [planner]: t = 9.10 s: footprint at the search start (82, 94, 4) covers 238 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040937.192389352] [planner]: t = 9.10 s: no_path from (82, 94, 4) at (8.22, 9.41)
+[planner-7] [WARN] [1795040937.235599147] [planner]: t = 9.15 s: footprint at the search start (82, 93, 4) covers 234 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040937.236212328] [planner]: t = 9.15 s: no_path from (82, 93, 4) at (8.23, 9.35)
+[planner-7] [WARN] [1795040937.286501481] [planner]: t = 9.20 s: footprint at the search start (82, 93, 4) covers 234 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040937.288128243] [planner]: t = 9.20 s: no_path from (82, 93, 4) at (8.24, 9.28)
+[planner-7] [WARN] [1795040937.346907778] [planner]: t = 9.25 s: footprint at the search start (83, 92, 4) covers 233 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040937.348010247] [planner]: t = 9.25 s: no_path from (83, 92, 4) at (8.25, 9.21)
+[planner-7] [WARN] [1795040937.407996921] [planner]: t = 9.30 s: footprint at the search start (83, 91, 4) covers 231 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040937.408635092] [planner]: t = 9.30 s: no_path from (83, 91, 4) at (8.26, 9.14)
+[planner-7] [WARN] [1795040937.450365041] [planner]: t = 9.35 s: footprint at the search start (83, 91, 4) covers 231 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040937.453306305] [planner]: t = 9.35 s: no_path from (83, 91, 4) at (8.28, 9.07)
+[planner-7] [WARN] [1795040937.504665732] [planner]: t = 9.40 s: footprint at the search start (83, 90, 4) covers 223 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040937.505330041] [planner]: t = 9.40 s: no_path from (83, 90, 4) at (8.29, 9.01)
+[planner-7] [WARN] [1795040937.559008518] [planner]: t = 9.45 s: footprint at the search start (83, 89, 4) covers 212 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040937.559639397] [planner]: t = 9.45 s: no_path from (83, 89, 4) at (8.30, 8.94)
+[planner-7] [WARN] [1795040937.603787744] [planner]: t = 9.50 s: footprint at the search start (83, 89, 4) covers 212 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040937.604422017] [planner]: t = 9.50 s: no_path from (83, 89, 4) at (8.31, 8.87)
+[planner-7] [WARN] [1795040937.883980561] [planner]: t = 9.55 s: footprint at the search start (83, 88, 4) covers 205 lethal cells; ignored in this search
+[planner-7] [WARN] [1795040938.127468365] [planner]: t = 9.60 s: footprint at the search start (83, 69, 4) covers 12 lethal cells; ignored in this search
+[gz_stepper-5] [INFO] [1795040940.253326626] [gz_stepper]: t = 12.00 s, 200 ticks, real-time factor 0.92; command delay 122 ms mean, 30 median, 1500 max of sim time (104 commands)
+[gz_stepper-5] [INFO] [1795040945.545825913] [gz_stepper]: t = 17.00 s, 300 ticks, real-time factor 0.93; command delay 76 ms mean, 30 median, 1500 max of sim time (204 commands)
+[run_monitor-9] [INFO] [1795040948.893198215] [run_monitor]: run finished: timeout after 265 ticks -> /home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/results/runs/desktop_rt_short3
+[gz_stepper-5] [INFO] [1795040948.894645361] [gz_stepper]: loop done: timeout
+[gz_stepper-5] [INFO] [1795040948.897417269] [gz_stepper]: loop done: timeout
+[gz_stepper-5] [INFO] [1795040948.899342496] [gz_stepper]: stepper stops at t = 20.150 s after 362 ticks; command delay 70 ms mean, 30 median, 1500 max of sim time (266 commands)
+[INFO] [run_monitor-9]: process has finished cleanly [pid 3953916]
+[INFO] [controller-8]: sending signal 'SIGINT' to process[controller-8]
+[INFO] [planner-7]: sending signal 'SIGINT' to process[planner-7]
+[INFO] [perception_stub-6]: sending signal 'SIGINT' to process[perception_stub-6]
+[INFO] [gz_stepper-5]: sending signal 'SIGINT' to process[gz_stepper-5]
+[INFO] [parameter_bridge-4]: sending signal 'SIGINT' to process[parameter_bridge-4]
+[INFO] [parameter_bridge-3]: sending signal 'SIGINT' to process[parameter_bridge-3]
+[INFO] [gz-1]: sending signal 'SIGINT' to process[gz-1]
+[parameter_bridge-4] [INFO] [1795040948.933442475] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-3] [INFO] [1795040948.935994722] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [gz_stepper-5]: process has died [pid 3953912, exit code -2, cmd '/home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/install/lattice_loop_gz/lib/lattice_loop_gz/gz_stepper --ros-args -r __node:=gz_stepper --params-file /tmp/launch_params_mgrtow0_'].
+[INFO] [gz-1]: process has finished cleanly [pid 3953908]
+[INFO] [launch]: process[gz-1] was required: shutting down launched system
+[INFO] [parameter_bridge-4]: process has finished cleanly [pid 3953911]
+[INFO] [parameter_bridge-3]: process has finished cleanly [pid 3953910]
+[INFO] [perception_stub-6]: process has finished cleanly [pid 3953913]
+[INFO] [planner-7]: process has finished cleanly [pid 3953914]
+[INFO] [controller-8]: process has finished cleanly [pid 3953915]
+wall time 36 s

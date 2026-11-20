@@ -1,0 +1,409 @@
+{
+ "frame": "world (ROS metres), yaw in rad counterclockwise from +x",
+ "origin_ros": [
+  0.0,
+  -969.0
+ ],
+ "routes": [
+  {
+   "id": "hard1",
+   "start": [
+    665.0,
+    -395.0,
+    -0.9031307382015419
+   ],
+   "goal": [
+    495.0,
+    -665.0
+   ],
+   "global_length_m": 420.8,
+   "tight_m": 71.5,
+   "blocked_m": 32.0,
+   "min_clear_m": 0.0
+  },
+  {
+   "id": "hard2",
+   "start": [
+    565.0,
+    -775.0,
+    0.7853981633974483
+   ],
+   "goal": [
+    685.0,
+    -395.0
+   ],
+   "global_length_m": 418.5,
+   "tight_m": 68.5,
+   "blocked_m": 32.5,
+   "min_clear_m": 0.0
+  },
+  {
+   "id": "hard3",
+   "start": [
+    645.0,
+    -465.0,
+    -1.5707963267948966
+   ],
+   "goal": [
+    515.0,
+    -565.0
+   ],
+   "global_length_m": 403.1,
+   "tight_m": 66.0,
+   "blocked_m": 22.5,
+   "min_clear_m": 0.0
+  },
+  {
+   "id": "hard4",
+   "start": [
+    665.0,
+    -595.0,
+    1.5707963267948966
+   ],
+   "goal": [
+    665.0,
+    -215.0
+   ],
+   "global_length_m": 415.5,
+   "tight_m": 66.0,
+   "blocked_m": 26.0,
+   "min_clear_m": 0.0
+  },
+  {
+   "id": "hard5",
+   "start": [
+    655.0,
+    -195.0,
+    -0.7853981633974483
+   ],
+   "goal": [
+    655.0,
+    -485.0
+   ],
+   "global_length_m": 328.5,
+   "tight_m": 65.0,
+   "blocked_m": 19.0,
+   "min_clear_m": 0.0
+  },
+  {
+   "id": "rand1",
+   "start": [
+    455.0,
+    -545.0,
+    -0.6676655885933547
+   ],
+   "goal": [
+    585.0,
+    -775.0
+   ],
+   "global_length_m": 293.1,
+   "tight_m": 31.5,
+   "blocked_m": 9.5,
+   "min_clear_m": 0.0
+  },
+  {
+   "id": "rand2",
+   "start": [
+    755.0,
+    -305.0,
+    -2.4739270649964387
+   ],
+   "goal": [
+    615.0,
+    -605.0
+   ],
+   "global_length_m": 358.5,
+   "tight_m": 30.0,
+   "blocked_m": 14.0,
+   "min_clear_m": 0.0
+  },
+  {
+   "id": "rand3",
+   "start": [
+    655.0,
+    -485.0,
+    0.7853981633974483
+   ],
+   "goal": [
+    665.0,
+    -155.0
+   ],
+   "global_length_m": 367.9,
+   "tight_m": 29.0,
+   "blocked_m": 8.5,
+   "min_clear_m": 0.0
+  },
+  {
+   "id": "rand4",
+   "start": [
+    665.0,
+    -615.0,
+    1.5707963267948966
+   ],
+   "goal": [
+    725.0,
+    -295.0
+   ],
+   "global_length_m": 341.3,
+   "tight_m": 51.0,
+   "blocked_m": 22.0,
+   "min_clear_m": 0.0
+  },
+  {
+   "id": "rand5",
+   "start": [
+    725.0,
+    -385.0,
+    -2.356194490192345
+   ],
+   "goal": [
+    555.0,
+    -535.0
+   ],
+   "global_length_m": 234.4,
+   "tight_m": 27.5,
+   "blocked_m": 10.5,
+   "min_clear_m": 0.0
+  },
+  {
+   "id": "rand6",
+   "start": [
+    785.0,
+    -445.0,
+    -2.356194490192345
+   ],
+   "goal": [
+    645.0,
+    -665.0
+   ],
+   "global_length_m": 326.6,
+   "tight_m": 17.0,
+   "blocked_m": 4.5,
+   "min_clear_m": 0.0
+  },
+  {
+   "id": "rand7",
+   "start": [
+    625.0,
+    -485.0,
+    -1.5707963267948966
+   ],
+   "goal": [
+    465.0,
+    -555.0
+   ],
+   "global_length_m": 439.7,
+   "tight_m": 54.0,
+   "blocked_m": 21.0,
+   "min_clear_m": 0.0
+  },
+  {
+   "id": "rand8",
+   "start": [
+    695.0,
+    -215.0,
+    -1.965587446494658
+   ],
+   "goal": [
+    705.0,
+    -365.0
+   ],
+   "global_length_m": 164.5,
+   "tight_m": 17.5,
+   "blocked_m": 0.0,
+   "min_clear_m": 1.49
+  },
+  {
+   "id": "rand9",
+   "start": [
+    655.0,
+    -435.0,
+    -0.9031307382015419
+   ],
+   "goal": [
+    725.0,
+    -645.0
+   ],
+   "global_length_m": 233.7,
+   "tight_m": 19.5,
+   "blocked_m": 7.5,
+   "min_clear_m": 0.0
+  },
+  {
+   "id": "rand10",
+   "start": [
+    655.0,
+    -255.0,
+    -0.3089307439237416
+   ],
+   "goal": [
+    695.0,
+    -455.0
+   ],
+   "global_length_m": 240.1,
+   "tight_m": 35.5,
+   "blocked_m": 10.0,
+   "min_clear_m": 0.0
+  },
+  {
+   "id": "rand11",
+   "start": [
+    685.0,
+    -695.0,
+    2.4739270649964387
+   ],
+   "goal": [
+    565.0,
+    -805.0
+   ],
+   "global_length_m": 204.3,
+   "tight_m": 14.0,
+   "blocked_m": 2.0,
+   "min_clear_m": 0.28
+  },
+  {
+   "id": "rand12",
+   "start": [
+    645.0,
+    -675.0,
+    1.5707963267948966
+   ],
+   "goal": [
+    615.0,
+    -495.0
+   ],
+   "global_length_m": 191.8,
+   "tight_m": 10.5,
+   "blocked_m": 5.0,
+   "min_clear_m": 0.0
+  },
+  {
+   "id": "rand13",
+   "start": [
+    455.0,
+    -825.0,
+    3.141592653589793
+   ],
+   "goal": [
+    285.0,
+    -755.0
+   ],
+   "global_length_m": 194.3,
+   "tight_m": 26.0,
+   "blocked_m": 7.5,
+   "min_clear_m": 0.0
+  },
+  {
+   "id": "rand14",
+   "start": [
+    685.0,
+    -395.0,
+    -1.5707963267948966
+   ],
+   "goal": [
+    695.0,
+    -605.0
+   ],
+   "global_length_m": 226.0,
+   "tight_m": 25.0,
+   "blocked_m": 11.0,
+   "min_clear_m": 0.0
+  },
+  {
+   "id": "rand15",
+   "start": [
+    565.0,
+    -745.0,
+    1.5707963267948966
+   ],
+   "goal": [
+    545.0,
+    -565.0
+   ],
+   "global_length_m": 194.2,
+   "tight_m": 20.0,
+   "blocked_m": 8.0,
+   "min_clear_m": 0.0
+  },
+  {
+   "id": "rand16",
+   "start": [
+    495.0,
+    -655.0,
+    -0.6676655885933547
+   ],
+   "goal": [
+    675.0,
+    -415.0
+   ],
+   "global_length_m": 400.8,
+   "tight_m": 57.5,
+   "blocked_m": 23.5,
+   "min_clear_m": 0.0
+  },
+  {
+   "id": "rand17",
+   "start": [
+    725.0,
+    -645.0,
+    2.356194490192345
+   ],
+   "goal": [
+    655.0,
+    -485.0
+   ],
+   "global_length_m": 183.7,
+   "tight_m": 0.0,
+   "blocked_m": 0.0,
+   "min_clear_m": 4.49
+  },
+  {
+   "id": "rand18",
+   "start": [
+    575.0,
+    -815.0,
+    1.5707963267948966
+   ],
+   "goal": [
+    605.0,
+    -645.0
+   ],
+   "global_length_m": 188.9,
+   "tight_m": 20.5,
+   "blocked_m": 10.0,
+   "min_clear_m": 0.0
+  },
+  {
+   "id": "rand19",
+   "start": [
+    565.0,
+    -525.0,
+    0.7853981633974483
+   ],
+   "goal": [
+    695.0,
+    -245.0
+   ],
+   "global_length_m": 360.3,
+   "tight_m": 39.5,
+   "blocked_m": 15.5,
+   "min_clear_m": 0.0
+  },
+  {
+   "id": "rand20",
+   "start": [
+    675.0,
+    -655.0,
+    3.141592653589793
+   ],
+   "goal": [
+    365.0,
+    -605.0
+   ],
+   "global_length_m": 424.4,
+   "tight_m": 54.0,
+   "blocked_m": 14.0,
+   "min_clear_m": 0.0
+  }
+ ]
+}

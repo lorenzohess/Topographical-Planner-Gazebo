@@ -31,6 +31,7 @@
   <xacro:arg name="slip_scale" default="1.0"/>
   <xacro:arg name="wheel_mu" default="1.0"/>
   <xacro:arg name="steer_p_gain" default="1.0"/>
+  <xacro:arg name="chase_camera" default="false"/>   <!-- recordings only: a camera 6 m behind the body -->
 
   <!-- ===================== Parameters ===================== -->
   <xacro:property name="wheel_radius" value="0.318853"/>    <!-- r -->
@@ -292,6 +293,26 @@
         <xacro:slip_wheel link="rear_left_wheel" compliance="${slip_rear}" load="${rear_tire_load}"/>
         <xacro:slip_wheel link="rear_right_wheel" compliance="${slip_rear}" load="${rear_tire_load}"/>
       </plugin>
+    </gazebo>
+  </xacro:if>
+
+  <!-- Chase camera for videos (lattice_loop_gz.record): fixed to the body, 6 m behind and 2.6 m above
+       the rear axle, 0.12 rad down (it sees the ground ahead of the vehicle), 80 deg wide; 1280 x 720 at 25 Hz of sim time on the gz topic /chase_cam. It has no
+       mass and no collision, so the physics of the run does not change. The world needs the Sensors
+       system (worlds.loop_copy adds it for chase_camera:=true). -->
+  <xacro:if value="$(arg chase_camera)">
+    <gazebo reference="body">
+      <sensor type="camera" name="chase_cam">
+        <pose>-6.0 0 2.6 0 0.12 0</pose>
+        <always_on>true</always_on>
+        <update_rate>25</update_rate>
+        <topic>chase_cam</topic>
+        <camera>
+          <horizontal_fov>1.4</horizontal_fov>
+          <image><width>1280</width><height>720</height><format>R8G8B8</format></image>
+          <clip><near>0.3</near><far>1500</far></clip>
+        </camera>
+      </sensor>
     </gazebo>
   </xacro:if>
 

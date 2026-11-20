@@ -1,0 +1,97 @@
+[INFO] [launch]: All log files can be found below /home/lh/.ros/log/2026-11-18-16-33-56-640624-faith-3883422
+[INFO] [launch]: Default logging verbosity is set to INFO
+[vehicle_world] world terrain_0100_mu07 (/home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/worlds/terrain_0100_mu07/terrain_0100_mu07_loop.sdf); mrzr_d4 (box) at (9.60, 5.00, 0.394), yaw 45.0 deg; xacro {'wheel_slip': 'true', 'slip_scale': '1.0', 'wheel_mu': '1.0', 'gt_odom_rate': '100', 'steer_p_gain': '10.0', 'gt_odom': 'true'}
+[INFO] [gz-1]: process started with pid [3883430]
+[INFO] [gz-2]: process started with pid [3883431]
+[INFO] [create-3]: process started with pid [3883432]
+[INFO] [parameter_bridge-4]: process started with pid [3883433]
+[INFO] [parameter_bridge-5]: process started with pid [3883434]
+[INFO] [gz_stepper-6]: process started with pid [3883435]
+[INFO] [perception_stub-7]: process started with pid [3883436]
+[INFO] [planner-8]: process started with pid [3883437]
+[INFO] [controller-9]: process started with pid [3883438]
+[INFO] [run_monitor-10]: process started with pid [3883439]
+[INFO] [prmmviz_bridge-11]: process started with pid [3883440]
+[INFO] [ros2-12]: process started with pid [3883442]
+[parameter_bridge-5] [INFO] [1795037637.187607279] [cmd_echo_bridge]: Creating GZ->ROS Bridge: [/cmd_vel (gz.msgs.Twist) -> /cmd_vel (geometry_msgs/msg/Twist)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795037637.235568540] [loop_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795037637.243300842] [loop_bridge]: Creating GZ->ROS Bridge: [/ground_truth/odom (gz.msgs.Odometry) -> /ground_truth/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795037637.251271699] [loop_bridge]: Creating ROS->GZ Bridge: [/cmd_vel (geometry_msgs/msg/Twist) -> /cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795037637.258246132] [loop_bridge]: Creating ROS->GZ service bridge [/world/terrain_0100_mu07/control (ros_gz_interfaces/srv/ControlWorld -> /)]
+[ros2-12] stdin is not a terminal device. Keyboard handling disabled.[INFO] [1795037637.957094487] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[ros2-12] [INFO] [1795037637.957544438] [rosbag2_recorder]: Event publisher thread: Started
+[ros2-12] [INFO] [1795037637.976376894] [rosbag2_recorder]: Starting recording to '/home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/results/runs/desktop_prmmviz/bag'
+[ros2-12] [INFO] [1795037637.983378371] [rosbag2_recorder]: Listening for topics...
+[ros2-12] [INFO] [1795037637.983445733] [rosbag2_recorder]: Recording...
+[ros2-12] [INFO] [1795037637.983498741] [rosbag2_recorder]: Topics discovery started.
+[ros2-12] [INFO] [1795037637.983512292] [rosbag2_recorder]: use_sim_time set, waiting for /clock before starting recording...
+[create-3] [INFO] [1795037638.140600940] [ros_gz_sim]: Entity creation successful.
+[INFO] [create-3]: process has finished cleanly [pid 3883432]
+[perception_stub-7] [INFO] [1795037638.835786065] [perception_stub]: terrain_0100_sw_ne, mu 0.7: crop half-size 20.0 m
+[controller-9] [INFO] [1795037638.914497630] [controller]: TrackerParams(wheelbase_m=2.04178, max_steer_deg=20.0, lookahead_min_m=1.5, lookahead_gain_s=0.25, lookahead_max_m=6.0, v_rev_max=2.0, a_brake=2.0, stop_tol_m=0.1, cusp_speed=0.25, a_lat_max=2.5, preview_m=15.0, steer_feedback=0.0, kappa_filter_s=0.1, kp=0.5, ki=0.4, i_max=2.0)
+[prmmviz_bridge-11] [INFO] [1795037638.981973147] [prmmviz_bridge]: prmmviz at http://localhost:8000: dataset terrain_0100, cell 0.1 m
+[gz_stepper-6] [INFO] [1795037639.070771620] [gz_stepper]: waiting for /world/terrain_0100_mu07/control
+[gz-1] libEGL warning: pci id for fd 85: 10de:1e07, driver (null)
+[gz-1] 
+[gz-1] pci id for fd 86: 10de:1e07, driver (null)
+[gz-1] pci id for fd 87: 10de:1e07, driver (null)
+[gz-1] libEGL warning: egl: failed to create dri2 screen
+[gz-1] libEGL warning: pci id for fd 85: 10de:1e07, driver (null)
+[gz-1] 
+[gz-1] pci id for fd 86: 10de:1e07, driver (null)
+[gz-1] pci id for fd 87: 10de:1e07, driver (null)
+[gz-1] libEGL warning: egl: failed to create dri2 screen
+[gz-1] libEGL warning: pci id for fd 85: 10de:1e07, driver (null)
+[gz-1] 
+[gz-2] [1;36mDbg[0m ODE Heightfield AABB: min = {-51.15, -51.15, -0.05} max = {51.15, 51.15, 1.6388}
+[ros2-12] [INFO] [1795037641.980882988] [rosbag2_recorder]: Sim time /clock found, starting recording.
+[ros2-12] [INFO] [1795037641.982462628] [rosbag2_recorder]: Subscribed to topic '/clock'
+[ros2-12] [INFO] [1795037641.999526690] [rosbag2_recorder]: Subscribed to topic '/ground_truth/odom'
+[ros2-12] [INFO] [1795037642.003260859] [rosbag2_recorder]: Subscribed to topic '/cmd_vel'
+[ros2-12] [INFO] [1795037642.005784218] [rosbag2_recorder]: Subscribed to topic '/controller/ack'
+[ros2-12] [INFO] [1795037642.008632822] [rosbag2_recorder]: Subscribed to topic '/controller/debug'
+[ros2-12] [INFO] [1795037642.012852289] [rosbag2_recorder]: Subscribed to topic '/loop/done'
+[ros2-12] [INFO] [1795037642.015224196] [rosbag2_recorder]: Subscribed to topic '/vehicle/state'
+[gz_stepper-6] [INFO] [1795037643.341735082] [gz_stepper]: settled at t = 2.000 s; lock-step at 50 steps per tick
+[planner-8] [INFO] [1795037649.563163127] [planner]: terrain_0100_sw_ne, mu 0.7, window 20.0 m, start committed, footprint underbody of the box vehicle, x -0.10..2.14 m, y +-0.57 m (margin 0.1 m), 581640 cells traced; outline on the map, PRMM heading cw_from_y; lattice ['lattice_e985823c93f3.json']; goal (92.4, 88.1), heuristic 0.72 s
+[ros2-12] [INFO] [1795037649.612154706] [rosbag2_recorder]: Subscribed to topic '/planner/path'
+[ros2-12] [INFO] [1795037649.615279713] [rosbag2_recorder]: Subscribed to topic '/planner/status'
+[ros2-12] [INFO] [1795037649.616716836] [rosbag2_recorder]: Subscribed to topic '/planner/speed_cap'
+[ros2-12] [INFO] [1795037649.616747833] [rosbag2_recorder]: All requested topics are subscribed. Stopping discovery...
+[ros2-12] [INFO] [1795037649.616753959] [rosbag2_recorder]: Topics discovery stopped.
+[parameter_bridge-4] [INFO] [1795037654.522671737] [loop_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[gz_stepper-6] [INFO] [1795037664.031040643] [gz_stepper]: t = 7.00 s, 100 ticks, 207 ms/tick (Gazebo 40, nodes 166)
+[gz_stepper-6] [INFO] [1795037670.990785606] [gz_stepper]: t = 12.00 s, 200 ticks, 138 ms/tick (Gazebo 40, nodes 98)
+[gz_stepper-6] [INFO] [1795037680.433542516] [gz_stepper]: t = 17.00 s, 300 ticks, 124 ms/tick (Gazebo 40, nodes 84)
+[run_monitor-10] [INFO] [1795037685.626978467] [run_monitor]: run finished: timeout after 361 ticks -> /home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/results/runs/desktop_prmmviz
+[gz_stepper-6] [INFO] [1795037685.628786779] [gz_stepper]: loop done: timeout
+[gz_stepper-6] [INFO] [1795037685.629628900] [gz_stepper]: stepper stops at t = 20.050 s after 361 ticks; 0 stepped without their command confirmed
+[INFO] [run_monitor-10]: process has finished cleanly [pid 3883439]
+[INFO] [ros2-12]: sending signal 'SIGINT' to process[ros2-12]
+[INFO] [prmmviz_bridge-11]: sending signal 'SIGINT' to process[prmmviz_bridge-11]
+[INFO] [controller-9]: sending signal 'SIGINT' to process[controller-9]
+[INFO] [planner-8]: sending signal 'SIGINT' to process[planner-8]
+[INFO] [perception_stub-7]: sending signal 'SIGINT' to process[perception_stub-7]
+[INFO] [gz_stepper-6]: sending signal 'SIGINT' to process[gz_stepper-6]
+[INFO] [parameter_bridge-5]: sending signal 'SIGINT' to process[parameter_bridge-5]
+[INFO] [parameter_bridge-4]: sending signal 'SIGINT' to process[parameter_bridge-4]
+[INFO] [gz-2]: sending signal 'SIGINT' to process[gz-2]
+[ERROR] [gz_stepper-6]: process has died [pid 3883435, exit code -2, cmd '/home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/install/lattice_loop_gz/lib/lattice_loop_gz/gz_stepper --ros-args -r __node:=gz_stepper --params-file /tmp/launch_params_84nstltk'].
+[INFO] [gz-1]: sending signal 'SIGINT' to process[gz-1]
+[ros2-12] [INFO] [1795037685.670205807] [rosbag2_recorder]: Pausing recording.
+[ros2-12] [INFO] [1795037685.670259895] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[ros2-12] [INFO] [1795037685.692102587] [rosbag2_recorder]: Recording stopped
+[ros2-12] [INFO] [1795037685.699529996] [rosbag2_recorder]: Event publisher thread: Exited
+[parameter_bridge-4] [INFO] [1795037685.725942150] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-5] [INFO] [1795037685.726064924] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [parameter_bridge-5]: process has finished cleanly [pid 3883434]
+[INFO] [parameter_bridge-4]: process has finished cleanly [pid 3883433]
+[INFO] [gz-2]: process has finished cleanly [pid 3883431]
+[INFO] [launch]: process[gz-2] was required: shutting down launched system
+[INFO] [ros2-12]: process has finished cleanly [pid 3883442]
+[INFO] [controller-9]: process has finished cleanly [pid 3883438]
+[INFO] [perception_stub-7]: process has finished cleanly [pid 3883436]
+[INFO] [prmmviz_bridge-11]: process has finished cleanly [pid 3883440]
+[INFO] [planner-8]: process has finished cleanly [pid 3883437]
+[INFO] [gz-1]: process has finished cleanly [pid 3883430]
+wall time 50 s

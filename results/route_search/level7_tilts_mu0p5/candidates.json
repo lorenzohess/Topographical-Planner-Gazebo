@@ -1,0 +1,277 @@
+{
+ "package": "/home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/maps/level7",
+ "kind": "tilt",
+ "mu": 0.5,
+ "A": {
+  "tilt.enabled": true,
+  "tilt.risk_lambda": 0.0
+ },
+ "B": {
+  "tilt.enabled": true,
+  "tilt.risk_lambda": 1.0
+ },
+ "pairs": 600,
+ "candidates": 14,
+ "top": [
+  {
+   "scenario": "level7_full_rstilts_mu0p5_1",
+   "start": [
+    333.5,
+    617.5,
+    -0.7854
+   ],
+   "goal": [
+    397.5,
+    387.5
+   ],
+   "straight_m": 238.7,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 351.5,
+   "len_b_m": 303.3,
+   "saving": 0.137,
+   "apart_m": 35.4,
+   "risky_b_m": 69.0
+  },
+  {
+   "scenario": "level7_full_rstilts_mu0p5_2",
+   "start": [
+    286.5,
+    403.5,
+    0.7854
+   ],
+   "goal": [
+    396.5,
+    618.5
+   ],
+   "straight_m": 241.5,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 363.4,
+   "len_b_m": 330.1,
+   "saving": 0.092,
+   "apart_m": 25.3,
+   "risky_b_m": 155.0
+  },
+  {
+   "scenario": "level7_full_rstilts_mu0p5_3",
+   "start": [
+    389.5,
+    609.5,
+    -0.7854
+   ],
+   "goal": [
+    410.5,
+    428.5
+   ],
+   "straight_m": 182.2,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 246.6,
+   "len_b_m": 214.6,
+   "saving": 0.13,
+   "apart_m": 27.7,
+   "risky_b_m": 50.0
+  },
+  {
+   "scenario": "level7_full_rstilts_mu0p5_4",
+   "start": [
+    275.5,
+    630.5,
+    -0.7854
+   ],
+   "goal": [
+    458.5,
+    502.5
+   ],
+   "straight_m": 223.3,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 274.6,
+   "len_b_m": 247.1,
+   "saving": 0.1,
+   "apart_m": 35.4,
+   "risky_b_m": 88.0
+  },
+  {
+   "scenario": "level7_full_rstilts_mu0p5_5",
+   "start": [
+    327.5,
+    347.5,
+    0.7854
+   ],
+   "goal": [
+    412.5,
+    580.5
+   ],
+   "straight_m": 248.0,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 314.5,
+   "len_b_m": 291.4,
+   "saving": 0.073,
+   "apart_m": 25.5,
+   "risky_b_m": 27.0
+  },
+  {
+   "scenario": "level7_full_rstilts_mu0p5_6",
+   "start": [
+    439.5,
+    408.5,
+    1.5708
+   ],
+   "goal": [
+    412.5,
+    580.5
+   ],
+   "straight_m": 174.1,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 207.1,
+   "len_b_m": 184.0,
+   "saving": 0.111,
+   "apart_m": 25.5,
+   "risky_b_m": 27.0
+  },
+  {
+   "scenario": "level7_full_rstilts_mu0p5_7",
+   "start": [
+    351.5,
+    630.5,
+    -0.7854
+   ],
+   "goal": [
+    458.5,
+    502.5
+   ],
+   "straight_m": 166.8,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 198.6,
+   "len_b_m": 175.8,
+   "saving": 0.115,
+   "apart_m": 26.2,
+   "risky_b_m": 22.0
+  },
+  {
+   "scenario": "level7_full_rstilts_mu0p5_8",
+   "start": [
+    404.5,
+    407.5,
+    0.7854
+   ],
+   "goal": [
+    396.5,
+    618.5
+   ],
+   "straight_m": 211.2,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 266.0,
+   "len_b_m": 244.1,
+   "saving": 0.082,
+   "apart_m": 25.5,
+   "risky_b_m": 28.0
+  },
+  {
+   "scenario": "level7_full_rstilts_mu0p5_9",
+   "start": [
+    392.5,
+    673.5,
+    -1.1903
+   ],
+   "goal": [
+    410.5,
+    428.5
+   ],
+   "straight_m": 245.7,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 298.0,
+   "len_b_m": 277.3,
+   "saving": 0.069,
+   "apart_m": 32.0,
+   "risky_b_m": 48.0
+  },
+  {
+   "scenario": "level7_full_rstilts_mu0p5_10",
+   "start": [
+    396.5,
+    633.5,
+    -0.7854
+   ],
+   "goal": [
+    397.5,
+    387.5
+   ],
+   "straight_m": 246.0,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 302.7,
+   "len_b_m": 282.0,
+   "saving": 0.068,
+   "apart_m": 32.0,
+   "risky_b_m": 52.0
+  },
+  {
+   "scenario": "level7_full_rstilts_mu0p5_11",
+   "start": [
+    271.5,
+    700.5,
+    -0.7854
+   ],
+   "goal": [
+    412.5,
+    580.5
+   ],
+   "straight_m": 185.2,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 204.8,
+   "len_b_m": 190.7,
+   "saving": 0.069,
+   "apart_m": 24.8,
+   "risky_b_m": 6.0
+  },
+  {
+   "scenario": "level7_full_rstilts_mu0p5_12",
+   "start": [
+    714.5,
+    822.5,
+    -1.7682
+   ],
+   "goal": [
+    713.5,
+    584.5
+   ],
+   "straight_m": 238.0,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 248.4,
+   "len_b_m": 238.4,
+   "saving": 0.04,
+   "apart_m": 12.0,
+   "risky_b_m": 23.0
+  },
+  {
+   "scenario": "level7_full_rstilts_mu0p5_13",
+   "start": [
+    449.5,
+    472.5,
+    0.7854
+   ],
+   "goal": [
+    396.5,
+    618.5
+   ],
+   "straight_m": 155.3,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 182.4,
+   "len_b_m": 175.4,
+   "saving": 0.038,
+   "apart_m": 11.0,
+   "risky_b_m": 19.0
+  }
+ ]
+}

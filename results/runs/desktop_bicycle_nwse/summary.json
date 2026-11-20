@@ -1,0 +1,29 @@
+{
+  "outcome": "no_progress",
+  "scenario": "terrain_0100_nw_se",
+  "mu": 0.7,
+  "rocks": true,
+  "t_goal": null,
+  "ticks": 1309,
+  "stops": [
+    {
+      "kind": "no_progress",
+      "t": 67.4,
+      "x": 80.806,
+      "y": 26.711,
+      "psi_deg": 26.6,
+      "rho_at_heading": 3.39,
+      "rho_worst": 3.39,
+      "heightmap_file": "heightmap.npy",
+      "heightmap_origin_rc": [
+        237,
+        778
+      ],
+      "height_range_m": [
+        0.103,
+        1.134
+      ],
+      "file": "stop_0.npz"
+    }
+  ]
+}

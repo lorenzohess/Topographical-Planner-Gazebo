@@ -62,14 +62,32 @@ The configuration `prmm_heading` sets how the planner reads the heading index h 
 
 | `prmm_heading` | Index that the planner reads |
 |---|---|
-| `cw_from_y` (default) | h = ψ |
-| `ccw_from_x` | h = yaw |
+| `ccw_from_x` (default from 2026-11-18) | h = yaw: h = 0° along +x (a larger column), counterclockwise |
+| `cw_from_y` | h = ψ: h = 0° along +y (a larger row), clockwise |
 
-ψ and ψ + 180° use the same data. Between two data headings, the planner interpolates ρ linearly. The two conventions give the same index only at yaw 45° and 135°. `docs/history/RESULTS.md` (follow-up) and the notes of the Level7 data say that the index of the data is the yaw. The default of the code is `cw_from_y`. [status.md](status.md) gives this conflict as an open question.
+ψ and ψ + 180° use the same data. Between two data headings, the planner interpolates ρ linearly. The two conventions give the same index only at yaw 45° and 135°. `docs/history/RESULTS.md` (follow-up) and the notes of the Level7 data say that the index of the data is the yaw. Until 2026-11-18, the default of the code was `cw_from_y`. Open question 8 of [status.md](status.md) gives the decision and the tests.
 
 ## Scenarios
 
-The scenario files are in `vendor/basic-simulation-planner/config/scenarios/`. The loop accepts only scenarios with a map of the kind `prmm`.
+The loop finds a scenario file in these folders, in this sequence: `vendor/basic-simulation-planner/config/scenarios/`, `level7_crops_2026-11-12/scenarios/`, and `maps/<name>/scenarios/`. The loop accepts only scenarios with a map of the kind `prmm`.
+
+## Data roots
+
+`DATA_ROOTS` in `src/lattice_loop/lattice_loop/maps.py` gives the folders of the data: `vendor/`, `level7_crops_2026-11-12/`, and each folder in `maps/`. A data root can have these folders:
+
+| Folder | Content |
+|---|---|
+| `prmm/<dataset>/` | PRMM dataset: `<dataset>_prmm.npz` and `<dataset>_prmm.json` |
+| `terrain/<dataset>/` | Terrain on the grid of the PRMM: `heightmap.npy`, `heightmap_base.npy`, `params.json` |
+| `terrain/<dataset>_gz/` | Optional. Terrain for the Gazebo world on a coarser grid. `make_worlds.sh` uses it if it exists. |
+| `prmm/<dataset>_gz/` | Optional. PRMM on the grid of `terrain/<dataset>_gz/`, only for the preview image of the world |
+| `scenarios/` | Scenario files (not for `vendor/`) |
+
+The first data root that has the name applies. For a new map, make a folder in `maps/` with this layout.
+
+## PRMM cache
+
+The loop reads the PRMM through a cache of uncompressed files in `cache/prmm/<dataset>/`: `LG.npy` and `LR.npy` (all headings, float32), `worst.npy`, and `best_ub.npy`. Git ignores `cache/`. The first process that reads a dataset writes the cache. `stamp.json` gives the size and the time of the `.npz`; if the `.npz` changes, the next process writes the cache again. The perception stub, the planner, the run monitor, and parallel runs share the pages of these files (memory map). On 2026-11-18, the cache of `level7_c400` had 855 MB, and a process of the scripted runner on `level7_c400` used about 200 MB of its own memory.
 
 | Scenario | Start (x, y) | Start ψ | Start yaw | Goal (x, y) | μ in the file |
 |---|---|---|---|---|---|
@@ -78,9 +96,15 @@ The scenario files are in `vendor/basic-simulation-planner/config/scenarios/`. T
 
 The loop replaces the μ of the file with the launch argument `mu`.
 
+## Slope layer cache
+
+The tilt check ([planner.md](planner.md), "Tilt check") reads the slope layer from `cache/tilt/<dataset>_r<r_fit>/`: `zx.npy` and `zy.npy` (float32, on the PRMM grid). The source is `terrain/<dataset>/heightmap_base.npy` of the data root. Thus the dataset must have its base heights on the PRMM grid. `level7_c400` has no such file. The first process that needs the layer writes it. `stamp.json` gives the source file, its size and time, and r_fit. On 2026-11-19 the layers took 0.4 s for `terrain_0100`, 19.9 s for `level7_full`, and 18.8 s for `env1km_full`. The layer of `env1km_full` has 840 MB.
+
+On 2026-11-19, the slope layer agreed with the slope mask of the PRMM (ρ = 0 above 30°): of the cells with a slope above 35°, ρ < 0.05 at 100 % (`level7_full`) and 92.8 % (`env1km_full`). With the rows in the opposite order, the result was 34 % and 22 %.
+
 ## Worlds
 
-`src/lattice_loop_gz/scripts/make_worlds.sh` makes the worlds of `terrain_0100` in `worlds/`. Git ignores this folder. The script makes one world with rocks and one world without rocks for each μ. The default μ values are 0.7, 0.5, and 0.3.
+`src/lattice_loop_gz/scripts/make_worlds.sh` makes the worlds of one dataset in `worlds/`. The environment variable `DATASET` gives the dataset (default `terrain_0100`). Git ignores this folder. The script makes one world with rocks and one world without rocks for each μ. The default μ values are 0.7, 0.5, and 0.3. The world names are `<dataset>_mu07`, `<dataset>_norocks_mu07`, and the other μ values. `gz_loop.launch.py` selects the world from the dataset of the scenario, `rocks`, and `mu`.
 
 | World name | Terrain | μ of the ground |
 |---|---|---|
@@ -94,7 +118,8 @@ The worlds of one terrain differ only in the friction. The script makes hard lin
 | File in a world folder | Content |
 |---|---|
 | `<name>.sdf` | The world. Physics step 1 ms, real-time factor 1.0. |
-| `<name>_loop.sdf` | The copy for the loop. Real-time factor 0, no Sensors or IMU system. Each run writes it again. |
+| `<name>_loop.sdf` | The copy for the loop with `step_mode:=lockstep`. Real-time factor 0, no Sensors or IMU system. Each run writes it again. |
+| `<name>_loop_rtf1.sdf` | The copy for the loop with `step_mode:=realtime`. Real-time factor 1, no Sensors or IMU system. Each run writes it again. |
 | `terrain.obj`, `terrain.mtl` | Terrain mesh (208 MB for `terrain_0100`) |
 | `heightmap.png`, `terrain_color.png` | Height image and ground texture |
 | `heights.npy`, `slope.npy` | Grids of the height and the slope |
@@ -102,7 +127,7 @@ The worlds of one terrain differ only in the friction. The script makes hard lin
 | `metadata.json` | Source, grid layout, origin, friction, and PRMM coverage |
 | `gui.config` | Start camera of the Gazebo window |
 
-The xacro files of the vehicles set the tire μ to 1.0. DART uses the smaller μ of the two surfaces. Stage 1 of `docs/history/RESULTS.md` gives the measurement.
+The xacro files of the vehicles set the tire μ to 1.0. DART uses the smaller μ of the two surfaces. Stage 1 of `docs/history/RESULTS.md` gives the measurement. On 2026-11-18 on the desktop computer, the slide test with R = 10 m gave a mean lateral acceleration in the slide of 0.594 g for tire μ 1.0 and ground μ 0.7. It gave 0.501 g for tire μ 0.5 and ground μ 0.7, and 0.501 g for tire μ 1.0 and ground μ 0.5. Thus the smaller μ applies.
 
 ## Level7 data
 
@@ -144,11 +169,36 @@ The notes of the Level7 data give these configurations for `ssp`:
 - `sim.max_steps = 12000` on the 400 m map. With the default of 3000 steps of 0.1 m, a test of `ssp` stops after 300 m.
 - The dataset `level7_c400` for the planner on the 400 m world. `level7_c400_gz` is only for the preview image.
 
-The loop cannot use the Level7 data without changes. [status.md](status.md) gives the reasons.
+From 2026-11-18, the loop can use the Level7 data. The world of `level7_c400` uses `terrain/level7_c400_gz` (0.4 m cells). The planner uses `prmm/level7_c400` (0.1 m cells). The worlds of μ 0.7 are `level7_c400_mu07`, `level7_c400_norocks_mu07`, `level7_c100_mu07`, and `level7_c100_norocks_mu07`. On 2026-11-18, `make_worlds.sh` took 28 s for the two worlds of `level7_c400` and 29 s for the two worlds of `level7_c100`.
+
+The run monitor reads the heights for its stop logs from `terrain/<dataset>/`. If this folder does not exist, it reads `terrain/<dataset>_gz/` at the cells of the PRMM. For `level7_c400`, the heights of the stop logs thus have a resolution of 0.4 m.
+
+## Maps of 1 km × 1 km
+
+On 2026-11-19, the Unreal computer sent two full maps to `maps/`. Each map has `INFO.md` and `routes.json` from the author of the data. `INFO.md` gives the frame, the provenance, and the Unreal results.
+
+| Folder | Dataset | Grid | Size | Cell (0, 0) in the world (`origin_ros`) |
+|---|---|---|---|---|
+| `maps/level7/` | `level7_full` | 9691 × 9691 | 969 m × 969 m | (0.0, −969.0) m |
+| `maps/env1km/` | `env1km_full` | 10238 × 10238 | 1024 m × 1024 m | (0.1, −1023.7) m |
+
+Each map has `terrain/<dataset>/` (`heightmap.npy`, `heightmap_base.npy`, `params.json`) and `prmm/<dataset>/` (`<dataset>_prmm.npz` with 12 channels, `<dataset>_prmm.json`). The cell is 0.1 m. The headings are 0°, 30°, 60°, 90°, 150°, and 180°, counterclockwise from +x (`ccw_from_x`). Cell (i, j) is at the local position (0.1 j, 0.1 i). The local position is the world position minus `origin_ros`.
+
+`routes.json` gives 25 routes for each map in the world frame: `hard1` to `hard5` and `rand1` to `rand20`. The yaw is in radians, counterclockwise from +x. `python3 -m lattice_loop.routes maps/<name>` writes a scenario file for each route to `maps/<name>/scenarios/<dataset>_<route>.toml`, in the local frame, with ψ = 90° − yaw. Operate it in `src/lattice_loop`. On 2026-11-19, it wrote 25 scenarios for each map.
+
+`INFO.md` of `env1km` tells that the routes of `env1km` can start in positions where the vehicle cannot move forward. In Unreal, 4 of 4 tests got stuck.
+
+### Worlds of the 1 km maps
+
+`make_worlds.sh` makes a world without a visual mesh for a terrain grid of more than 4097 pixels (`VISUAL=auto`). `VISUAL=0` and `VISUAL=1` select the type. The script `lattice_loop_gz.collision_world` writes this world. The world has the heightmap collision on the grid of the terrain, without padding to 2^k + 1 pixels. The folder has `<name>.sdf`, `heightmap.png` (16 bit), `heights.npy`, and `metadata.json`. The Gazebo window shows no terrain for this world.
+
+On 2026-11-19 on the desktop computer, `DATASET=level7_full make_worlds.sh "" 0.7 0.5 0.3` took 39 s for six worlds. The six worlds have 2.1 GB with hard links. The height range is −73.24 m to 75.24 m. Thus the step of the 16-bit heights is 2.3 mm.
+
+The cache of the PRMM of `level7_full` has 5.3 GB on disk ([PRMM cache](#prmm-cache)).
 
 ## Vehicle
 
-The planner uses the values in `vendor/basic-simulation-planner/config/vehicle.toml`.
+The planner uses the values in `vendor/basic-simulation-planner/config/vehicle.toml`. Since 2026-11-19, the loop replaces the mass, h, and l_1 with the values of the Gazebo box vehicle: 1242 kg, 0.6139 m, and 1.1069 m ([configuration.md](configuration.md), "Vehicle values"). The table gives the values of the file.
 
 | Symbol | Value in the planner | Note in the file |
 |---|---|---|
@@ -198,7 +248,7 @@ The arrays in `run.npz`:
 | Array | Content |
 |---|---|
 | `ticks` | One row for each tick, one column for each name in `columns` |
-| `columns` | The 33 column names. The list follows this table. |
+| `columns` | The 34 column names (33 before 2026-11-19: no `tilt_exempt_cells`). The list follows this table. |
 | `status` | The status of the planner at each tick |
 | `paths` | One row for each pose of each published path: tick index, x, y, yaw |
 
@@ -209,7 +259,7 @@ t x y z roll pitch yaw v vy wz
 v_plan v_target stop_at_end plan_time_s searches expansions rejected
 tracking_error_m goal_distance_m start_i start_j start_k
 gear v_ref v_cmd kappa cross_track_m heading_error_rad remaining_m target_x target_y
-path_len_m start_exempt_cells
+path_len_m start_exempt_cells tilt_exempt_cells
 ```
 
 The fields of `summary.json`:
@@ -241,3 +291,18 @@ The analysis calculates these metrics in `metrics.json`:
 | `no_plan_ticks`, `lowered_target_ticks` | Ticks without a plan, and ticks with a decreased v_target |
 | `sim_time_to_goal_s`, `sim_time_s` | Sim time from the first tick to `goal_reached`, and to the last tick |
 | `final_goal_distance_m` | Distance from the last pose to the goal |
+
+## Files in git
+
+Since 2026-11-19, git does not keep the large outputs (`.gitignore`). They stay on the computer that made them, the desktop of 2026-11-19.
+
+| Not in git | Size on 2026-11-19 | How to get it |
+|---|---|---|
+| `maps/<name>/prmm/`, `maps/<name>/terrain/` (heights and PRMM of the 1 km maps) | 2.4 GB | From the author of the maps (Level7, `env1km`). `routes.json`, `INFO.md`, and `scenarios/` are in git. |
+| `results/recordings/<name>/frames/`, `frames_overlay/` | 5.1 GB | Record again (`lattice_loop_gz.record`), then `lattice_loop_gz.overlay` |
+| `results/recordings/<name>/*.mp4` | 230 MB | The same |
+| `results/sweeps/<sweep>/runs/<run>/run.npz`, `run.png` | 780 MB | Operate the sweep again (lock-step runs repeat). `metrics.json`, `summary.json`, and `results.csv` are in git. |
+| `results/runs/desktop_*/bag/`, `gzlog/` | 170 MB | Test runs of the setup |
+
+Git LFS keeps the side-by-side videos (`results/recordings/side_by_side/*.mp4`, `.gitattributes`), and also the rosbags and Gazebo state logs of the runs that were in git before.
+

@@ -1,0 +1,18 @@
+name = "env1km_full_rstilt_mu0p5_5"
+description = "route_search --kind tilt --mu 0.5 --seed 0: candidate 5; coarse routes 478.8 m (A) and 276.1 m (B)"
+
+[map]
+kind = "prmm"
+dataset = "env1km_full"   # set costfield.prmm_heading = "ccw_from_x" (the loop's default)
+
+[start]
+x_m = 460.500
+y_m = 73.500
+psi_deg = 315.000   # compass; yaw 135.000 deg ccw from +x
+
+[goal]
+x_m = 245.500
+y_m = 184.500
+
+[friction]
+default_mu = 0.5

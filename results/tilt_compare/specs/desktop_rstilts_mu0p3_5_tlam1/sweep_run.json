@@ -1,0 +1,1 @@
+{"scenario": "level7_full_rstilts_mu0p3_5", "route": "Level7 rstilts_mu0p3_5", "params": {"rocks": true, "mu": 0.3, "tilt.enabled": true, "tilt.risk_lambda": 1.0, "max_sim_time_s": 152}}

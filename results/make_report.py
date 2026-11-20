@@ -1,4 +1,4 @@
-"""Tables for RESULTS.md from the loop runs (results/runs/*/metrics.json) and the basic sim
+"""Tables for docs/history/RESULTS.md from the loop runs (results/runs/*/metrics.json) and the basic sim
 (results/basic_sim/*.metrics.json).
 
     python3 results/make_report.py > results/tables.md

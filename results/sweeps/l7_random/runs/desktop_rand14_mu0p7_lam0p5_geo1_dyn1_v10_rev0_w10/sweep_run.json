@@ -1,0 +1,30 @@
+{
+ "name": "desktop_rand14_mu0p7_lam0p5_geo1_dyn1_v10_rev0_w10",
+ "scenario": "level7_full_rand14",
+ "route": "rand14",
+ "params": {
+  "rocks": true,
+  "planner.max_expansions": 5000,
+  "mu": 0.7,
+  "costfield.risk_lambda": 0.5,
+  "costfield.geometric_check": true,
+  "costfield.dynamic_check": true,
+  "vehicle.speed_kmh": 10,
+  "planner.allow_reverse": false,
+  "window_m": 10,
+  "max_sim_time_s": 287
+ },
+ "keys": [
+  "mu",
+  "costfield.risk_lambda",
+  "costfield.geometric_check",
+  "costfield.dynamic_check",
+  "vehicle.speed_kmh",
+  "planner.allow_reverse",
+  "window_m"
+ ],
+ "wall_s": 118.9,
+ "attempt": 1,
+ "wall_limit_s": 1041,
+ "code": "5f3859685e"
+}

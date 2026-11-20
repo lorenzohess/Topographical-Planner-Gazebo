@@ -37,6 +37,10 @@ A comparison of `vendor/` between commit `91769de` (the import) and commit `cfc3
 
 The test `tests/test_planner.py::test_deterministic` of `ssp` fails. It compares the field `plan_over_drive_ratio_max`, which is a ratio of wall times. The test ignores only the fields that start with `plan_time`.
 
+## New lattices in the cache of ssp
+
+From 2026-11-19, the loop adds lattices to `vendor/basic-simulation-planner/cache/lattice/`. The loop uses other vehicle values than `vehicle.toml` and a different `design_mu` with the tilt check ([configuration.md](configuration.md), "Vehicle values"), thus other turning radii. The Nav2 generator in `cache/nav2/` made these files ([setup.md](setup.md), "Lattice generator"). The files are data. The code of `ssp` does not change.
+
 ## Changes to ros2_simulation
 
 `src/stateLattice/urdf/mrzr_d4.urdf.xacro` has these changes:
