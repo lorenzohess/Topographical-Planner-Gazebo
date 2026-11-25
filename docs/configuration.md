@@ -292,6 +292,7 @@ The section `tilt` is a section of the loop, not of `ssp`. `ssp_overrides`, `--s
 | `tilt.risk_lambda` | 0.5 | m_lethal = m_safe − `risk_lambda` (m_safe − m_min) |
 | `tilt.r_fit_m` | 1.0 | Radius of the plane fit of the slope layer [m] |
 | `tilt.start_exempt_m` | 0.5 | Radius of the start exemption of the tilt check [m] |
+| `tilt.risk_weight` | not set | Weight w of the tilt cost. If it is not set, the tilt cost uses `costfield.risk_weight`. Use it to change the weight of the ρ cost and keep the weight of the tilt cost. |
 
 ## Flags of the scripted runner
 

@@ -1,0 +1,15 @@
+terrain,variant,factor,value,seed,slope_mask_pct,lethal,band,r15_3,ge3,wide,wide1m,patches25,largest
+SingleHeading0norocks_MRZR_easy_terrain_0007,,,,,11.66,14.98,14.82,46.4,23.8,1.551,0.222,0,1.6
+SingleHeading0norocks_MRZR_easy_terrain_0101,,,,,21.85,29.62,20.17,41.0,9.2,1.384,0.159,0,2.1
+SingleHeading0norocks_MRZR_easy_terrain_0116,,,,,25.9,35.18,22.46,36.25,6.11,1.363,0.132,0,2.0
+SingleHeading0norocks_MRZR_easy_terrain_0035,,,,,10.09,13.22,15.37,53.52,17.88,1.21,0.114,0,1.3
+SingleHeading0norocks_MRZR_easy_terrain_0183,,,,,27.76,37.95,20.45,34.18,7.43,0.961,0.082,0,1.4
+SingleHeading0norocks_MRZR_medium_terrain_0129,,,,,24.22,33.15,17.43,36.9,12.52,0.88,0.103,0,1.7
+SingleHeading0norocks_MRZR_easy_terrain_0045,,,,,13.05,16.67,15.42,49.43,18.48,0.823,0.105,0,1.1
+SingleHeading0norocks_MRZR_easy_terrain_0160,,,,,8.12,10.73,13.54,49.86,25.88,0.765,0.035,0,0.9
+SingleHeading0norocks_MRZR_medium_terrain_0054,,,,,27.65,37.74,16.58,34.46,11.23,0.695,0.054,0,0.9
+SingleHeading0norocks_MRZR_easy_terrain_0053,,,,,17.65,25.46,21.05,43.69,9.79,0.658,0.007,0,0.6
+SingleHeading0norocks_MRZR_medium_terrain_0020,,,,,22.16,31.45,20.41,40.79,7.35,0.57,0.007,0,1.0
+SingleHeading0norocks_MRZR_easy_terrain_0092,,,,,17.48,24.57,18.42,42.94,14.07,0.506,0.006,0,1.0
+SingleHeading0norocks_MRZR_medium_terrain_0182,,,,,28.29,41.28,20.41,31.89,6.42,0.462,0.014,0,0.5
+SingleHeading0norocks_MRZR_easy_terrain_0041,,,,,13.42,18.43,17.62,46.86,17.08,0.44,0.007,0,0.4

@@ -1,0 +1,30 @@
+{
+ "npz": "maps/simran_sweep_2026-11-21/prmm/terrain_0025/terrain_0025_prmm.npz",
+ "shape": [
+  1000,
+  1000
+ ],
+ "cell_m": 0.1,
+ "area_km2": 0.01,
+ "layers": 12,
+ "pct_lethal_lt0.9": 23.09,
+ "pct_band_0.9_1.5": 20.3,
+ "pct_1.5_3": 44.33,
+ "pct_ge3": 12.28,
+ "pct_wide_band_ge0.6m": 5.215,
+ "pct_wide_band_ge1.0m": 1.102,
+ "wide_patches": 2000,
+ "wide_patches_ge25m2": 0,
+ "largest_wide_patches_m2": [
+  3.8,
+  3.4,
+  3.2,
+  2.5,
+  2.4,
+  2.2,
+  2.0,
+  2.0,
+  1.9,
+  1.9
+ ]
+}

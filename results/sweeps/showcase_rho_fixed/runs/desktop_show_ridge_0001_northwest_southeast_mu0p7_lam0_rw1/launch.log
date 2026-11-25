@@ -1,0 +1,116 @@
+[INFO] [launch]: All log files can be found below /home/lh/.ros/log/2026-11-21-15-50-21-169681-faith-415968
+[INFO] [launch]: Default logging verbosity is set to INFO
+[vehicle_world] world show_ridge_0001_mu07 (/home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/worlds/show_ridge_0001_mu07/show_ridge_0001_mu07_loop.sdf); mrzr_d4 (box) at (82.57, 167.43, 1.015), yaw -45.0 deg; xacro {'wheel_slip': 'true', 'slip_scale': '1.0', 'wheel_mu': '1.0', 'gt_odom_rate': '100', 'steer_p_gain': '10.0', 'gt_odom': 'true', 'chase_camera': 'false'}
+[INFO] [gz-1]: process started with pid [415976]
+[INFO] [create-2]: process started with pid [415977]
+[INFO] [parameter_bridge-3]: process started with pid [415979]
+[INFO] [parameter_bridge-4]: process started with pid [415980]
+[INFO] [gz_stepper-5]: process started with pid [415981]
+[INFO] [perception_stub-6]: process started with pid [415982]
+[INFO] [planner-7]: process started with pid [415988]
+[INFO] [controller-8]: process started with pid [415989]
+[INFO] [run_monitor-9]: process started with pid [415991]
+[parameter_bridge-3] [INFO] [1795294221.791331851] [loop_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1795294221.801208327] [loop_bridge]: Creating GZ->ROS Bridge: [/ground_truth/odom (gz.msgs.Odometry) -> /ground_truth/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1795294221.816231735] [loop_bridge]: Creating ROS->GZ Bridge: [/cmd_vel (geometry_msgs/msg/TwistStamped) -> /cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1795294221.822191374] [cmd_echo_bridge]: Creating GZ->ROS Bridge: [/cmd_vel (gz.msgs.Twist) -> /cmd_vel (geometry_msgs/msg/TwistStamped)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1795294221.824605822] [loop_bridge]: Creating ROS->GZ service bridge [/world/show_ridge_0001_mu07/control (ros_gz_interfaces/srv/ControlWorld -> /)]
+[create-2] [INFO] [1795294222.726852720] [ros_gz_sim]: Entity creation successful.
+[controller-8] [INFO] [1795294222.853010615] [controller]: TrackerParams(wheelbase_m=2.04178, max_steer_deg=20.0, lookahead_min_m=1.5, lookahead_gain_s=0.25, lookahead_max_m=6.0, v_rev_max=2.0, a_brake=2.0, stop_tol_m=0.1, cusp_speed=0.25, a_lat_max=2.5, preview_m=15.0, steer_feedback=0.0, kappa_filter_s=0.1, kp=0.5, ki=0.4, i_max=2.0)
+[INFO] [create-2]: process has finished cleanly [pid 415977]
+[perception_stub-6] [INFO] [1795294223.278532955] [perception_stub]: show_ridge_0001_northwest_southeast, mu 0.7: crop half-size 25.0 m, bounds only
+[gz_stepper-5] [INFO] [1795294223.467847730] [gz_stepper]: waiting for /world/show_ridge_0001_mu07/control
+[gz-1] [1;36mDbg[0m ODE Heightfield AABB: min = {-204.75, -204.75, -0.05} max = {204.75, 204.75, 1.5577}
+[gz_stepper-5] [INFO] [1795294228.176687916] [gz_stepper]: settled at t = 2.000 s; mode lockstep, 50 steps per tick
+[planner-7] [INFO] [1795294234.611238794] [planner]: show_ridge_0001_northwest_southeast, mu 0.7, window 30.0 m, ssp overrides {'planner.max_expansions': 5000, 'tilt.enabled': True, 'tilt.risk_lambda': 0.5, 'tilt.risk_weight': 4.0, 'costfield.geometric_check': True, 'costfield.dynamic_check': True, 'vehicle.speed_kmh': 10, 'costfield.risk_lambda': 0.0, 'costfield.risk_weight': 1.0}, start committed, footprint underbody of the box vehicle, x -0.10..2.14 m, y +-0.57 m (margin 0.1 m), 581368 cells traced; outline on the map, PRMM heading ccw_from_x, search time cap none; lattice ['lattice_c04d7e70426a.json']; goal (167.43, 82.57), heuristic 0.21 s
+[parameter_bridge-3] [INFO] [1795294234.793854359] [loop_bridge]: Passing message from ROS geometry_msgs/msg/TwistStamped to Gazebo gz.msgs.Twist (showing msg only once per type)
+[gz_stepper-5] [INFO] [1795294242.707372298] [gz_stepper]: t = 7.00 s, 100 ticks, 145 ms/tick (Gazebo 53, nodes 92); last 100 ticks 145 ms/tick (Gazebo 53, nodes 92)
+[gz_stepper-5] [INFO] [1795294252.086330396] [gz_stepper]: t = 12.00 s, 200 ticks, 120 ms/tick (Gazebo 61, nodes 59); last 100 ticks 94 ms/tick (Gazebo 68, nodes 25)
+[gz_stepper-5] [INFO] [1795294263.337758144] [gz_stepper]: t = 17.00 s, 300 ticks, 117 ms/tick (Gazebo 67, nodes 50); last 100 ticks 113 ms/tick (Gazebo 81, nodes 32)
+[gz_stepper-5] [INFO] [1795294273.931886835] [gz_stepper]: t = 22.00 s, 400 ticks, 114 ms/tick (Gazebo 70, nodes 45); last 100 ticks 106 ms/tick (Gazebo 77, nodes 29)
+[gz_stepper-5] [INFO] [1795294282.167944725] [gz_stepper]: t = 27.00 s, 500 ticks, 108 ms/tick (Gazebo 66, nodes 42); last 100 ticks 82 ms/tick (Gazebo 52, nodes 31)
+[gz_stepper-5] [INFO] [1795294293.094247181] [gz_stepper]: t = 32.00 s, 600 ticks, 108 ms/tick (Gazebo 68, nodes 40); last 100 ticks 109 ms/tick (Gazebo 78, nodes 32)
+[gz_stepper-5] [INFO] [1795294307.626323995] [gz_stepper]: t = 37.00 s, 700 ticks, 113 ms/tick (Gazebo 65, nodes 48); last 100 ticks 145 ms/tick (Gazebo 49, nodes 96)
+[planner-7] [WARN] [1795294345.043262392] [planner]: t = 39.45 s: expansion_cap from (1536, 1119, 1) at (151.66, 111.06)
+[planner-7] [WARN] [1795294355.070413247] [planner]: t = 39.50 s: expansion_cap from (1536, 1119, 1) at (151.77, 111.13)
+[planner-7] [WARN] [1795294364.604876853] [planner]: t = 39.55 s: expansion_cap from (1536, 1119, 1) at (151.88, 111.20)
+[planner-7] [WARN] [1795294374.640735504] [planner]: t = 39.60 s: expansion_cap from (1536, 1119, 1) at (151.98, 111.26)
+[gz_stepper-5] [INFO] [1795294384.725600519] [gz_stepper]: tick t = 39.650 s: waiting for /controller/ack for 10 s
+[planner-7] [WARN] [1795294385.003866310] [planner]: t = 39.65 s: expansion_cap from (1536, 1119, 1) at (152.08, 111.32)
+[planner-7] [WARN] [1795294394.606122613] [planner]: t = 39.70 s: expansion_cap from (1536, 1119, 1) at (152.17, 111.37)
+[planner-7] [WARN] [1795294404.139595175] [planner]: t = 39.75 s: expansion_cap from (1536, 1119, 1) at (152.25, 111.42)
+[planner-7] [WARN] [1795294413.489367693] [planner]: t = 39.80 s: expansion_cap from (1536, 1119, 1) at (152.33, 111.46)
+[planner-7] [WARN] [1795294423.096221360] [planner]: t = 39.85 s: expansion_cap from (1536, 1119, 1) at (152.40, 111.49)
+[planner-7] [WARN] [1795294432.944428816] [planner]: t = 39.90 s: expansion_cap from (1536, 1119, 1) at (152.47, 111.53)
+[gz_stepper-5] [INFO] [1795294443.044085418] [gz_stepper]: tick t = 39.950 s: waiting for /controller/ack for 10 s
+[planner-7] [WARN] [1795294443.280985652] [planner]: t = 39.95 s: expansion_cap from (1536, 1119, 1) at (152.53, 111.56)
+[planner-7] [WARN] [1795294453.148101918] [planner]: t = 40.00 s: expansion_cap from (1536, 1119, 1) at (152.58, 111.58)
+[gz_stepper-5] [INFO] [1795294463.231522942] [gz_stepper]: tick t = 40.050 s: waiting for /controller/ack for 10 s
+[planner-7] [WARN] [1795294463.365716038] [planner]: t = 40.05 s: expansion_cap from (1536, 1119, 1) at (152.64, 111.61)
+[planner-7] [WARN] [1795294473.115073454] [planner]: t = 40.10 s: expansion_cap from (1536, 1119, 1) at (152.70, 111.63)
+[planner-7] [WARN] [1795294482.540769521] [planner]: t = 40.15 s: expansion_cap from (1536, 1119, 1) at (152.75, 111.66)
+[planner-7] [WARN] [1795294492.146347250] [planner]: t = 40.20 s: expansion_cap from (1536, 1119, 1) at (152.81, 111.69)
+[planner-7] [WARN] [1795294501.985726585] [planner]: t = 40.25 s: expansion_cap from (1536, 1119, 1) at (152.86, 111.72)
+[planner-7] [WARN] [1795294511.887581850] [planner]: t = 40.30 s: expansion_cap from (1536, 1119, 1) at (152.92, 111.74)
+[planner-7] [WARN] [1795294521.777279655] [planner]: t = 40.35 s: expansion_cap from (1536, 1119, 1) at (152.98, 111.77)
+[planner-7] [WARN] [1795294531.716502096] [planner]: t = 40.40 s: expansion_cap from (1536, 1119, 1) at (153.03, 111.80)
+[planner-7] [WARN] [1795294541.606747590] [planner]: t = 40.45 s: expansion_cap from (1536, 1119, 1) at (153.08, 111.83)
+[gz_stepper-5] [INFO] [1795294551.700232342] [gz_stepper]: tick t = 40.500 s: waiting for /controller/ack for 10 s
+[planner-7] [WARN] [1795294552.059605713] [planner]: t = 40.50 s: expansion_cap from (1536, 1119, 1) at (153.14, 111.86)
+[gz_stepper-5] [INFO] [1795294562.143730582] [gz_stepper]: tick t = 40.550 s: waiting for /controller/ack for 10 s
+[planner-7] [WARN] [1795294562.504082790] [planner]: t = 40.55 s: expansion_cap from (1536, 1119, 1) at (153.18, 111.88)
+[gz_stepper-5] [INFO] [1795294572.583528329] [gz_stepper]: tick t = 40.600 s: waiting for /controller/ack for 10 s
+[planner-7] [WARN] [1795294572.747394998] [planner]: t = 40.60 s: expansion_cap from (1536, 1119, 1) at (153.23, 111.91)
+[gz_stepper-5] [INFO] [1795294582.834332506] [gz_stepper]: tick t = 40.650 s: waiting for /controller/ack for 10 s
+[planner-7] [WARN] [1795294583.361299013] [planner]: t = 40.65 s: expansion_cap from (1536, 1119, 1) at (153.27, 111.93)
+[planner-7] [WARN] [1795294593.290050719] [planner]: t = 40.70 s: expansion_cap from (1536, 1119, 1) at (153.31, 111.94)
+[planner-7] [WARN] [1795294603.151694085] [planner]: t = 40.75 s: expansion_cap from (1536, 1119, 1) at (153.34, 111.95)
+[planner-7] [WARN] [1795294612.905630103] [planner]: t = 40.80 s: expansion_cap from (1536, 1119, 1) at (153.37, 111.96)
+[planner-7] [WARN] [1795294622.699973785] [planner]: t = 40.85 s: expansion_cap from (1536, 1119, 1) at (153.40, 111.97)
+[planner-7] [WARN] [1795294632.126971471] [planner]: t = 40.90 s: expansion_cap from (1536, 1119, 1) at (153.42, 111.97)
+[planner-7] [WARN] [1795294641.819375251] [planner]: t = 40.95 s: expansion_cap from (1536, 1119, 1) at (153.44, 111.98)
+[planner-7] [WARN] [1795294651.670980674] [planner]: t = 41.00 s: expansion_cap from (1536, 1119, 1) at (153.45, 111.97)
+[planner-7] [WARN] [1795294661.323174277] [planner]: t = 41.05 s: expansion_cap from (1536, 1119, 1) at (153.46, 111.97)
+[planner-7] [WARN] [1795294670.795535749] [planner]: t = 41.10 s: expansion_cap from (1536, 1119, 1) at (153.46, 111.97)
+[planner-7] [WARN] [1795294680.142428534] [planner]: t = 41.15 s: expansion_cap from (1536, 1119, 1) at (153.47, 111.96)
+[gz_stepper-5] [INFO] [1795294690.211832820] [gz_stepper]: tick t = 41.200 s: waiting for /controller/ack for 10 s
+[planner-7] [WARN] [1795294690.792272741] [planner]: t = 41.20 s: expansion_cap from (1536, 1119, 1) at (153.47, 111.96)
+[gz_stepper-5] [INFO] [1795294700.869728242] [gz_stepper]: tick t = 41.250 s: waiting for /controller/ack for 10 s
+[planner-7] [WARN] [1795294701.457683147] [planner]: t = 41.25 s: expansion_cap from (1536, 1119, 1) at (153.47, 111.95)
+[gz_stepper-5] [INFO] [1795294711.520822406] [gz_stepper]: tick t = 41.300 s: waiting for /controller/ack for 10 s
+[planner-7] [WARN] [1795294711.619166359] [planner]: t = 41.30 s: expansion_cap from (1536, 1119, 1) at (153.48, 111.95)
+[planner-7] [WARN] [1795294721.274507062] [planner]: t = 41.35 s: expansion_cap from (1536, 1119, 1) at (153.48, 111.95)
+[planner-7] [WARN] [1795294731.116040001] [planner]: t = 41.40 s: expansion_cap from (1536, 1119, 1) at (153.48, 111.95)
+[planner-7] [WARN] [1795294740.779112432] [planner]: t = 41.45 s: expansion_cap from (1536, 1119, 1) at (153.48, 111.95)
+[planner-7] [WARN] [1795294750.347941063] [planner]: t = 41.50 s: expansion_cap from (1536, 1119, 1) at (153.48, 111.95)
+[planner-7] [WARN] [1795294759.997382641] [planner]: t = 41.55 s: expansion_cap from (1536, 1119, 1) at (153.48, 111.95)
+[planner-7] [WARN] [1795294769.750659652] [planner]: t = 41.60 s: expansion_cap from (1536, 1119, 1) at (153.48, 111.95)
+[gz_stepper-5] [INFO] [1795294779.799992974] [gz_stepper]: tick t = 41.650 s: waiting for /controller/ack for 10 s
+[planner-7] [WARN] [1795294779.904458100] [planner]: t = 41.65 s: expansion_cap from (1536, 1119, 1) at (153.48, 111.95)
+[gz_stepper-5] [INFO] [1795294789.956535120] [gz_stepper]: tick t = 41.700 s: waiting for /controller/ack for 10 s
+[planner-7] [WARN] [1795294790.291765001] [planner]: t = 41.70 s: expansion_cap from (1536, 1119, 1) at (153.48, 111.95)
+[gz_stepper-5] [INFO] [1795294800.348449436] [gz_stepper]: tick t = 41.750 s: waiting for /controller/ack for 10 s
+[planner-7] [WARN] [1795294800.628929404] [planner]: t = 41.75 s: expansion_cap from (1536, 1119, 1) at (153.48, 111.95)
+[planner-7] [WARN] [1795294810.659469800] [planner]: t = 41.80 s: expansion_cap from (1536, 1119, 1) at (153.48, 111.95)
+[planner-7] [WARN] [1795294820.517003981] [planner]: t = 41.85 s: expansion_cap from (1536, 1119, 1) at (153.48, 111.95)
+[planner-7] [WARN] [1795294830.102642600] [planner]: t = 41.90 s: expansion_cap from (1536, 1119, 1) at (153.48, 111.95)
+[planner-7] [WARN] [1795294839.845409739] [planner]: t = 41.95 s: expansion_cap from (1536, 1119, 1) at (153.47, 111.95)
+[gz_stepper-5] [INFO] [1795294839.887204512] [gz_stepper]: t = 42.00 s, 800 ticks, 765 ms/tick (Gazebo 64, nodes 700); last 100 ticks 5323 ms/tick (Gazebo 57, nodes 5266)
+[planner-7] [WARN] [1795294849.756856122] [planner]: t = 42.00 s: expansion_cap from (1536, 1119, 1) at (153.47, 111.95)
+[planner-7] [WARN] [1795294859.530062081] [planner]: t = 42.05 s: expansion_cap from (1536, 1119, 1) at (153.47, 111.96)
+[planner-7] [WARN] [1795294869.450780209] [planner]: t = 42.10 s: expansion_cap from (1536, 1119, 1) at (153.47, 111.96)
+[planner-7] [WARN] [1795294879.501307911] [planner]: t = 42.15 s: expansion_cap from (1536, 1119, 1) at (153.47, 111.96)
+[gz_stepper-5] [INFO] [1795294889.552483112] [gz_stepper]: tick t = 42.200 s: waiting for /controller/ack for 10 s
+[planner-7] [WARN] [1795294889.584737622] [planner]: t = 42.20 s: expansion_cap from (1536, 1119, 1) at (153.46, 111.96)
+[gz_stepper-5] [INFO] [1795294899.642988326] [gz_stepper]: tick t = 42.250 s: waiting for /controller/ack for 10 s
+[planner-7] [WARN] [1795294899.781416454] [planner]: t = 42.25 s: expansion_cap from (1536, 1119, 1) at (153.46, 111.96)
+[planner-7] [WARN] [1795294909.609433650] [planner]: t = 42.30 s: expansion_cap from (1536, 1119, 1) at (153.46, 111.96)
+[planner-7] [WARN] [1795294919.325494197] [planner]: t = 42.35 s: expansion_cap from (1536, 1119, 1) at (153.46, 111.97)
+[planner-7] [WARN] [1795294928.835367694] [planner]: t = 42.40 s: expansion_cap from (1536, 1119, 1) at (153.46, 111.97)
+[planner-7] [WARN] [1795294938.506070468] [planner]: t = 42.45 s: expansion_cap from (1536, 1119, 1) at (153.45, 111.97)
+[planner-7] [WARN] [1795294948.154141185] [planner]: t = 42.50 s: expansion_cap from (1536, 1119, 1) at (153.45, 111.97)
+[gz_stepper-5] [INFO] [1795294958.195934582] [gz_stepper]: tick t = 42.550 s: waiting for /controller/ack for 10 s
+[planner-7] [WARN] [1795294958.328551885] [planner]: t = 42.55 s: expansion_cap from (1536, 1119, 1) at (153.45, 111.97)
+[gz_stepper-5] [INFO] [1795294968.373478948] [gz_stepper]: tick t = 42.600 s: waiting for /controller/ack for 10 s
+[planner-7] [WARN] [1795294968.546534177] [planner]: t = 42.60 s: expansion_cap from (1536, 1119, 1) at (153.45, 111.97)
+wall time 750 s

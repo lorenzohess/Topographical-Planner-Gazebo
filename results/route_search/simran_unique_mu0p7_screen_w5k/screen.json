@@ -1,0 +1,212 @@
+[
+ {
+  "scenario": "m30_terrain_0018_rsrhoband_mu0p7_1",
+  "coarse_a_m": null,
+  "coarse_b_m": 93.6,
+  "band_b_m": 15.3,
+  "w4_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 98.09,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 6.4,
+   "body_lt1_m": 3.0,
+   "wall_s": 17.2
+  },
+  "w4_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 93.92,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 16.2,
+   "body_lt1_m": 6.1,
+   "wall_s": 13.2
+  },
+  "w1_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 98.09,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 6.4,
+   "body_lt1_m": 3.0,
+   "wall_s": 17.2
+  },
+  "w1_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 93.92,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 16.2,
+   "body_lt1_m": 6.1,
+   "wall_s": 13.3
+  },
+  "w0.25_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 98.09,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 6.4,
+   "body_lt1_m": 3.0,
+   "wall_s": 17.1
+  },
+  "w0.25_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 93.92,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 16.2,
+   "body_lt1_m": 6.1,
+   "wall_s": 13.4
+  },
+  "w0.05_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 98.09,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 6.4,
+   "body_lt1_m": 3.0,
+   "wall_s": 16.8
+  },
+  "w0.05_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 93.92,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 16.2,
+   "body_lt1_m": 6.1,
+   "wall_s": 13.4
+  }
+ },
+ {
+  "scenario": "m30_terrain_0018_rsrhoband_mu0p7_2",
+  "coarse_a_m": null,
+  "coarse_b_m": 76.3,
+  "band_b_m": 10.4,
+  "w4_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 78.78,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 6.4,
+   "body_lt1_m": 3.0,
+   "wall_s": 13.2
+  },
+  "w4_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 70.45,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 21.7,
+   "body_lt1_m": 7.0,
+   "wall_s": 11.5
+  },
+  "w1_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 78.78,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 6.4,
+   "body_lt1_m": 3.0,
+   "wall_s": 13.5
+  },
+  "w1_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 70.45,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 21.7,
+   "body_lt1_m": 7.0,
+   "wall_s": 11.7
+  },
+  "w0.25_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 78.78,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 6.4,
+   "body_lt1_m": 3.0,
+   "wall_s": 13.0
+  },
+  "w0.25_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 70.45,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 21.7,
+   "body_lt1_m": 7.0,
+   "wall_s": 11.9
+  },
+  "w0.05_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 78.78,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 6.4,
+   "body_lt1_m": 3.0,
+   "wall_s": 13.1
+  },
+  "w0.05_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 70.45,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 21.7,
+   "body_lt1_m": 7.0,
+   "wall_s": 11.5
+  }
+ },
+ {
+  "scenario": "m30_terrain_0103_rsrhoband_mu0p7_1",
+  "coarse_a_m": null,
+  "coarse_b_m": 50.3,
+  "band_b_m": 9.7,
+  "w4_l0": {
+   "outcome": "expansion_cap",
+   "driven_m": 0.0,
+   "rho_exp": null,
+   "body_lt1p5_m": null,
+   "body_lt1_m": null,
+   "wall_s": 14.3
+  },
+  "w4_l1": {
+   "outcome": "expansion_cap",
+   "driven_m": 0.0,
+   "rho_exp": null,
+   "body_lt1p5_m": null,
+   "body_lt1_m": null,
+   "wall_s": 13.3
+  },
+  "w1_l0": {
+   "outcome": "expansion_cap",
+   "driven_m": 0.0,
+   "rho_exp": null,
+   "body_lt1p5_m": null,
+   "body_lt1_m": null,
+   "wall_s": 13.9
+  },
+  "w1_l1": {
+   "outcome": "expansion_cap",
+   "driven_m": 0.0,
+   "rho_exp": null,
+   "body_lt1p5_m": null,
+   "body_lt1_m": null,
+   "wall_s": 13.9
+  },
+  "w0.25_l0": {
+   "outcome": "expansion_cap",
+   "driven_m": 0.0,
+   "rho_exp": null,
+   "body_lt1p5_m": null,
+   "body_lt1_m": null,
+   "wall_s": 13.9
+  },
+  "w0.25_l1": {
+   "outcome": "expansion_cap",
+   "driven_m": 0.0,
+   "rho_exp": null,
+   "body_lt1p5_m": null,
+   "body_lt1_m": null,
+   "wall_s": 13.4
+  },
+  "w0.05_l0": {
+   "outcome": "expansion_cap",
+   "driven_m": 0.0,
+   "rho_exp": null,
+   "body_lt1p5_m": null,
+   "body_lt1_m": null,
+   "wall_s": 14.3
+  },
+  "w0.05_l1": {
+   "outcome": "expansion_cap",
+   "driven_m": 0.0,
+   "rho_exp": null,
+   "body_lt1p5_m": null,
+   "body_lt1_m": null,
+   "wall_s": 13.1
+  }
+ }
+]

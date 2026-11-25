@@ -1,0 +1,619 @@
+{
+ "package": "/home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/maps/env1km",
+ "kind": "both",
+ "mu": 0.5,
+ "A": {
+  "costfield.risk_lambda": 0.0,
+  "tilt.enabled": true,
+  "tilt.risk_lambda": 0.0
+ },
+ "B": {
+  "costfield.risk_lambda": 1.0,
+  "tilt.enabled": true,
+  "tilt.risk_lambda": 1.0
+ },
+ "pairs": 900,
+ "candidates": 202,
+ "top": [
+  {
+   "scenario": "env1km_full_rsbothh_mu0p5_1",
+   "start": [
+    278.5,
+    56.5,
+    1.5708
+   ],
+   "goal": [
+    270.5,
+    181.5
+   ],
+   "straight_m": 125.3,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 455.7,
+   "len_b_m": 148.5,
+   "saving": 0.674,
+   "apart_m": 181.5,
+   "risky_b_m": 23.0
+  },
+  {
+   "scenario": "env1km_full_rsbothh_mu0p5_2",
+   "start": [
+    272.5,
+    24.5,
+    0.7854
+   ],
+   "goal": [
+    270.5,
+    181.5
+   ],
+   "straight_m": 157.0,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 462.9,
+   "len_b_m": 183.0,
+   "saving": 0.605,
+   "apart_m": 181.5,
+   "risky_b_m": 23.0
+  },
+  {
+   "scenario": "env1km_full_rsbothh_mu0p5_3",
+   "start": [
+    268.5,
+    158.5,
+    -0.6747
+   ],
+   "goal": [
+    415.5,
+    93.5
+   ],
+   "straight_m": 160.7,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 462.8,
+   "len_b_m": 183.9,
+   "saving": 0.603,
+   "apart_m": 134.2,
+   "risky_b_m": 7.0
+  },
+  {
+   "scenario": "env1km_full_rsbothh_mu0p5_4",
+   "start": [
+    268.5,
+    158.5,
+    -0.6747
+   ],
+   "goal": [
+    448.5,
+    127.5
+   ],
+   "straight_m": 182.6,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 483.4,
+   "len_b_m": 210.7,
+   "saving": 0.564,
+   "apart_m": 134.2,
+   "risky_b_m": 9.0
+  },
+  {
+   "scenario": "env1km_full_rsbothh_mu0p5_5",
+   "start": [
+    438.5,
+    46.5,
+    2.3562
+   ],
+   "goal": [
+    270.5,
+    181.5
+   ],
+   "straight_m": 215.5,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 493.1,
+   "len_b_m": 247.9,
+   "saving": 0.497,
+   "apart_m": 114.7,
+   "risky_b_m": 18.0
+  },
+  {
+   "scenario": "env1km_full_rsbothh_mu0p5_6",
+   "start": [
+    445.5,
+    107.5,
+    2.3562
+   ],
+   "goal": [
+    270.5,
+    181.5
+   ],
+   "straight_m": 190.0,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 465.5,
+   "len_b_m": 237.6,
+   "saving": 0.49,
+   "apart_m": 114.7,
+   "risky_b_m": 17.0
+  },
+  {
+   "scenario": "env1km_full_rsbothh_mu0p5_7",
+   "start": [
+    414.5,
+    124.5,
+    2.3562
+   ],
+   "goal": [
+    270.5,
+    181.5
+   ],
+   "straight_m": 154.9,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 427.4,
+   "len_b_m": 199.6,
+   "saving": 0.533,
+   "apart_m": 114.7,
+   "risky_b_m": 17.0
+  },
+  {
+   "scenario": "env1km_full_rsbothh_mu0p5_8",
+   "start": [
+    713.5,
+    96.5,
+    2.3562
+   ],
+   "goal": [
+    767.5,
+    195.5
+   ],
+   "straight_m": 112.8,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 374.3,
+   "len_b_m": 158.5,
+   "saving": 0.576,
+   "apart_m": 108.2,
+   "risky_b_m": 6.0
+  },
+  {
+   "scenario": "env1km_full_rsbothh_mu0p5_9",
+   "start": [
+    275.5,
+    186.5,
+    -1.5708
+   ],
+   "goal": [
+    208.5,
+    36.5
+   ],
+   "straight_m": 164.3,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 404.5,
+   "len_b_m": 193.9,
+   "saving": 0.521,
+   "apart_m": 154.2,
+   "risky_b_m": 6.0
+  },
+  {
+   "scenario": "env1km_full_rsbothh_mu0p5_10",
+   "start": [
+    652.5,
+    172.5,
+    -2.3562
+   ],
+   "goal": [
+    747.5,
+    50.5
+   ],
+   "straight_m": 154.6,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 396.6,
+   "len_b_m": 188.4,
+   "saving": 0.525,
+   "apart_m": 84.5,
+   "risky_b_m": 19.0
+  },
+  {
+   "scenario": "env1km_full_rsbothh_mu0p5_11",
+   "start": [
+    226.5,
+    170.5,
+    -0.3805
+   ],
+   "goal": [
+    373.5,
+    96.5
+   ],
+   "straight_m": 164.6,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 390.9,
+   "len_b_m": 183.5,
+   "saving": 0.531,
+   "apart_m": 110.9,
+   "risky_b_m": 12.0
+  },
+  {
+   "scenario": "env1km_full_rsbothh_mu0p5_12",
+   "start": [
+    693.5,
+    101.5,
+    1.3734
+   ],
+   "goal": [
+    802.5,
+    200.5
+   ],
+   "straight_m": 147.2,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 390.9,
+   "len_b_m": 184.0,
+   "saving": 0.529,
+   "apart_m": 108.2,
+   "risky_b_m": 7.0
+  },
+  {
+   "scenario": "env1km_full_rsbothh_mu0p5_13",
+   "start": [
+    199.5,
+    48.5,
+    0.3805
+   ],
+   "goal": [
+    270.5,
+    181.5
+   ],
+   "straight_m": 150.8,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 387.6,
+   "len_b_m": 188.5,
+   "saving": 0.514,
+   "apart_m": 170.8,
+   "risky_b_m": 10.0
+  },
+  {
+   "scenario": "env1km_full_rsbothh_mu0p5_14",
+   "start": [
+    231.5,
+    196.5,
+    -0.7854
+   ],
+   "goal": [
+    306.5,
+    10.5
+   ],
+   "straight_m": 200.6,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 422.6,
+   "len_b_m": 230.3,
+   "saving": 0.455,
+   "apart_m": 86.1,
+   "risky_b_m": 6.0
+  },
+  {
+   "scenario": "env1km_full_rsbothh_mu0p5_15",
+   "start": [
+    691.5,
+    79.5,
+    1.0304
+   ],
+   "goal": [
+    694.5,
+    294.5
+   ],
+   "straight_m": 215.0,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 648.1,
+   "len_b_m": 457.7,
+   "saving": 0.294,
+   "apart_m": 108.2,
+   "risky_b_m": 12.0
+  },
+  {
+   "scenario": "env1km_full_rsbothh_mu0p5_16",
+   "start": [
+    267.5,
+    164.5,
+    -0.7854
+   ],
+   "goal": [
+    164.5,
+    14.5
+   ],
+   "straight_m": 182.0,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 411.7,
+   "len_b_m": 221.8,
+   "saving": 0.461,
+   "apart_m": 154.2,
+   "risky_b_m": 6.0
+  },
+  {
+   "scenario": "env1km_full_rsbothh_mu0p5_17",
+   "start": [
+    707.5,
+    38.5,
+    2.2455
+   ],
+   "goal": [
+    730.5,
+    131.5
+   ],
+   "straight_m": 95.8,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 336.2,
+   "len_b_m": 152.2,
+   "saving": 0.547,
+   "apart_m": 108.2,
+   "risky_b_m": 7.0
+  },
+  {
+   "scenario": "env1km_full_rsbothh_mu0p5_18",
+   "start": [
+    667.5,
+    198.5,
+    -2.3562
+   ],
+   "goal": [
+    747.5,
+    50.5
+   ],
+   "straight_m": 168.2,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 402.5,
+   "len_b_m": 220.6,
+   "saving": 0.452,
+   "apart_m": 84.3,
+   "risky_b_m": 18.0
+  },
+  {
+   "scenario": "env1km_full_rsbothh_mu0p5_19",
+   "start": [
+    394.5,
+    139.5,
+    2.9442
+   ],
+   "goal": [
+    221.5,
+    184.5
+   ],
+   "straight_m": 178.8,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 390.7,
+   "len_b_m": 208.8,
+   "saving": 0.466,
+   "apart_m": 96.4,
+   "risky_b_m": 19.0
+  },
+  {
+   "scenario": "env1km_full_rsbothh_mu0p5_20",
+   "start": [
+    251.5,
+    41.5,
+    0.7854
+   ],
+   "goal": [
+    221.5,
+    184.5
+   ],
+   "straight_m": 146.1,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 383.8,
+   "len_b_m": 202.6,
+   "saving": 0.472,
+   "apart_m": 133.7,
+   "risky_b_m": 22.0
+  },
+  {
+   "scenario": "env1km_full_rsbothh_mu0p5_21",
+   "start": [
+    669.5,
+    107.5,
+    0.7854
+   ],
+   "goal": [
+    802.5,
+    200.5
+   ],
+   "straight_m": 162.3,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 367.8,
+   "len_b_m": 194.5,
+   "saving": 0.471,
+   "apart_m": 94.0,
+   "risky_b_m": 6.0
+  },
+  {
+   "scenario": "env1km_full_rsbothh_mu0p5_22",
+   "start": [
+    698.5,
+    80.5,
+    2.2455
+   ],
+   "goal": [
+    802.5,
+    200.5
+   ],
+   "straight_m": 158.8,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 376.0,
+   "len_b_m": 206.2,
+   "saving": 0.452,
+   "apart_m": 166.8,
+   "risky_b_m": 7.0
+  },
+  {
+   "scenario": "env1km_full_rsbothh_mu0p5_23",
+   "start": [
+    733.5,
+    89.5,
+    2.3562
+   ],
+   "goal": [
+    694.5,
+    294.5
+   ],
+   "straight_m": 208.7,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 636.9,
+   "len_b_m": 468.8,
+   "saving": 0.264,
+   "apart_m": 136.3,
+   "risky_b_m": 14.0
+  },
+  {
+   "scenario": "env1km_full_rsbothh_mu0p5_24",
+   "start": [
+    236.5,
+    213.5,
+    -0.7854
+   ],
+   "goal": [
+    344.5,
+    23.5
+   ],
+   "straight_m": 218.5,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 402.5,
+   "len_b_m": 237.1,
+   "saving": 0.411,
+   "apart_m": 71.2,
+   "risky_b_m": 9.0
+  },
+  {
+   "scenario": "env1km_full_rsbothh_mu0p5_25",
+   "start": [
+    682.5,
+    57.5,
+    0.7854
+   ],
+   "goal": [
+    767.5,
+    195.5
+   ],
+   "straight_m": 162.1,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 359.4,
+   "len_b_m": 195.5,
+   "saving": 0.456,
+   "apart_m": 108.2,
+   "risky_b_m": 6.0
+  },
+  {
+   "scenario": "env1km_full_rsbothh_mu0p5_26",
+   "start": [
+    363.5,
+    287.5,
+    3.1416
+   ],
+   "goal": [
+    468.5,
+    171.5
+   ],
+   "straight_m": 156.5,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 375.9,
+   "len_b_m": 218.4,
+   "saving": 0.419,
+   "apart_m": 87.1,
+   "risky_b_m": 25.0
+  },
+  {
+   "scenario": "env1km_full_rsbothh_mu0p5_27",
+   "start": [
+    681.5,
+    173.5,
+    -2.3562
+   ],
+   "goal": [
+    693.5,
+    2.5
+   ],
+   "straight_m": 171.4,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 390.2,
+   "len_b_m": 234.7,
+   "saving": 0.399,
+   "apart_m": 87.2,
+   "risky_b_m": 10.0
+  },
+  {
+   "scenario": "env1km_full_rsbothh_mu0p5_28",
+   "start": [
+    697.5,
+    64.5,
+    2.1112
+   ],
+   "goal": [
+    711.5,
+    253.5
+   ],
+   "straight_m": 189.5,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 406.0,
+   "len_b_m": 251.1,
+   "saving": 0.382,
+   "apart_m": 132.9,
+   "risky_b_m": 8.0
+  },
+  {
+   "scenario": "env1km_full_rsbothh_mu0p5_29",
+   "start": [
+    663.5,
+    80.5,
+    0.7854
+   ],
+   "goal": [
+    776.5,
+    162.5
+   ],
+   "straight_m": 139.6,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 329.6,
+   "len_b_m": 175.7,
+   "saving": 0.467,
+   "apart_m": 96.6,
+   "risky_b_m": 8.0
+  },
+  {
+   "scenario": "env1km_full_rsbothh_mu0p5_30",
+   "start": [
+    703.5,
+    84.5,
+    1.9513
+   ],
+   "goal": [
+    834.5,
+    242.5
+   ],
+   "straight_m": 205.2,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 406.7,
+   "len_b_m": 252.8,
+   "saving": 0.378,
+   "apart_m": 163.7,
+   "risky_b_m": 6.0
+  }
+ ]
+}

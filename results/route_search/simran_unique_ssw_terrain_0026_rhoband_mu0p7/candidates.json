@@ -1,0 +1,111 @@
+{
+ "package": "/home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/maps/simran_unique",
+ "kind": "rho",
+ "mu": 0.7,
+ "A": {
+  "costfield.risk_lambda": 0.0,
+  "tilt.enabled": true,
+  "tilt.risk_lambda": 0.5,
+  "tilt.risk_weight": 4.0,
+  "costfield.risk_weight": 0.5
+ },
+ "B": {
+  "costfield.risk_lambda": 1.0,
+  "tilt.enabled": true,
+  "tilt.risk_lambda": 0.5,
+  "tilt.risk_weight": 4.0,
+  "costfield.risk_weight": 0.5
+ },
+ "pairs": 600,
+ "candidates": 516,
+ "top": [
+  {
+   "scenario": "ssw_terrain_0026_rsrhoband_mu0p7_1",
+   "start": [
+    12.5,
+    10.5,
+    1.0304
+   ],
+   "goal": [
+    72.5,
+    15.5
+   ],
+   "straight_m": 60.2,
+   "feasible_a": false,
+   "feasible_b": true,
+   "len_a_m": null,
+   "len_b_m": 104.5,
+   "saving": 1.0,
+   "apart_m": Infinity,
+   "risky_b_m": 38.0,
+   "band_a_m": 0.0,
+   "band_b_m": 16.1
+  },
+  {
+   "scenario": "ssw_terrain_0026_rsrhoband_mu0p7_2",
+   "start": [
+    13.5,
+    18.5,
+    1.1903
+   ],
+   "goal": [
+    69.5,
+    63.5
+   ],
+   "straight_m": 71.8,
+   "feasible_a": false,
+   "feasible_b": true,
+   "len_a_m": null,
+   "len_b_m": 78.7,
+   "saving": 1.0,
+   "apart_m": Infinity,
+   "risky_b_m": 27.0,
+   "band_a_m": 0.0,
+   "band_b_m": 12.9
+  },
+  {
+   "scenario": "ssw_terrain_0026_rsrhoband_mu0p7_3",
+   "start": [
+    11.5,
+    21.5,
+    0.7854
+   ],
+   "goal": [
+    74.5,
+    11.5
+   ],
+   "straight_m": 63.8,
+   "feasible_a": false,
+   "feasible_b": true,
+   "len_a_m": null,
+   "len_b_m": 98.8,
+   "saving": 1.0,
+   "apart_m": Infinity,
+   "risky_b_m": 31.0,
+   "band_a_m": 0.0,
+   "band_b_m": 12.3
+  },
+  {
+   "scenario": "ssw_terrain_0026_rsrhoband_mu0p7_4",
+   "start": [
+    58.5,
+    18.5,
+    0.1974
+   ],
+   "goal": [
+    13.5,
+    10.5
+   ],
+   "straight_m": 45.7,
+   "feasible_a": false,
+   "feasible_b": true,
+   "len_a_m": null,
+   "len_b_m": 109.7,
+   "saving": 1.0,
+   "apart_m": Infinity,
+   "risky_b_m": 35.0,
+   "band_a_m": 0.0,
+   "band_b_m": 12.3
+  }
+ ]
+}

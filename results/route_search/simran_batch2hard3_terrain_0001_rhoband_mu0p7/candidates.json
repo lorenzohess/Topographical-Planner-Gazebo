@@ -1,0 +1,89 @@
+{
+ "package": "/home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/maps/simran_batch2hard3",
+ "kind": "rho",
+ "mu": 0.7,
+ "A": {
+  "costfield.risk_lambda": 0.0,
+  "tilt.enabled": true,
+  "tilt.risk_lambda": 0.5,
+  "tilt.risk_weight": 4.0,
+  "costfield.risk_weight": 0.5
+ },
+ "B": {
+  "costfield.risk_lambda": 1.0,
+  "tilt.enabled": true,
+  "tilt.risk_lambda": 0.5,
+  "tilt.risk_weight": 4.0,
+  "costfield.risk_weight": 0.5
+ },
+ "pairs": 600,
+ "candidates": 6,
+ "top": [
+  {
+   "scenario": "terrain_0001_rsrhoband_mu0p7_1",
+   "start": [
+    88.5,
+    75.5,
+    -2.2455
+   ],
+   "goal": [
+    54.5,
+    51.5
+   ],
+   "straight_m": 41.6,
+   "feasible_a": false,
+   "feasible_b": true,
+   "len_a_m": null,
+   "len_b_m": 56.4,
+   "saving": 1.0,
+   "apart_m": Infinity,
+   "risky_b_m": 21.0,
+   "band_a_m": 0.0,
+   "band_b_m": 9.6
+  },
+  {
+   "scenario": "terrain_0001_rsrhoband_mu0p7_2",
+   "start": [
+    51.5,
+    52.5,
+    -0.6747
+   ],
+   "goal": [
+    89.5,
+    73.5
+   ],
+   "straight_m": 43.4,
+   "feasible_a": false,
+   "feasible_b": true,
+   "len_a_m": null,
+   "len_b_m": 59.4,
+   "saving": 1.0,
+   "apart_m": Infinity,
+   "risky_b_m": 23.0,
+   "band_a_m": 0.0,
+   "band_b_m": 9.0
+  },
+  {
+   "scenario": "terrain_0001_rsrhoband_mu0p7_3",
+   "start": [
+    32.5,
+    46.5,
+    -1.9513
+   ],
+   "goal": [
+    13.5,
+    10.5
+   ],
+   "straight_m": 40.7,
+   "feasible_a": false,
+   "feasible_b": true,
+   "len_a_m": null,
+   "len_b_m": 48.2,
+   "saving": 1.0,
+   "apart_m": Infinity,
+   "risky_b_m": 9.0,
+   "band_a_m": 0.0,
+   "band_b_m": 2.7
+  }
+ ]
+}

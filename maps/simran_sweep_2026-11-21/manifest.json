@@ -1,0 +1,614 @@
+{
+ "terrain_0000": {
+  "variant": "base",
+  "factor": "base",
+  "value": "-",
+  "seed": 20000,
+  "overrides": {
+   "size": 650,
+   "layer_2_scale": 3.5,
+   "blur_sigma": 4,
+   "D1": 2.6,
+   "D2": 2.75,
+   "D3": 2.9,
+   "M1": 280,
+   "M2": 280,
+   "M3": 280
+  },
+  "rocks": false
+ },
+ "terrain_0001": {
+  "variant": "base",
+  "factor": "base",
+  "value": "-",
+  "seed": 20007,
+  "overrides": {
+   "size": 650,
+   "layer_2_scale": 3.5,
+   "blur_sigma": 4,
+   "D1": 2.6,
+   "D2": 2.75,
+   "D3": 2.9,
+   "M1": 280,
+   "M2": 280,
+   "M3": 280
+  },
+  "rocks": false
+ },
+ "terrain_0002": {
+  "variant": "blur_2",
+  "factor": "blur_sigma",
+  "value": 2,
+  "seed": 20000,
+  "overrides": {
+   "size": 650,
+   "layer_2_scale": 3.5,
+   "blur_sigma": 2,
+   "D1": 2.6,
+   "D2": 2.75,
+   "D3": 2.9,
+   "M1": 280,
+   "M2": 280,
+   "M3": 280
+  },
+  "rocks": false
+ },
+ "terrain_0003": {
+  "variant": "blur_2",
+  "factor": "blur_sigma",
+  "value": 2,
+  "seed": 20007,
+  "overrides": {
+   "size": 650,
+   "layer_2_scale": 3.5,
+   "blur_sigma": 2,
+   "D1": 2.6,
+   "D2": 2.75,
+   "D3": 2.9,
+   "M1": 280,
+   "M2": 280,
+   "M3": 280
+  },
+  "rocks": false
+ },
+ "terrain_0004": {
+  "variant": "blur_6",
+  "factor": "blur_sigma",
+  "value": 6,
+  "seed": 20000,
+  "overrides": {
+   "size": 650,
+   "layer_2_scale": 3.5,
+   "blur_sigma": 6,
+   "D1": 2.6,
+   "D2": 2.75,
+   "D3": 2.9,
+   "M1": 280,
+   "M2": 280,
+   "M3": 280
+  },
+  "rocks": false
+ },
+ "terrain_0005": {
+  "variant": "blur_6",
+  "factor": "blur_sigma",
+  "value": 6,
+  "seed": 20007,
+  "overrides": {
+   "size": 650,
+   "layer_2_scale": 3.5,
+   "blur_sigma": 6,
+   "D1": 2.6,
+   "D2": 2.75,
+   "D3": 2.9,
+   "M1": 280,
+   "M2": 280,
+   "M3": 280
+  },
+  "rocks": false
+ },
+ "terrain_0006": {
+  "variant": "blur_8",
+  "factor": "blur_sigma",
+  "value": 8,
+  "seed": 20000,
+  "overrides": {
+   "size": 650,
+   "layer_2_scale": 3.5,
+   "blur_sigma": 8,
+   "D1": 2.6,
+   "D2": 2.75,
+   "D3": 2.9,
+   "M1": 280,
+   "M2": 280,
+   "M3": 280
+  },
+  "rocks": false
+ },
+ "terrain_0007": {
+  "variant": "blur_8",
+  "factor": "blur_sigma",
+  "value": 8,
+  "seed": 20007,
+  "overrides": {
+   "size": 650,
+   "layer_2_scale": 3.5,
+   "blur_sigma": 8,
+   "D1": 2.6,
+   "D2": 2.75,
+   "D3": 2.9,
+   "M1": 280,
+   "M2": 280,
+   "M3": 280
+  },
+  "rocks": false
+ },
+ "terrain_0008": {
+  "variant": "relief_2",
+  "factor": "layer_2_scale",
+  "value": 2,
+  "seed": 20000,
+  "overrides": {
+   "size": 650,
+   "layer_2_scale": 2,
+   "blur_sigma": 4,
+   "D1": 2.6,
+   "D2": 2.75,
+   "D3": 2.9,
+   "M1": 280,
+   "M2": 280,
+   "M3": 280
+  },
+  "rocks": false
+ },
+ "terrain_0009": {
+  "variant": "relief_2",
+  "factor": "layer_2_scale",
+  "value": 2,
+  "seed": 20007,
+  "overrides": {
+   "size": 650,
+   "layer_2_scale": 2,
+   "blur_sigma": 4,
+   "D1": 2.6,
+   "D2": 2.75,
+   "D3": 2.9,
+   "M1": 280,
+   "M2": 280,
+   "M3": 280
+  },
+  "rocks": false
+ },
+ "terrain_0010": {
+  "variant": "relief_3",
+  "factor": "layer_2_scale",
+  "value": 3,
+  "seed": 20000,
+  "overrides": {
+   "size": 650,
+   "layer_2_scale": 3,
+   "blur_sigma": 4,
+   "D1": 2.6,
+   "D2": 2.75,
+   "D3": 2.9,
+   "M1": 280,
+   "M2": 280,
+   "M3": 280
+  },
+  "rocks": false
+ },
+ "terrain_0011": {
+  "variant": "relief_3",
+  "factor": "layer_2_scale",
+  "value": 3,
+  "seed": 20007,
+  "overrides": {
+   "size": 650,
+   "layer_2_scale": 3,
+   "blur_sigma": 4,
+   "D1": 2.6,
+   "D2": 2.75,
+   "D3": 2.9,
+   "M1": 280,
+   "M2": 280,
+   "M3": 280
+  },
+  "rocks": false
+ },
+ "terrain_0012": {
+  "variant": "relief_4",
+  "factor": "layer_2_scale",
+  "value": 4,
+  "seed": 20000,
+  "overrides": {
+   "size": 650,
+   "layer_2_scale": 4,
+   "blur_sigma": 4,
+   "D1": 2.6,
+   "D2": 2.75,
+   "D3": 2.9,
+   "M1": 280,
+   "M2": 280,
+   "M3": 280
+  },
+  "rocks": false
+ },
+ "terrain_0013": {
+  "variant": "relief_4",
+  "factor": "layer_2_scale",
+  "value": 4,
+  "seed": 20007,
+  "overrides": {
+   "size": 650,
+   "layer_2_scale": 4,
+   "blur_sigma": 4,
+   "D1": 2.6,
+   "D2": 2.75,
+   "D3": 2.9,
+   "M1": 280,
+   "M2": 280,
+   "M3": 280
+  },
+  "rocks": false
+ },
+ "terrain_0014": {
+  "variant": "relief_5",
+  "factor": "layer_2_scale",
+  "value": 5,
+  "seed": 20000,
+  "overrides": {
+   "size": 650,
+   "layer_2_scale": 5,
+   "blur_sigma": 4,
+   "D1": 2.6,
+   "D2": 2.75,
+   "D3": 2.9,
+   "M1": 280,
+   "M2": 280,
+   "M3": 280
+  },
+  "rocks": false
+ },
+ "terrain_0015": {
+  "variant": "relief_5",
+  "factor": "layer_2_scale",
+  "value": 5,
+  "seed": 20007,
+  "overrides": {
+   "size": 650,
+   "layer_2_scale": 5,
+   "blur_sigma": 4,
+   "D1": 2.6,
+   "D2": 2.75,
+   "D3": 2.9,
+   "M1": 280,
+   "M2": 280,
+   "M3": 280
+  },
+  "rocks": false
+ },
+ "terrain_0016": {
+  "variant": "size_500",
+  "factor": "size",
+  "value": 500,
+  "seed": 20000,
+  "overrides": {
+   "size": 500,
+   "layer_2_scale": 3.5,
+   "blur_sigma": 4,
+   "D1": 2.6,
+   "D2": 2.75,
+   "D3": 2.9,
+   "M1": 280,
+   "M2": 280,
+   "M3": 280
+  },
+  "rocks": false
+ },
+ "terrain_0017": {
+  "variant": "size_500",
+  "factor": "size",
+  "value": 500,
+  "seed": 20007,
+  "overrides": {
+   "size": 500,
+   "layer_2_scale": 3.5,
+   "blur_sigma": 4,
+   "D1": 2.6,
+   "D2": 2.75,
+   "D3": 2.9,
+   "M1": 280,
+   "M2": 280,
+   "M3": 280
+  },
+  "rocks": false
+ },
+ "terrain_0018": {
+  "variant": "size_800",
+  "factor": "size",
+  "value": 800,
+  "seed": 20000,
+  "overrides": {
+   "size": 800,
+   "layer_2_scale": 3.5,
+   "blur_sigma": 4,
+   "D1": 2.6,
+   "D2": 2.75,
+   "D3": 2.9,
+   "M1": 280,
+   "M2": 280,
+   "M3": 280
+  },
+  "rocks": false
+ },
+ "terrain_0019": {
+  "variant": "size_800",
+  "factor": "size",
+  "value": 800,
+  "seed": 20007,
+  "overrides": {
+   "size": 800,
+   "layer_2_scale": 3.5,
+   "blur_sigma": 4,
+   "D1": 2.6,
+   "D2": 2.75,
+   "D3": 2.9,
+   "M1": 280,
+   "M2": 280,
+   "M3": 280
+  },
+  "rocks": false
+ },
+ "terrain_0020": {
+  "variant": "size_950",
+  "factor": "size",
+  "value": 950,
+  "seed": 20000,
+  "overrides": {
+   "size": 950,
+   "layer_2_scale": 3.5,
+   "blur_sigma": 4,
+   "D1": 2.6,
+   "D2": 2.75,
+   "D3": 2.9,
+   "M1": 280,
+   "M2": 280,
+   "M3": 280
+  },
+  "rocks": false
+ },
+ "terrain_0021": {
+  "variant": "size_950",
+  "factor": "size",
+  "value": 950,
+  "seed": 20007,
+  "overrides": {
+   "size": 950,
+   "layer_2_scale": 3.5,
+   "blur_sigma": 4,
+   "D1": 2.6,
+   "D2": 2.75,
+   "D3": 2.9,
+   "M1": 280,
+   "M2": 280,
+   "M3": 280
+  },
+  "rocks": false
+ },
+ "terrain_0022": {
+  "variant": "D_low",
+  "factor": "D",
+  "value": "2.45/2.6/2.75",
+  "seed": 20000,
+  "overrides": {
+   "size": 650,
+   "layer_2_scale": 3.5,
+   "blur_sigma": 4,
+   "D1": 2.45,
+   "D2": 2.6,
+   "D3": 2.75,
+   "M1": 280,
+   "M2": 280,
+   "M3": 280
+  },
+  "rocks": false
+ },
+ "terrain_0023": {
+  "variant": "D_low",
+  "factor": "D",
+  "value": "2.45/2.6/2.75",
+  "seed": 20007,
+  "overrides": {
+   "size": 650,
+   "layer_2_scale": 3.5,
+   "blur_sigma": 4,
+   "D1": 2.45,
+   "D2": 2.6,
+   "D3": 2.75,
+   "M1": 280,
+   "M2": 280,
+   "M3": 280
+  },
+  "rocks": false
+ },
+ "terrain_0024": {
+  "variant": "D_high",
+  "factor": "D",
+  "value": "2.7/2.85/2.95",
+  "seed": 20000,
+  "overrides": {
+   "size": 650,
+   "layer_2_scale": 3.5,
+   "blur_sigma": 4,
+   "D1": 2.7,
+   "D2": 2.85,
+   "D3": 2.95,
+   "M1": 280,
+   "M2": 280,
+   "M3": 280
+  },
+  "rocks": false
+ },
+ "terrain_0025": {
+  "variant": "D_high",
+  "factor": "D",
+  "value": "2.7/2.85/2.95",
+  "seed": 20007,
+  "overrides": {
+   "size": 650,
+   "layer_2_scale": 3.5,
+   "blur_sigma": 4,
+   "D1": 2.7,
+   "D2": 2.85,
+   "D3": 2.95,
+   "M1": 280,
+   "M2": 280,
+   "M3": 280
+  },
+  "rocks": false
+ },
+ "terrain_0026": {
+  "variant": "M_4",
+  "factor": "M",
+  "value": 4,
+  "seed": 20000,
+  "overrides": {
+   "size": 650,
+   "layer_2_scale": 3.5,
+   "blur_sigma": 4,
+   "D1": 2.6,
+   "D2": 2.75,
+   "D3": 2.9,
+   "M1": 4,
+   "M2": 4,
+   "M3": 4
+  },
+  "rocks": false
+ },
+ "terrain_0027": {
+  "variant": "M_4",
+  "factor": "M",
+  "value": 4,
+  "seed": 20007,
+  "overrides": {
+   "size": 650,
+   "layer_2_scale": 3.5,
+   "blur_sigma": 4,
+   "D1": 2.6,
+   "D2": 2.75,
+   "D3": 2.9,
+   "M1": 4,
+   "M2": 4,
+   "M3": 4
+  },
+  "rocks": false
+ },
+ "terrain_0028": {
+  "variant": "M_8",
+  "factor": "M",
+  "value": 8,
+  "seed": 20000,
+  "overrides": {
+   "size": 650,
+   "layer_2_scale": 3.5,
+   "blur_sigma": 4,
+   "D1": 2.6,
+   "D2": 2.75,
+   "D3": 2.9,
+   "M1": 8,
+   "M2": 8,
+   "M3": 8
+  },
+  "rocks": false
+ },
+ "terrain_0029": {
+  "variant": "M_8",
+  "factor": "M",
+  "value": 8,
+  "seed": 20007,
+  "overrides": {
+   "size": 650,
+   "layer_2_scale": 3.5,
+   "blur_sigma": 4,
+   "D1": 2.6,
+   "D2": 2.75,
+   "D3": 2.9,
+   "M1": 8,
+   "M2": 8,
+   "M3": 8
+  },
+  "rocks": false
+ },
+ "terrain_0030": {
+  "variant": "M_32",
+  "factor": "M",
+  "value": 32,
+  "seed": 20000,
+  "overrides": {
+   "size": 650,
+   "layer_2_scale": 3.5,
+   "blur_sigma": 4,
+   "D1": 2.6,
+   "D2": 2.75,
+   "D3": 2.9,
+   "M1": 32,
+   "M2": 32,
+   "M3": 32
+  },
+  "rocks": false
+ },
+ "terrain_0031": {
+  "variant": "M_32",
+  "factor": "M",
+  "value": 32,
+  "seed": 20007,
+  "overrides": {
+   "size": 650,
+   "layer_2_scale": 3.5,
+   "blur_sigma": 4,
+   "D1": 2.6,
+   "D2": 2.75,
+   "D3": 2.9,
+   "M1": 32,
+   "M2": 32,
+   "M3": 32
+  },
+  "rocks": false
+ },
+ "terrain_0032": {
+  "variant": "rocks_on",
+  "factor": "rocks",
+  "value": "on (hard tier, 4 libraries)",
+  "seed": 20000,
+  "overrides": {
+   "size": 650,
+   "layer_2_scale": 3.5,
+   "blur_sigma": 4,
+   "D1": 2.6,
+   "D2": 2.75,
+   "D3": 2.9,
+   "M1": 280,
+   "M2": 280,
+   "M3": 280
+  },
+  "rocks": true
+ },
+ "terrain_0033": {
+  "variant": "rocks_on",
+  "factor": "rocks",
+  "value": "on (hard tier, 4 libraries)",
+  "seed": 20007,
+  "overrides": {
+   "size": 650,
+   "layer_2_scale": 3.5,
+   "blur_sigma": 4,
+   "D1": 2.6,
+   "D2": 2.75,
+   "D3": 2.9,
+   "M1": 280,
+   "M2": 280,
+   "M3": 280
+  },
+  "rocks": true
+ }
+}

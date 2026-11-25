@@ -161,3 +161,12 @@ def test_config_section_and_design_mu():
         on = load_config("terrain_0100_sw_ne", 0.7, {"tilt.enabled": True, "tilt.risk_lambda": lam})
         assert on["lattice"]["design_mu"] == pytest.approx(0.7 / 1.5)        # / m_safe
     assert on["costfield"]["dynamic_check"] is True
+
+
+def test_tilt_risk_weight():
+    from lattice_loop.maps import load_config
+    base = load_config("terrain_0100_sw_ne", 0.7, {"tilt.enabled": True, "costfield.risk_weight": 0.5})
+    assert tl.Params.from_cfg(base).w == 0.5                                  # falls back to the rho weight
+    own = load_config("terrain_0100_sw_ne", 0.7, {"tilt.enabled": True, "costfield.risk_weight": 0.5,
+                                                   "tilt.risk_weight": 4.0})
+    assert tl.Params.from_cfg(own).w == 4.0 and own["costfield"]["risk_weight"] == 0.5

@@ -1,0 +1,29 @@
+{
+ "name": "desktop_rsrhobandt_mu0p7_4_mu0p7_lam1_rw0p25",
+ "scenario": "ssw_terrain_0027_rsrhobandt_mu0p7_4",
+ "route": "rsrhobandt_mu0p7_4",
+ "params": {
+  "rocks": true,
+  "planner.max_expansions": 5000,
+  "tilt.enabled": true,
+  "tilt.risk_lambda": 0.5,
+  "tilt.risk_weight": 4.0,
+  "costfield.geometric_check": true,
+  "costfield.dynamic_check": true,
+  "vehicle.speed_kmh": 10,
+  "window_m": 30,
+  "mu": 0.7,
+  "costfield.risk_lambda": 1.0,
+  "costfield.risk_weight": 0.25,
+  "max_sim_time_s": 121
+ },
+ "keys": [
+  "mu",
+  "costfield.risk_lambda",
+  "costfield.risk_weight"
+ ],
+ "wall_s": 57.4,
+ "attempt": 1,
+ "wall_limit_s": 543,
+ "code": "6e23e17c4d"
+}

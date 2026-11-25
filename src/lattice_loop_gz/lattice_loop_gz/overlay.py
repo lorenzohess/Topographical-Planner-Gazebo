@@ -15,10 +15,12 @@ For each frame, the tick of run.npz at the frame's sim time gives:
     to base_link (mrzr_box.urdf.xacro: 6 m behind, 2.6 m above, 0.12 rad down, 1.4 rad wide,
     1280 x 720). Ground heights: terrain/<dataset>/heightmap.npy, relative to the ground under the
     vehicle (base_link is 0.319 m above it). The path is not hidden behind terrain or rocks.
-  - a label with the setting of the tilt check (the caption can be too long for the frame);
+  - two labels: the setting of the tilt check, and the ρ risk setting (costfield.risk_lambda and
+    costfield.risk_weight); the caption can be too long for the frame;
   - the gauges: the measured speed |v|, the planner's speed cap v_plan, the controller's speed
-    command v_cmd (R in reverse), and the tilt margin m (tilt.py) with the measured a_y = v * yaw rate
-    at the run's mu; marks at m = 1 and m = 1.5.
+    command v_cmd (R in reverse), the tilt margin m (tilt.py) with the measured a_y = v * yaw rate
+    at the run's mu (marks at m = 1 and m = 1.5), and ρ at the vehicle's pose and heading (the PRMM
+    of the run, as analyze.cost_field reads it; marks at 0.9 and 1.5).
 The controller sends a speed command (cmd_vel), not a throttle: the Gazebo drive turns it into
 wheel torque. Thus the command bar is the nearest value to a throttle that the loop has.
 """
@@ -143,6 +145,15 @@ def overlay(rec: Path) -> int:
     except FileNotFoundError:
         layers = None
     v_max = max(30 / 3.6, float(np.max(col['v_plan'])), float(np.max(np.abs(col['v'])))) * 1.05
+    # rho at the pose and heading of each tick (the cost field of the run)
+    try:
+        from lattice_loop.analyze import cost_field
+        from lattice_loop.maps import yaw_to_psi
+        cf, _ = cost_field(summ['scenario'], mu, summ.get('prmm_heading', 'ccw_from_x'), summ.get('ssp_overrides', {}))
+        rho_t = np.asarray(cf.truth(col['x'], col['y'], yaw_to_psi(col['yaw']))[0], float)
+    except Exception as e:                                  # no PRMM: no rho gauge
+        print(f'{rec}: no rho gauge ({e})')
+        rho_t = None
     # paths: rows (tick, x, y, yaw) -> per tick slices
     ptick = paths[:, 0].astype(int) if len(paths) else np.zeros(0, int)
     starts = np.searchsorted(ptick, np.arange(len(T) + 1))
@@ -152,6 +163,9 @@ def overlay(rec: Path) -> int:
     tag = (f"tilt check on  ·  λt {ov.get('tilt.risk_lambda', cfg['tilt']['risk_lambda'])}" if cfg['tilt']['enabled']
            else 'tilt check off')
     tag_fill = (40, 120, 90, 220) if cfg['tilt']['enabled'] else (110, 60, 50, 220)
+    lam = ov.get('costfield.risk_lambda', cfg['costfield']['risk_lambda'])
+    rw = ov.get('costfield.risk_weight', cfg['costfield']['risk_weight'])
+    tag2 = f"ρ risk  ·  λ {float(lam):g}  ·  weight {float(rw):g}"
     out = rec / 'frames_overlay'
     if out.exists():
         shutil.rmtree(out)
@@ -194,8 +208,11 @@ def overlay(rec: Path) -> int:
         tw = d.textlength(tag, font=f_tag)
         d.rectangle([W - tw - 32, 52, W - 8, 92], fill=tag_fill)
         d.text((W - tw - 20, 57), tag, font=f_tag, fill=(255, 255, 255, 255))
+        tw2 = d.textlength(tag2, font=f_tag)
+        d.rectangle([W - tw2 - 32, 100, W - 8, 140], fill=(150, 100, 30, 220))
+        d.text((W - tw2 - 20, 105), tag2, font=f_tag, fill=(255, 255, 255, 255))
         # gauges
-        x0, y0 = 16, H - 238
+        x0, y0 = 16, H - 238 - (54 if rho_t is not None else 0)
         d.rectangle([x0 - 8, y0 - 8, x0 + 352, H - 12], fill=(15, 22, 26, 175))
         vm, vp, vc = abs(float(col['v'][k])), float(col['v_plan'][k]), float(col['v_cmd'][k])
         bar(d, x0, y0, 340, vm / v_max, (120, 220, 140, 230), 'speed', f'{vm * 3.6:4.1f} km/h', f)
@@ -212,6 +229,11 @@ def overlay(rec: Path) -> int:
             colr = (230, 70, 60, 235) if m < P.m_min else (240, 180, 60, 235) if m < P.m_safe else (120, 220, 140, 230)
             bar(d, x0, y0 + 162, 340, min(m, 3.0) / 3.0, colr, 'tilt margin', f'{m:4.2f}' if m < 9.99 else '> 10', f,
                 marks=(P.m_min / 3.0, P.m_safe / 3.0))
+        if rho_t is not None:
+            rr = float(rho_t[k])
+            colr = (230, 70, 60, 235) if rr < 0.9 else (240, 180, 60, 235) if rr < 1.5 else (120, 220, 140, 230)
+            bar(d, x0, y0 + 216, 340, min(rr, 3.0) / 3.0, colr, 'ρ at the vehicle (heading)', f'{rr:4.2f}', f,
+                marks=(0.9 / 3.0, 1.5 / 3.0))
         img.save(out / fp.name, quality=90)
     return len(frames)
 

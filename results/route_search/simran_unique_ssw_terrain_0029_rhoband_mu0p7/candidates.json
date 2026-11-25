@@ -1,0 +1,111 @@
+{
+ "package": "/home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/maps/simran_unique",
+ "kind": "rho",
+ "mu": 0.7,
+ "A": {
+  "costfield.risk_lambda": 0.0,
+  "tilt.enabled": true,
+  "tilt.risk_lambda": 0.5,
+  "tilt.risk_weight": 4.0,
+  "costfield.risk_weight": 0.5
+ },
+ "B": {
+  "costfield.risk_lambda": 1.0,
+  "tilt.enabled": true,
+  "tilt.risk_lambda": 0.5,
+  "tilt.risk_weight": 4.0,
+  "costfield.risk_weight": 0.5
+ },
+ "pairs": 600,
+ "candidates": 496,
+ "top": [
+  {
+   "scenario": "ssw_terrain_0029_rsrhoband_mu0p7_1",
+   "start": [
+    43.5,
+    13.5,
+    2.3562
+   ],
+   "goal": [
+    79.5,
+    39.5
+   ],
+   "straight_m": 44.4,
+   "feasible_a": false,
+   "feasible_b": true,
+   "len_a_m": null,
+   "len_b_m": 103.7,
+   "saving": 1.0,
+   "apart_m": Infinity,
+   "risky_b_m": 54.0,
+   "band_a_m": 0.0,
+   "band_b_m": 21.6
+  },
+  {
+   "scenario": "ssw_terrain_0029_rsrhoband_mu0p7_2",
+   "start": [
+    88.5,
+    63.5,
+    -2.7611
+   ],
+   "goal": [
+    43.5,
+    12.5
+   ],
+   "straight_m": 68.0,
+   "feasible_a": false,
+   "feasible_b": true,
+   "len_a_m": null,
+   "len_b_m": 118.2,
+   "saving": 1.0,
+   "apart_m": Infinity,
+   "risky_b_m": 49.0,
+   "band_a_m": 0.0,
+   "band_b_m": 20.8
+  },
+  {
+   "scenario": "ssw_terrain_0029_rsrhoband_mu0p7_3",
+   "start": [
+    87.5,
+    43.5,
+    3.1416
+   ],
+   "goal": [
+    42.5,
+    11.5
+   ],
+   "straight_m": 55.2,
+   "feasible_a": false,
+   "feasible_b": true,
+   "len_a_m": null,
+   "len_b_m": 110.5,
+   "saving": 1.0,
+   "apart_m": Infinity,
+   "risky_b_m": 47.0,
+   "band_a_m": 0.0,
+   "band_b_m": 20.5
+  },
+  {
+   "scenario": "ssw_terrain_0029_rsrhoband_mu0p7_4",
+   "start": [
+    71.5,
+    61.5,
+    3.1416
+   ],
+   "goal": [
+    42.5,
+    11.5
+   ],
+   "straight_m": 57.8,
+   "feasible_a": false,
+   "feasible_b": true,
+   "len_a_m": null,
+   "len_b_m": 99.8,
+   "saving": 1.0,
+   "apart_m": Infinity,
+   "risky_b_m": 48.0,
+   "band_a_m": 0.0,
+   "band_b_m": 20.4
+  }
+ ]
+}

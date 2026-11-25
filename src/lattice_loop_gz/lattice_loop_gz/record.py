@@ -1,7 +1,7 @@
 """Video and stills of a run, from a chase camera on the vehicle.
 
     python3 -m lattice_loop_gz.record RUN_DIR [--worlds-dir DIR] [--name NAME] [--color terrain|rho|tilt]
-        [--ssp JSON] [--gui]
+        [--ssp JSON] [--gui] [--src-worlds DIR]
 
 RUN_DIR is a run of a sweep (it has sweep_run.json). The run is operated again with the same
 parameters, lock-stepped, so it repeats the sweep's run, in a recording world: the same collision
@@ -19,6 +19,11 @@ and encodes the video on the host.
 --ssp: ssp settings (dotted keys) that replace or add to the run's, e.g. {"tilt.enabled": true}: the
 run is then not a repeat of the sweep's run. The default name gets the suffix of the keys
 (desktop_rec_<run>_tilt1).
+
+--src-worlds: the folder of the source world of a new recording world (default worlds/). Use a folder
+with a collision-only world (collision_world.py, make_worlds.sh with VISUAL=0) when the world of
+the run has a large visual mesh: the recording world copies the source world's files, and Gazebo
+renders its mesh.
 
 --gui also opens a Gazebo window on the run, and after the run draws the driven path and saves
 an overview screenshot of the route (gui/*.png).
@@ -181,6 +186,7 @@ def main(argv=None):
     ap.add_argument('--color', choices=['terrain', 'rho', 'tilt'], default='terrain', help='visual of a new recording world')
     ap.add_argument('--ssp', default=None, help='ssp settings as JSON with dotted keys, added to the run\'s')
     ap.add_argument('--gui', action='store_true', help='also open a Gazebo window; overview screenshot after the run')
+    ap.add_argument('--src-worlds', type=Path, default=ROOT / 'worlds', help='folder of the source world (default worlds/)')
     a = ap.parse_args(argv)
     sr = json.loads((a.run_dir / 'sweep_run.json').read_text())
     name = a.name or ('desktop_rec_' + a.run_dir.name.removeprefix('desktop_'))
@@ -203,7 +209,7 @@ def main(argv=None):
         c0 = [str(c) for c in d0['columns']]
         xs = np.r_[d0['ticks'][:, c0.index('x')], sc['start']['x_m'], sc['goal']['x_m']]
         ys = np.r_[d0['ticks'][:, c0.index('y')], sc['start']['y_m'], sc['goal']['y_m']]
-        visual_world.build(ROOT / 'worlds' / world, a.worlds_dir.resolve(),
+        visual_world.build(a.src_worlds.resolve() / world, a.worlds_dir.resolve(),
                            (xs.min() - 30, ys.min() - 30, xs.max() + 30, ys.max() + 30), 0.2, a.color,
                            sr['scenario'], (1280, 720))
     env = {k: v for k, v in os.environ.items() if k != 'NO_PLOT'}

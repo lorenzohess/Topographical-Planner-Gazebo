@@ -11,6 +11,7 @@ config/paths.toml
 *.zip
 /cache/
 /worlds_vis/
+/worlds_col/
 # Large outputs that stay on the computer that made them (2026-11-19, docs/data.md "Files in git")
 /maps/*/prmm/
 /maps/*/terrain/
@@ -22,3 +23,5 @@ results/sweeps/*/runs/*/run.npz
 results/sweeps/*/runs/*/run.png
 results/runs/desktop_*/bag/
 results/runs/desktop_*/gzlog/
+# Copies of the side-by-side videos (git LFS has them in results/recordings/side_by_side/).
+/results/presentation_*/videos/

@@ -1,0 +1,78 @@
+[INFO] [launch]: All log files can be found below /home/lh/.ros/log/2026-11-20-14-51-58-367171-faith-2940459
+[INFO] [launch]: Default logging verbosity is set to INFO
+[vehicle_world] world env1km_full_mu05 (/home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/worlds/env1km_full_mu05/env1km_full_mu05_loop.sdf); mrzr_d4 (box) at (231.50, 196.50, -39.539), yaw -45.0 deg; xacro {'wheel_slip': 'true', 'slip_scale': '1.0', 'wheel_mu': '1.0', 'gt_odom_rate': '100', 'steer_p_gain': '10.0', 'gt_odom': 'true', 'chase_camera': 'false'}
+[INFO] [gz-1]: process started with pid [2940472]
+[INFO] [create-2]: process started with pid [2940473]
+[INFO] [parameter_bridge-3]: process started with pid [2940474]
+[INFO] [parameter_bridge-4]: process started with pid [2940475]
+[INFO] [gz_stepper-5]: process started with pid [2940476]
+[INFO] [perception_stub-6]: process started with pid [2940477]
+[INFO] [planner-7]: process started with pid [2940478]
+[INFO] [controller-8]: process started with pid [2940479]
+[INFO] [run_monitor-9]: process started with pid [2940480]
+[parameter_bridge-3] [INFO] [1795204319.187101182] [loop_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1795204319.190241254] [loop_bridge]: Creating GZ->ROS Bridge: [/ground_truth/odom (gz.msgs.Odometry) -> /ground_truth/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1795204319.200919359] [loop_bridge]: Creating ROS->GZ Bridge: [/cmd_vel (geometry_msgs/msg/TwistStamped) -> /cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1795204319.204645837] [loop_bridge]: Creating ROS->GZ service bridge [/world/env1km_full_mu05/control (ros_gz_interfaces/srv/ControlWorld -> /)]
+[parameter_bridge-4] [INFO] [1795204319.309190629] [cmd_echo_bridge]: Creating GZ->ROS Bridge: [/cmd_vel (gz.msgs.Twist) -> /cmd_vel (geometry_msgs/msg/TwistStamped)] (Lazy 0)
+[create-2] [INFO] [1795204320.174655928] [ros_gz_sim]: Entity creation successful.
+[INFO] [create-2]: process has finished cleanly [pid 2940473]
+[controller-8] [INFO] [1795204320.496138660] [controller]: TrackerParams(wheelbase_m=2.04178, max_steer_deg=20.0, lookahead_min_m=1.5, lookahead_gain_s=0.25, lookahead_max_m=6.0, v_rev_max=2.0, a_brake=2.0, stop_tol_m=0.1, cusp_speed=0.25, a_lat_max=2.5, preview_m=15.0, steer_feedback=0.0, kappa_filter_s=0.1, kp=0.5, ki=0.4, i_max=2.0)
+[perception_stub-6] [INFO] [1795204320.510647570] [perception_stub]: env1km_full_rsbothh_mu0p5_14, mu 0.5: crop half-size 20.0 m, bounds only
+[gz_stepper-5] [INFO] [1795204320.611299515] [gz_stepper]: waiting for /world/env1km_full_mu05/control
+[planner-7] [INFO] [1795204336.291340714] [planner]: env1km_full_rsbothh_mu0p5_14, mu 0.5, window 20.0 m, ssp overrides {'planner.max_expansions': 5000, 'tilt.enabled': True, 'costfield.geometric_check': True, 'costfield.dynamic_check': True, 'costfield.risk_lambda': 0.0, 'tilt.risk_lambda': 1.0, 'vehicle.speed_kmh': 10}, start committed, footprint underbody of the box vehicle, x -0.10..2.14 m, y +-0.57 m (margin 0.1 m), 581368 cells traced; outline on the map, PRMM heading ccw_from_x, search time cap none; lattice ['lattice_c04d7e70426a.json']; goal (306.5, 10.5), heuristic 3.08 s
+[gz-1] [1;36mDbg[0m ODE Heightfield AABB: min = {-511.8, -511.8, -0.05} max = {511.8, 511.8, 99.7202}
+[gz_stepper-5] [INFO] [1795204338.105971710] [gz_stepper]: settled at t = 2.000 s; mode lockstep, 50 steps per tick
+[parameter_bridge-3] [INFO] [1795204338.269632240] [loop_bridge]: Passing message from ROS geometry_msgs/msg/TwistStamped to Gazebo gz.msgs.Twist (showing msg only once per type)
+[gz_stepper-5] [INFO] [1795204345.192824518] [gz_stepper]: t = 7.00 s, 100 ticks, 71 ms/tick (Gazebo 46, nodes 24); last 100 ticks 71 ms/tick (Gazebo 46, nodes 24)
+[gz_stepper-5] [INFO] [1795204352.041367956] [gz_stepper]: t = 12.00 s, 200 ticks, 70 ms/tick (Gazebo 47, nodes 23); last 100 ticks 68 ms/tick (Gazebo 47, nodes 22)
+[gz_stepper-5] [INFO] [1795204359.088065559] [gz_stepper]: t = 17.00 s, 300 ticks, 70 ms/tick (Gazebo 46, nodes 24); last 100 ticks 70 ms/tick (Gazebo 44, nodes 26)
+[gz_stepper-5] [INFO] [1795204366.203616509] [gz_stepper]: t = 22.00 s, 400 ticks, 70 ms/tick (Gazebo 46, nodes 24); last 100 ticks 71 ms/tick (Gazebo 47, nodes 24)
+[gz_stepper-5] [INFO] [1795204374.018635889] [gz_stepper]: t = 27.00 s, 500 ticks, 72 ms/tick (Gazebo 46, nodes 26); last 100 ticks 78 ms/tick (Gazebo 46, nodes 32)
+[gz_stepper-5] [INFO] [1795204381.415779270] [gz_stepper]: t = 32.00 s, 600 ticks, 72 ms/tick (Gazebo 46, nodes 26); last 100 ticks 74 ms/tick (Gazebo 48, nodes 26)
+[gz_stepper-5] [INFO] [1795204389.661228356] [gz_stepper]: t = 37.00 s, 700 ticks, 74 ms/tick (Gazebo 48, nodes 25); last 100 ticks 82 ms/tick (Gazebo 59, nodes 23)
+[gz_stepper-5] [INFO] [1795204397.632188355] [gz_stepper]: t = 42.00 s, 800 ticks, 74 ms/tick (Gazebo 49, nodes 25); last 100 ticks 80 ms/tick (Gazebo 57, nodes 22)
+[gz_stepper-5] [INFO] [1795204404.195686469] [gz_stepper]: t = 47.00 s, 900 ticks, 73 ms/tick (Gazebo 49, nodes 25); last 100 ticks 66 ms/tick (Gazebo 44, nodes 21)
+[gz_stepper-5] [INFO] [1795204412.690272449] [gz_stepper]: t = 52.00 s, 1000 ticks, 75 ms/tick (Gazebo 49, nodes 25); last 100 ticks 85 ms/tick (Gazebo 53, nodes 32)
+[gz_stepper-5] [INFO] [1795204422.057117254] [gz_stepper]: t = 57.00 s, 1100 ticks, 76 ms/tick (Gazebo 51, nodes 26); last 100 ticks 94 ms/tick (Gazebo 64, nodes 30)
+[gz_stepper-5] [INFO] [1795204430.551925057] [gz_stepper]: t = 62.00 s, 1200 ticks, 77 ms/tick (Gazebo 51, nodes 26); last 100 ticks 85 ms/tick (Gazebo 61, nodes 24)
+[gz_stepper-5] [INFO] [1795204437.516880753] [gz_stepper]: t = 67.00 s, 1300 ticks, 76 ms/tick (Gazebo 51, nodes 25); last 100 ticks 70 ms/tick (Gazebo 49, nodes 21)
+[gz_stepper-5] [INFO] [1795204445.805542041] [gz_stepper]: t = 72.00 s, 1400 ticks, 77 ms/tick (Gazebo 51, nodes 25); last 100 ticks 83 ms/tick (Gazebo 54, nodes 29)
+[gz_stepper-5] [INFO] [1795204453.631332635] [gz_stepper]: t = 77.00 s, 1500 ticks, 77 ms/tick (Gazebo 51, nodes 26); last 100 ticks 78 ms/tick (Gazebo 51, nodes 27)
+[gz_stepper-5] [INFO] [1795204461.422630972] [gz_stepper]: t = 82.00 s, 1600 ticks, 77 ms/tick (Gazebo 51, nodes 26); last 100 ticks 78 ms/tick (Gazebo 51, nodes 27)
+[gz_stepper-5] [INFO] [1795204468.414275196] [gz_stepper]: t = 87.00 s, 1700 ticks, 77 ms/tick (Gazebo 51, nodes 25); last 100 ticks 70 ms/tick (Gazebo 49, nodes 21)
+[run_monitor-9] [INFO] [1795204471.218434696] [run_monitor]: goal reached at t = 89.25 s
+[run_monitor-9] [INFO] [1795204471.447749443] [run_monitor]: run finished: goal after 1746 ticks -> /home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/results/sweeps/e1_fixed_hard/runs/desktop_rsbothh_mu0p5_14_mu0p5_lam0_tlam1_v10_w20
+[gz_stepper-5] [INFO] [1795204471.449453133] [gz_stepper]: loop done: goal
+[gz_stepper-5] [ERROR] [1795204471.451562133] [gz_stepper]: no ground-truth odometry stamped 89.450 s; stopping
+[gz_stepper-5] [INFO] [1795204471.459827120] [gz_stepper]: loop done: goal
+[gz_stepper-5] [INFO] [1795204471.461882094] [gz_stepper]: loop done: goal
+[gz_stepper-5] [INFO] [1795204471.464407839] [gz_stepper]: stepper stops at t = 89.450 s after 1748 ticks
+[INFO] [run_monitor-9]: process has finished cleanly [pid 2940480]
+[INFO] [controller-8]: sending signal 'SIGINT' to process[controller-8]
+[INFO] [planner-7]: sending signal 'SIGINT' to process[planner-7]
+[INFO] [perception_stub-6]: sending signal 'SIGINT' to process[perception_stub-6]
+[INFO] [gz_stepper-5]: sending signal 'SIGINT' to process[gz_stepper-5]
+[INFO] [parameter_bridge-4]: sending signal 'SIGINT' to process[parameter_bridge-4]
+[INFO] [parameter_bridge-3]: sending signal 'SIGINT' to process[parameter_bridge-3]
+[INFO] [gz-1]: sending signal 'SIGINT' to process[gz-1]
+[gz_stepper-5] Traceback (most recent call last):
+[gz_stepper-5]   File "/home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/install/lattice_loop_gz/lib/lattice_loop_gz/gz_stepper", line 33, in <module>
+[gz_stepper-5]     sys.exit(load_entry_point('lattice-loop-gz', 'console_scripts', 'gz_stepper')())
+[gz_stepper-5]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[gz_stepper-5]   File "/home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/build/lattice_loop_gz/lattice_loop_gz/stepper.py", line 323, in main
+[gz_stepper-5]     node.destroy_node()
+[gz_stepper-5]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1968, in destroy_node
+[gz_stepper-5]     self.__node.destroy_when_not_in_use()
+[gz_stepper-5] KeyboardInterrupt
+[parameter_bridge-4] [INFO] [1795204471.498977376] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-3] [INFO] [1795204471.504052622] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [parameter_bridge-3]: process has finished cleanly [pid 2940474]
+[INFO] [parameter_bridge-4]: process has finished cleanly [pid 2940475]
+[ERROR] [gz_stepper-5]: process has died [pid 2940476, exit code -2, cmd '/home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/install/lattice_loop_gz/lib/lattice_loop_gz/gz_stepper --ros-args -r __node:=gz_stepper --params-file /tmp/launch_params_d01_9ukr'].
+[INFO] [gz-1]: process has finished cleanly [pid 2940472]
+[INFO] [launch]: process[gz-1] was required: shutting down launched system
+[INFO] [controller-8]: process has finished cleanly [pid 2940479]
+[INFO] [perception_stub-6]: process has finished cleanly [pid 2940477]
+[INFO] [planner-7]: process has finished cleanly [pid 2940478]
+wall time 154 s

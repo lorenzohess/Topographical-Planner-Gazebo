@@ -1,0 +1,30 @@
+{
+ "npz": "maps/showcase_2026-11-21/prmm/show_iso_0001/show_iso_0001_prmm.npz",
+ "shape": [
+  2501,
+  2501
+ ],
+ "cell_m": 0.1,
+ "area_km2": 0.063,
+ "layers": 12,
+ "pct_lethal_lt0.9": 0.62,
+ "pct_band_0.9_1.5": 2.85,
+ "pct_1.5_3": 7.95,
+ "pct_ge3": 88.58,
+ "pct_wide_band_ge0.6m": 1.79,
+ "pct_wide_band_ge1.0m": 1.123,
+ "wide_patches": 1920,
+ "wide_patches_ge25m2": 0,
+ "largest_wide_patches_m2": [
+  8.9,
+  5.5,
+  5.3,
+  5.2,
+  4.5,
+  4.3,
+  4.1,
+  4.0,
+  3.9,
+  3.8
+ ]
+}

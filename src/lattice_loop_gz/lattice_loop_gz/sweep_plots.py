@@ -3,7 +3,8 @@
     python3 -m lattice_loop_gz.sweep_plots results/sweeps/<name>
 
     frontier_<route>.png   path length vs risk exposure of the runs that reach the goal, one panel per
-                           mu; colour = planning time p95; frontier candidates ringed
+                           mu; colour = planning time p95; frontier candidates ringed. If the spec's
+                           frontier criteria have tilt_exposure_m, the y axis is the tilt exposure
     goal_rate.png          goal rate per value of each grid parameter
     plan_time.png          planning time p95 per window, with the 20 Hz line (50 ms)
     outcomes.png           outcome counts per value of each grid parameter
@@ -32,12 +33,15 @@ OUTCOME_COLOURS = {'goal': '#2a9d8f', 'stuck': '#e76f51', 'no_path': '#f4a261', 
                    'no_progress': '#e9c46a', 'flipped': '#264653', 'timeout': '#8d99ae', 'interrupted': '#adb5bd'}
 
 
+Y_LABELS = {'risk_exposure_m': 'risk exposure ∫φ ds [m]', 'tilt_exposure_m': 'tilt exposure ∫r(m) ds [m]'}
+
+
 def short(k: str) -> str:
-    return k.split('.')[-1]
+    return k if k.startswith('tilt.') else k.split('.')[-1]       # tilt.risk_lambda is not risk_lambda
 
 
-def frontier_plot(rows, route, out: Path):
-    g = [r for r in rows if r['route'] == route and r.get('outcome') == 'goal' and r.get('risk_exposure_m') is not None]
+def frontier_plot(rows, route, out: Path, yk: str = 'risk_exposure_m'):
+    g = [r for r in rows if r['route'] == route and r.get('outcome') == 'goal' and r.get(yk) is not None]
     mus = sorted({r['mu'] for r in rows if r['route'] == route})
     fig, axes = plt.subplots(1, len(mus), figsize=(5.2 * len(mus), 4.4), squeeze=False)
     p95_all = [r['plan_time_p95_s'] * 1000 for r in g if r.get('plan_time_p95_s') is not None]
@@ -47,18 +51,18 @@ def frontier_plot(rows, route, out: Path):
         rs = [r for r in g if r['mu'] == mu]
         if rs:
             x = np.array([r['driven_m'] for r in rs])
-            y = np.array([r['risk_exposure_m'] for r in rs])
+            y = np.array([r[yk] for r in rs])
             c = np.array([r['plan_time_p95_s'] * 1000 for r in rs])
             sc = ax.scatter(x, y, c=c, cmap='viridis', norm=LogNorm(vmin=5.0, vmax=max(vmax, 50.0)), s=22,
                             alpha=0.85)
             f = [r for r in rs if r['frontier']]
-            ax.scatter([r['driven_m'] for r in f], [r['risk_exposure_m'] for r in f], s=110, facecolors='none',
+            ax.scatter([r['driven_m'] for r in f], [r[yk] for r in f], s=110, facecolors='none',
                        edgecolors='crimson', linewidths=1.6, label=f'frontier ({len(f)})')
             ax.legend(fontsize=8, loc='upper right')
         n_all = sum(1 for r in rows if r['route'] == route and r['mu'] == mu)
         ax.set_title(f'{route}, μ {mu}: {len(rs)} of {n_all} runs reach the goal', fontsize=10)
         ax.set_xlabel('path length [m]')
-        ax.set_ylabel('risk exposure ∫φ ds [m]')
+        ax.set_ylabel(Y_LABELS[yk])
         ax.grid(alpha=0.3)
     if sc is not None:
         fig.colorbar(sc, ax=axes[0].tolist(), label='planning time p95 [ms] (log scale)')
@@ -238,13 +242,15 @@ def routes_plot(rows, out: Path):
 
 def make_plots(sweep_dir: Path) -> list[Path]:
     rows, keys, mode = sweep_report.load_rows(sweep_dir)
-    sweep_report.mark_frontier(rows, mode)
+    crit = sweep_report.criteria(sweep_dir)
+    sweep_report.mark_frontier(rows, mode, crit)
+    yk = 'tilt_exposure_m' if 'tilt_exposure_m' in crit else 'risk_exposure_m'
     d = sweep_dir / 'plots'
     d.mkdir(exist_ok=True)
     made = []
     for route in sorted({r['route'] for r in rows}):
         if mode == 'fixed':
-            frontier_plot(rows, route, d / f'frontier_{route}.png')
+            frontier_plot(rows, route, d / f'frontier_{route}.png', yk)
             paths_plot(rows, keys, route, sweep_dir, d / f'paths_{route}.png')
             made += [d / f'frontier_{route}.png', d / f'paths_{route}.png']
     if mode == 'random':

@@ -1,0 +1,45 @@
+{
+ "package": "/home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/maps/simran_unique",
+ "kind": "rho",
+ "mu": 0.7,
+ "A": {
+  "costfield.risk_lambda": 0.0,
+  "tilt.enabled": true,
+  "tilt.risk_lambda": 0.5,
+  "tilt.risk_weight": 4.0,
+  "costfield.risk_weight": 0.5
+ },
+ "B": {
+  "costfield.risk_lambda": 1.0,
+  "tilt.enabled": true,
+  "tilt.risk_lambda": 0.5,
+  "tilt.risk_weight": 4.0,
+  "costfield.risk_weight": 0.5
+ },
+ "pairs": 600,
+ "candidates": 1,
+ "top": [
+  {
+   "scenario": "ssw_terrain_0030_rsrhobandt_mu0p7_1",
+   "start": [
+    53.5,
+    79.5,
+    -0.5404
+   ],
+   "goal": [
+    81.5,
+    50.5
+   ],
+   "straight_m": 40.3,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 49.0,
+   "len_b_m": 45.3,
+   "saving": 0.077,
+   "apart_m": 10.6,
+   "risky_b_m": 18.0,
+   "band_a_m": 0.0,
+   "band_b_m": 5.0
+  }
+ ]
+}

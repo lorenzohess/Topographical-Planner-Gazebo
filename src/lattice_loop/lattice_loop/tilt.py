@@ -27,7 +27,8 @@ The check. At every pose along an edge (every TABLE_STEP_M), m is evaluated at t
 centre of gravity, a_2 ahead of the rear axle in the direction the vehicle faces. The edge is not
 valid if m < m_lethal anywhere; between m_lethal and m_safe each metre costs w r(m):
     m_lethal = m_safe - lambda (m_safe - m_min)                       (as tau_lethal for rho)
-    r(m) = clamp((m_safe - m) / (m_safe - m_min), 0, 1),  w = costfield.risk_weight
+    r(m) = clamp((m_safe - m) / (m_safe - m_min), 0, 1),  w = tilt.risk_weight (if it is not set:
+    costfield.risk_weight)
 """
 
 from __future__ import annotations
@@ -221,8 +222,12 @@ class Params:
             raise ValueError("tilt.risk_lambda must be in [0, 1]")
         if float(t["m_safe"]) < float(t["m_min"]):
             raise ValueError("tilt.m_safe must not be below tilt.m_min")
+        w = t.get("risk_weight")
+        w = float(cfg["costfield"]["risk_weight"] if w is None else w)
+        if w < 0:
+            raise ValueError("tilt.risk_weight must not be negative")
         return Params(float(t["m_min"]), float(t["m_safe"]), float(t["risk_lambda"]),
-                      float(cfg["costfield"]["risk_weight"]), Vehicle.from_cfg(cfg["vehicle"]),
+                      w, Vehicle.from_cfg(cfg["vehicle"]),
                       float(t["start_exempt_m"]))
 
     def risk(self, m):

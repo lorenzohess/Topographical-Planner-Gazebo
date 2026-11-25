@@ -1,0 +1,30 @@
+{
+ "npz": "maps/simran_singlehead6h/prmm/SingleHeading0norocks_MRZR_easy_terrain_0116/SingleHeading0norocks_MRZR_easy_terrain_0116_prmm.npz",
+ "shape": [
+  1000,
+  1000
+ ],
+ "cell_m": 0.05,
+ "area_km2": 0.003,
+ "layers": 12,
+ "pct_lethal_lt0.9": 16.16,
+ "pct_band_0.9_1.5": 32.47,
+ "pct_1.5_3": 44.84,
+ "pct_ge3": 6.53,
+ "pct_wide_band_ge0.6m": 3.031,
+ "pct_wide_band_ge1.0m": 0.801,
+ "wide_patches": 495,
+ "wide_patches_ge25m2": 0,
+ "largest_wide_patches_m2": [
+  3.1,
+  2.3,
+  2.2,
+  2.1,
+  1.9,
+  1.9,
+  1.8,
+  1.5,
+  1.5,
+  1.4
+ ]
+}

@@ -169,6 +169,15 @@ src/lattice_loop_gz/scripts/record_host.sh results/sweeps/l7_random/runs/desktop
 
 On 2026-11-19, this recording got to the goal after 383.59 m, the same as in the sweep, and gave 3624 frames. `--gui` also opens the Gazebo window and saves a screenshot with the driven path in `gui/` after the run. `python3 -m lattice_loop_gz.visual_world` makes a recording world for a box that you select.
 
+The recording world copies the files of the world of the run in `worlds/`, and Gazebo renders its visual mesh. The worlds of `make_worlds.sh` with a visual mesh (`VISUAL=1`, for terrain grids of 4097 pixels or less) can have a large mesh: `terrain.obj` of `show_ridge_0001` (2501 × 2501 cells) is 3.78 GB, and on 2026-11-21 its recording stopped before the first frame because the computer had too little memory. `--src-worlds DIR` gives another folder for the source world, for example a world with only the collision heightmap (`lattice_loop_gz.collision_world` or `make_worlds.sh` with `VISUAL=0`). On 2026-11-21 these commands made a recording world of 66 MB for `show_ridge_0001`:
+
+```bash
+python3 -m lattice_loop_gz.collision_world maps/showcase_2026-11-21/terrain/show_ridge_0001 --output worlds_col --name show_ridge_0001_mu07 --friction 0.7
+src/lattice_loop_gz/scripts/record_host.sh results/sweeps/showcase_rho_fixed/runs/desktop_show_ridge_0001_west_east_mu0p7_lam1_rw4 --color rho --src-worlds worlds_col
+```
+
+The world of `collision_world` has no padding (2501 pixels), and the world of `terrain_to_world` has padding to 4097 pixels. The recording drove 128.29 m, and the run of the sweep drove 128.28 m.
+
 The camera is part of the box vehicle (`chase_camera:=true`). Gazebo renders it on sim time, so other windows on the screen do not change the video. On 2026-11-19, the recording of the run on `hard3` (34 s of sim time) took about 2 min of wall time and gave 976 frames.
 
 `src/lattice_loop_gz/scripts/x11_capture.sh` records a window of the screen with `ffmpeg`, for example the Gazebo window: `x11_capture.sh start "Gazebo Sim" OUT.mkv PIDFILE`, then `x11_capture.sh stop PIDFILE`. The video has the wall-clock speed, and other windows on top of the Gazebo window are also in the video. In the Gazebo window of the 1 km worlds, the camera follow of the vehicle (`/gui/follow`) did not operate on 2026-11-19.
@@ -197,7 +206,7 @@ src/lattice_loop_gz/scripts/side_by_side.sh results/recordings/desktop_rec_rstil
 
 ### Planned path and gauges
 
-`lattice_loop_gz.overlay` draws on the frames of a recording, from its `run.npz`: the path that the planner published at the tick of each frame (blue, projected into the chase camera, hidden where the vehicle covers it), a label with the setting of the tilt check, and gauges for the measured speed, the speed cap of the planner (`v_plan`), the speed command of the controller (`v_cmd`, "R" in reverse), and the tilt margin ([planner.md](planner.md), "Tilt check"). The controller sends a speed command, not a throttle. The path is not hidden behind terrain or rocks. `scripts/overlay_host.sh` operates the module in the container and makes `video_overlay.mp4` in each recording folder with the `ffmpeg` of the host. On 2026-11-19 the script made the videos of 20 recordings in one call, with the folders as arguments, for example:
+`lattice_loop_gz.overlay` draws on the frames of a recording, from its `run.npz`: the path that the planner published at the tick of each frame (blue, projected into the chase camera, hidden where the vehicle covers it), a label with the setting of the tilt check, a label with the ρ risk setting (`costfield.risk_lambda` and `costfield.risk_weight`), and gauges for the measured speed, the speed cap of the planner (`v_plan`), the speed command of the controller (`v_cmd`, "R" in reverse), the tilt margin ([planner.md](planner.md), "Tilt check"), and ρ at the pose and heading of the vehicle (marks at 0.9 and 1.5). The controller sends a speed command, not a throttle. The path is not hidden behind terrain or rocks. `scripts/overlay_host.sh` operates the module in the container and makes `video_overlay.mp4` in each recording folder with the `ffmpeg` of the host. On 2026-11-19 the script made the videos of 20 recordings in one call, with the folders as arguments, for example:
 
 ```bash
 src/lattice_loop_gz/scripts/overlay_host.sh results/recordings/desktop_rec_rstilts_mu0p5_12_tlam0 results/recordings/desktop_rec_rstilts_mu0p5_12_tlam1
@@ -218,13 +227,27 @@ The recorder writes `frames.json` with the sim time of each frame since 2026-11-
 
 ## Search for routes
 
-`lattice_loop.route_search` finds start and goal pairs where λ = 1 gives a clearly different and shorter path than λ = 0, with `--kind rho` (`costfield.risk_lambda`) or `--kind tilt` (`tilt.risk_lambda`, tilt check on). The module docstring gives the coarse model. The search uses the area of the routes in `routes.json` plus 60 m. On 2026-11-19, this command took less than 1 min:
+`lattice_loop.route_search` finds start and goal pairs where λ = 1 gives a clearly different and shorter path than λ = 0, with `--kind rho` (`costfield.risk_lambda`), `--kind tilt` (`tilt.risk_lambda`, tilt check on), or `--kind both` (the two λ together, tilt check on). The module docstring gives the coarse model. The search uses the area of the routes in `routes.json` plus 60 m. On 2026-11-19, this command took less than 1 min:
 
 ```bash
 python3 -m lattice_loop.route_search maps/level7 --kind tilt --mu 0.5 --goals 40 --starts 15 --dist 100 250 --top 15 --tag s --write-scenarios
 ```
 
-The output is in `results/route_search/level7_tilts_mu0p5/`: `pairs.csv`, `candidates.json`, and `routes.png`. `--write-scenarios` writes `maps/level7/scenarios/level7_full_rstilts_mu0p5_<n>.toml` for each candidate. The coarse model has no headings and no turning radius. Thus operate each candidate with the scripted runner or in Gazebo before you use it ([status.md](status.md), "Tilt check", "Route search").
+More options:
+
+- `--set KEY=VALUE` adds a key to the two settings. You can use it more than one time.
+- `--whole-map` searches the whole map without an edge of 10 m. The search also does this if the package has no `routes.json`. If the package has no scenario of its dataset, the search writes `scenarios/<dataset>_rsbase.toml` (the dataset and μ only).
+- `--dataset NAME` selects the PRMM dataset of a package with more than one dataset (for example `maps/simran_ds15sep/`). The default is the first dataset by name.
+- `--endpoints b` puts the starts and the goals on blocks that are free in setting B. Use it on maps where few blocks are free in setting A. `--b-only` also accepts a pair that only setting B can drive. `--spread M` (default 20 m) is the smallest distance between the starts or between the goals of two candidates.
+- `--rank band` puts the candidates in sequence of their band metres: the metres of route B with cells of `tau_min` ≤ ρ < `tau_safe` under the vehicle body. `--min-band M` removes the candidates with less than M band metres.
+
+On 2026-11-21, this command took less than 1 min:
+
+```bash
+python3 -m lattice_loop.route_search maps/env1km --kind rho --mu 0.7 --goals 60 --starts 15 --dist 80 220 --top 30 --min-saving 0.02 --rank band --tag band --set tilt.enabled=true --set tilt.risk_lambda=0.5 --set tilt.risk_weight=4.0 --set costfield.risk_weight=0.5 --write-scenarios
+```
+
+The output is in `results/route_search/level7_tilts_mu0p5/` for the first command: `pairs.csv`, `candidates.json`, and `routes.png`. `--write-scenarios` writes `maps/level7/scenarios/level7_full_rstilts_mu0p5_<n>.toml` for each candidate. The coarse model has no headings and no turning radius. Thus operate each candidate with the scripted runner or in Gazebo before you use it ([status.md](status.md), "Tilt check", "Route search").
 
 ## See a run in prmmviz
 

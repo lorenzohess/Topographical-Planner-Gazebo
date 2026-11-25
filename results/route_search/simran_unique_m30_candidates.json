@@ -1,0 +1,71 @@
+{
+ "mu": 0.7,
+ "top": [
+  {
+   "scenario": "m30_terrain_0018_rsrhoband_mu0p7_1",
+   "start": [
+    18.5,
+    47.5,
+    -2.6012
+   ],
+   "goal": [
+    67.5,
+    15.5
+   ],
+   "straight_m": 58.5,
+   "feasible_a": false,
+   "feasible_b": true,
+   "len_a_m": null,
+   "len_b_m": 93.6,
+   "saving": 1.0,
+   "apart_m": Infinity,
+   "risky_b_m": 30.0,
+   "band_a_m": 0.0,
+   "band_b_m": 15.3
+  },
+  {
+   "scenario": "m30_terrain_0018_rsrhoband_mu0p7_2",
+   "start": [
+    18.5,
+    47.5,
+    -2.6012
+   ],
+   "goal": [
+    58.5,
+    28.5
+   ],
+   "straight_m": 44.3,
+   "feasible_a": false,
+   "feasible_b": true,
+   "len_a_m": null,
+   "len_b_m": 76.3,
+   "saving": 1.0,
+   "apart_m": Infinity,
+   "risky_b_m": 21.0,
+   "band_a_m": 0.0,
+   "band_b_m": 10.4
+  },
+  {
+   "scenario": "m30_terrain_0103_rsrhoband_mu0p7_1",
+   "start": [
+    10.5,
+    62.5,
+    -0.7854
+   ],
+   "goal": [
+    46.5,
+    42.5
+   ],
+   "straight_m": 41.2,
+   "feasible_a": false,
+   "feasible_b": true,
+   "len_a_m": null,
+   "len_b_m": 50.3,
+   "saving": 1.0,
+   "apart_m": Infinity,
+   "risky_b_m": 29.0,
+   "band_a_m": 0.0,
+   "band_b_m": 9.7
+  }
+ ]
+}

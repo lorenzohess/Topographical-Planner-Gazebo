@@ -1,0 +1,18 @@
+name = "terrain_0103_rsrhoband_mu0p7_1"
+description = "route_search --kind rho --mu 0.7 --seed 0 --set tilt.enabled=true --set tilt.risk_lambda=0.5 --set tilt.risk_weight=4.0 --set costfield.risk_weight=0.5: candidate 1; coarse routes None m (A) and 88.7 m (B), 20.3 m of B in the rho band"
+
+[map]
+kind = "prmm"
+dataset = "terrain_0103"   # set costfield.prmm_heading = "ccw_from_x" (the loop's default)
+
+[start]
+x_m = 12.500
+y_m = 86.500
+psi_deg = 120.964   # compass; yaw -30.964 deg ccw from +x
+
+[goal]
+x_m = 59.500
+y_m = 29.500
+
+[friction]
+default_mu = 0.7

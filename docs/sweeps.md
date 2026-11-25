@@ -93,6 +93,12 @@ The grid of `l7_fixed_hard3`:
 
 All runs of the three specs have `planner.max_expansions = 5000`, not the default of 300000. A search of 5000 expansions takes about 2.5 s on Level7. The same limit for all configurations gives the same search budget to each configuration.
 
+### Frontier criteria
+
+By default, the frontier uses three criteria: `driven_m`, `risk_exposure_m`, and `plan_time_p95_s`. The key `frontier` of a spec gives other criteria, for example `frontier = ["driven_m", "risk_exposure_m", "tilt_exposure_m", "plan_time_p95_s"]` in `sweeps/e1_fixed_hard.toml`. A run without one of the criteria in its `metrics.json` is not a frontier candidate, for example a run before the tilt metrics (2026-11-19).
+
+`report.md` gives the criteria of the spec. If the runs have tilt metrics, the tables of the frontier candidates have the columns "tilt exp." (`tilt_exposure_m`) and "min tilt m" (`tilt_margin_min`), and the table of the goal rate has the mean tilt exposure. If the criteria have `tilt_exposure_m`, the y-axis of `plots/frontier_<route>.png` is the tilt exposure, not the ρ risk exposure.
+
 ## Limits of each run
 
 | Limit | Value |
@@ -160,7 +166,7 @@ Other flags: `--workers N` (number of runs at the same time), `--limit N` (opera
 | `frontier.json` | `fixed` mode: the frontier candidates, for a `random` sweep |
 | `report.md` | Outcomes for each route, goal rate for each parameter value, the frontier candidates (`fixed`), or the results of each candidate (`random`) |
 
-The tag of a run folder has the short names and the values of the grid parameters: `mu`, `lam` (`risk_lambda`), `geo`, `dyn`, `v` (km/h), `rev`, `w` (`window_m`), `tilt` (`tilt.enabled`), and `tlam` (`tilt.risk_lambda`). For example `desktop_hard3_mu0p7_lam1_geo1_dyn1_v20_rev1_w10`.
+The tag of a run folder has the short names and the values of the grid parameters: `mu`, `lam` (`risk_lambda`), `geo`, `dyn`, `v` (km/h), `rev`, `w` (`window_m`), `tilt` (`tilt.enabled`), `tlam` (`tilt.risk_lambda`), `rw` (`costfield.risk_weight`), and `trw` (`tilt.risk_weight`). For example `desktop_hard3_mu0p7_lam1_geo1_dyn1_v20_rev1_w10`. `<route>` is the scenario name without the dataset name. If two routes of a spec then have the same name (routes of different datasets), `<route>` is the full scenario name.
 
 ## Code changes during a sweep
 

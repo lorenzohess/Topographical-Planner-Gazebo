@@ -59,7 +59,8 @@ DOMAIN0 = 91                      # ROS domain of worker k: DOMAIN0 + k (run_loo
 SHORT = {'mu': 'mu', 'window_m': 'w', 'rocks': 'rk', 'costfield.risk_lambda': 'lam',
          'costfield.geometric_check': 'geo', 'costfield.dynamic_check': 'dyn', 'vehicle.speed_kmh': 'v',
          'planner.allow_reverse': 'rev', 'planner.max_expansions': 'exp',
-         'tilt.enabled': 'tilt', 'tilt.risk_lambda': 'tlam'}
+         'tilt.enabled': 'tilt', 'tilt.risk_lambda': 'tlam', 'costfield.risk_weight': 'rw',
+         'tilt.risk_weight': 'trw'}
 
 
 def fmt(v) -> str:
@@ -123,8 +124,10 @@ def plan_runs(spec: dict) -> list[dict]:
     else:
         raise SystemExit(f"mode must be fixed or random, not {spec['mode']!r}")
     runs = []
-    for scenario in spec['routes']:
-        rid = route_id(scenario)
+    rids = [route_id(sc) for sc in spec['routes']]
+    if len(set(rids)) != len(rids):                 # routes of different datasets with the same id
+        rids = list(spec['routes'])
+    for scenario, rid in zip(spec['routes'], rids):
         for p in points:
             params = {**fixed, **p}
             if 'max_sim_time_s' not in params:

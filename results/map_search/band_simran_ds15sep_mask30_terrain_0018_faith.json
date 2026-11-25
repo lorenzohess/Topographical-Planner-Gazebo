@@ -1,0 +1,30 @@
+{
+ "npz": "maps/simran_ds15sep_mask30/prmm/terrain_0018/terrain_0018_prmm.npz",
+ "shape": [
+  1000,
+  1000
+ ],
+ "cell_m": 0.1,
+ "area_km2": 0.01,
+ "layers": 12,
+ "pct_lethal_lt0.9": 26.2,
+ "pct_band_0.9_1.5": 15.65,
+ "pct_1.5_3": 42.8,
+ "pct_ge3": 15.35,
+ "pct_wide_band_ge0.6m": 2.896,
+ "pct_wide_band_ge1.0m": 0.763,
+ "wide_patches": 1714,
+ "wide_patches_ge25m2": 0,
+ "largest_wide_patches_m2": [
+  2.3,
+  2.1,
+  2.1,
+  2.0,
+  1.8,
+  1.8,
+  1.8,
+  1.7,
+  1.6,
+  1.6
+ ]
+}

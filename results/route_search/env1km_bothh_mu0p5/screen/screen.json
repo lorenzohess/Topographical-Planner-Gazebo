@@ -1,0 +1,1142 @@
+[
+ {
+  "scenario": "env1km_full_rsbothh_mu0p5_1",
+  "straight_m": 125.3,
+  "coarse_a_m": 455.7,
+  "coarse_b_m": 148.5,
+  "L0T0": {
+   "outcome": "frontier",
+   "driven_m": 2212.05,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 716,
+   "wall_s": 35.6
+  },
+  "L1T0": {
+   "outcome": "frontier",
+   "driven_m": 1253.15,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 761,
+   "wall_s": 34.5
+  },
+  "L0T1": {
+   "outcome": "frontier",
+   "driven_m": 968.52,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 943,
+   "wall_s": 36.1
+  },
+  "L1T1": {
+   "outcome": "frontier",
+   "driven_m": 968.52,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 700,
+   "wall_s": 32.2
+  }
+ },
+ {
+  "scenario": "env1km_full_rsbothh_mu0p5_2",
+  "straight_m": 157.0,
+  "coarse_a_m": 462.9,
+  "coarse_b_m": 183.0,
+  "L0T0": {
+   "outcome": "frontier",
+   "driven_m": 993.8,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 466,
+   "wall_s": 32.1
+  },
+  "L1T0": {
+   "outcome": "frontier",
+   "driven_m": 993.66,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 383,
+   "wall_s": 33.0
+  },
+  "L0T1": {
+   "outcome": "frontier",
+   "driven_m": 1317.83,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 664,
+   "wall_s": 37.3
+  },
+  "L1T1": {
+   "outcome": "frontier",
+   "driven_m": 1304.9,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 818,
+   "wall_s": 34.6
+  }
+ },
+ {
+  "scenario": "env1km_full_rsbothh_mu0p5_3",
+  "straight_m": 160.7,
+  "coarse_a_m": 462.8,
+  "coarse_b_m": 183.9,
+  "L0T0": {
+   "outcome": "frontier",
+   "driven_m": 1065.43,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 2109,
+   "wall_s": 42.8
+  },
+  "L1T0": {
+   "outcome": "frontier",
+   "driven_m": 1058.54,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 761,
+   "wall_s": 31.0
+  },
+  "L0T1": {
+   "outcome": "frontier",
+   "driven_m": 860.71,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 7910,
+   "wall_s": 40.8
+  },
+  "L1T1": {
+   "outcome": "frontier",
+   "driven_m": 860.71,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 8266,
+   "wall_s": 41.2
+  }
+ },
+ {
+  "scenario": "env1km_full_rsbothh_mu0p5_4",
+  "straight_m": 182.6,
+  "coarse_a_m": 483.4,
+  "coarse_b_m": 210.7,
+  "L0T0": {
+   "outcome": "frontier",
+   "driven_m": 2191.86,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 1489,
+   "wall_s": 40.3
+  },
+  "L1T0": {
+   "outcome": "frontier",
+   "driven_m": 1251.01,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 516,
+   "wall_s": 30.5
+  },
+  "L0T1": {
+   "outcome": "frontier",
+   "driven_m": 860.71,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 6332,
+   "wall_s": 38.6
+  },
+  "L1T1": {
+   "outcome": "frontier",
+   "driven_m": 860.71,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 6880,
+   "wall_s": 38.8
+  }
+ },
+ {
+  "scenario": "env1km_full_rsbothh_mu0p5_5",
+  "straight_m": 215.5,
+  "coarse_a_m": 493.1,
+  "coarse_b_m": 247.9,
+  "L0T0": {
+   "outcome": "frontier",
+   "driven_m": 1026.66,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 135,
+   "wall_s": 32.0
+  },
+  "L1T0": {
+   "outcome": "frontier",
+   "driven_m": 1364.19,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 125,
+   "wall_s": 31.7
+  },
+  "L0T1": {
+   "outcome": "frontier",
+   "driven_m": 1355.87,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 687,
+   "wall_s": 38.7
+  },
+  "L1T1": {
+   "outcome": "frontier",
+   "driven_m": 994.57,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 246,
+   "wall_s": 31.3
+  }
+ },
+ {
+  "scenario": "env1km_full_rsbothh_mu0p5_6",
+  "straight_m": 190.0,
+  "coarse_a_m": 465.5,
+  "coarse_b_m": 237.6,
+  "L0T0": {
+   "outcome": "frontier",
+   "driven_m": 1322.73,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 162,
+   "wall_s": 29.9
+  },
+  "L1T0": {
+   "outcome": "frontier",
+   "driven_m": 1322.73,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 170,
+   "wall_s": 30.6
+  },
+  "L0T1": {
+   "outcome": "frontier",
+   "driven_m": 2217.21,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 661,
+   "wall_s": 36.6
+  },
+  "L1T1": {
+   "outcome": "frontier",
+   "driven_m": 984.73,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 235,
+   "wall_s": 30.7
+  }
+ },
+ {
+  "scenario": "env1km_full_rsbothh_mu0p5_7",
+  "straight_m": 154.9,
+  "coarse_a_m": 427.4,
+  "coarse_b_m": 199.6,
+  "L0T0": {
+   "outcome": "frontier",
+   "driven_m": 967.67,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 167,
+   "wall_s": 29.9
+  },
+  "L1T0": {
+   "outcome": "frontier",
+   "driven_m": 967.67,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 225,
+   "wall_s": 30.3
+  },
+  "L0T1": {
+   "outcome": "frontier",
+   "driven_m": 1281.43,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 127,
+   "wall_s": 28.9
+  },
+  "L1T1": {
+   "outcome": "frontier",
+   "driven_m": 1327.92,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 720,
+   "wall_s": 36.3
+  }
+ },
+ {
+  "scenario": "env1km_full_rsbothh_mu0p5_8",
+  "straight_m": 112.8,
+  "coarse_a_m": 374.3,
+  "coarse_b_m": 158.5,
+  "L0T0": {
+   "outcome": "frontier",
+   "driven_m": 870.75,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 271,
+   "wall_s": 28.1
+  },
+  "L1T0": {
+   "outcome": "frontier",
+   "driven_m": 870.75,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 254,
+   "wall_s": 28.6
+  },
+  "L0T1": {
+   "outcome": "frontier",
+   "driven_m": 884.01,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 358,
+   "wall_s": 30.6
+  },
+  "L1T1": {
+   "outcome": "frontier",
+   "driven_m": 884.01,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 394,
+   "wall_s": 30.8
+  }
+ },
+ {
+  "scenario": "env1km_full_rsbothh_mu0p5_9",
+  "straight_m": 164.3,
+  "coarse_a_m": 404.5,
+  "coarse_b_m": 193.9,
+  "L0T0": {
+   "outcome": "frontier",
+   "driven_m": 894.03,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 3694,
+   "wall_s": 39.8
+  },
+  "L1T0": {
+   "outcome": "frontier",
+   "driven_m": 1123.04,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 3584,
+   "wall_s": 50.3
+  },
+  "L0T1": {
+   "outcome": "frontier",
+   "driven_m": 1095.56,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 474,
+   "wall_s": 32.5
+  },
+  "L1T1": {
+   "outcome": "frontier",
+   "driven_m": 1095.56,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 492,
+   "wall_s": 32.5
+  }
+ },
+ {
+  "scenario": "env1km_full_rsbothh_mu0p5_10",
+  "straight_m": 154.6,
+  "coarse_a_m": 396.6,
+  "coarse_b_m": 188.4,
+  "L0T0": {
+   "outcome": "frontier",
+   "driven_m": 1269.73,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 2330,
+   "wall_s": 36.6
+  },
+  "L1T0": {
+   "outcome": "frontier",
+   "driven_m": 1269.73,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 2298,
+   "wall_s": 37.3
+  },
+  "L0T1": {
+   "outcome": "frontier",
+   "driven_m": 1343.13,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 497,
+   "wall_s": 34.9
+  },
+  "L1T1": {
+   "outcome": "goal_reached",
+   "driven_m": 409.01,
+   "rho_exp": 0.0,
+   "tilt_exp": 1.6,
+   "p95_ms": 518,
+   "wall_s": 38.7
+  }
+ },
+ {
+  "scenario": "env1km_full_rsbothh_mu0p5_11",
+  "straight_m": 164.6,
+  "coarse_a_m": 390.9,
+  "coarse_b_m": 183.5,
+  "L0T0": {
+   "outcome": "frontier",
+   "driven_m": 1250.61,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 326,
+   "wall_s": 28.6
+  },
+  "L1T0": {
+   "outcome": "frontier",
+   "driven_m": 1250.61,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 322,
+   "wall_s": 28.3
+  },
+  "L0T1": {
+   "outcome": "goal_reached",
+   "driven_m": 198.51,
+   "rho_exp": 0.0,
+   "tilt_exp": 0.8,
+   "p95_ms": 646,
+   "wall_s": 32.3
+  },
+  "L1T1": {
+   "outcome": "goal_reached",
+   "driven_m": 187.87,
+   "rho_exp": 0.0,
+   "tilt_exp": 0.8,
+   "p95_ms": 158,
+   "wall_s": 27.0
+  }
+ },
+ {
+  "scenario": "env1km_full_rsbothh_mu0p5_12",
+  "straight_m": 147.2,
+  "coarse_a_m": 390.9,
+  "coarse_b_m": 184.0,
+  "L0T0": {
+   "outcome": "frontier",
+   "driven_m": 1250.96,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 1510,
+   "wall_s": 30.9
+  },
+  "L1T0": {
+   "outcome": "frontier",
+   "driven_m": 1250.96,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 1535,
+   "wall_s": 30.8
+  },
+  "L0T1": {
+   "outcome": "frontier",
+   "driven_m": 1047.47,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 690,
+   "wall_s": 28.2
+  },
+  "L1T1": {
+   "outcome": "frontier",
+   "driven_m": 1047.47,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 687,
+   "wall_s": 28.5
+  }
+ },
+ {
+  "scenario": "env1km_full_rsbothh_mu0p5_13",
+  "straight_m": 150.8,
+  "coarse_a_m": 387.6,
+  "coarse_b_m": 188.5,
+  "L0T0": {
+   "outcome": "frontier",
+   "driven_m": 2206.94,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 270,
+   "wall_s": 29.8
+  },
+  "L1T0": {
+   "outcome": "frontier",
+   "driven_m": 1600.89,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 146,
+   "wall_s": 29.1
+  },
+  "L0T1": {
+   "outcome": "frontier",
+   "driven_m": 1112.48,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 896,
+   "wall_s": 32.8
+  },
+  "L1T1": {
+   "outcome": "frontier",
+   "driven_m": 1112.48,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 928,
+   "wall_s": 32.7
+  }
+ },
+ {
+  "scenario": "env1km_full_rsbothh_mu0p5_14",
+  "straight_m": 200.6,
+  "coarse_a_m": 422.6,
+  "coarse_b_m": 230.3,
+  "L0T0": {
+   "outcome": "frontier",
+   "driven_m": 875.12,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 891,
+   "wall_s": 30.4
+  },
+  "L1T0": {
+   "outcome": "frontier",
+   "driven_m": 875.12,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 916,
+   "wall_s": 30.2
+  },
+  "L0T1": {
+   "outcome": "goal_reached",
+   "driven_m": 244.15,
+   "rho_exp": 0.0,
+   "tilt_exp": 0.8,
+   "p95_ms": 810,
+   "wall_s": 35.9
+  },
+  "L1T1": {
+   "outcome": "goal_reached",
+   "driven_m": 237.94,
+   "rho_exp": 0.0,
+   "tilt_exp": 1.0,
+   "p95_ms": 473,
+   "wall_s": 31.8
+  }
+ },
+ {
+  "scenario": "env1km_full_rsbothh_mu0p5_15",
+  "straight_m": 215.0,
+  "coarse_a_m": 648.1,
+  "coarse_b_m": 457.7,
+  "L0T0": {
+   "outcome": "frontier",
+   "driven_m": 889.42,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 338,
+   "wall_s": 29.9
+  },
+  "L1T0": {
+   "outcome": "frontier",
+   "driven_m": 889.42,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 257,
+   "wall_s": 28.5
+  },
+  "L0T1": {
+   "outcome": "frontier",
+   "driven_m": 1156.44,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 404,
+   "wall_s": 36.4
+  },
+  "L1T1": {
+   "outcome": "frontier",
+   "driven_m": 1155.43,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 364,
+   "wall_s": 35.3
+  }
+ },
+ {
+  "scenario": "env1km_full_rsbothh_mu0p5_16",
+  "straight_m": 182.0,
+  "coarse_a_m": 411.7,
+  "coarse_b_m": 221.8,
+  "L0T0": {
+   "outcome": "frontier",
+   "driven_m": 2217.22,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 4362,
+   "wall_s": 40.9
+  },
+  "L1T0": {
+   "outcome": "frontier",
+   "driven_m": 2217.22,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 4035,
+   "wall_s": 41.6
+  },
+  "L0T1": {
+   "outcome": "frontier",
+   "driven_m": 1067.6,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 576,
+   "wall_s": 31.1
+  },
+  "L1T1": {
+   "outcome": "goal_reached",
+   "driven_m": 302.46,
+   "rho_exp": 0.0,
+   "tilt_exp": 0.7,
+   "p95_ms": 403,
+   "wall_s": 30.7
+  }
+ },
+ {
+  "scenario": "env1km_full_rsbothh_mu0p5_17",
+  "straight_m": 95.8,
+  "coarse_a_m": 336.2,
+  "coarse_b_m": 152.2,
+  "L0T0": {
+   "outcome": "frontier",
+   "driven_m": 1089.75,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 188,
+   "wall_s": 28.4
+  },
+  "L1T0": {
+   "outcome": "frontier",
+   "driven_m": 1089.75,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 184,
+   "wall_s": 28.7
+  },
+  "L0T1": {
+   "outcome": "frontier",
+   "driven_m": 1094.84,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 432,
+   "wall_s": 31.0
+  },
+  "L1T1": {
+   "outcome": "frontier",
+   "driven_m": 1094.84,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 421,
+   "wall_s": 31.0
+  }
+ },
+ {
+  "scenario": "env1km_full_rsbothh_mu0p5_18",
+  "straight_m": 168.2,
+  "coarse_a_m": 402.5,
+  "coarse_b_m": 220.6,
+  "L0T0": {
+   "outcome": "frontier",
+   "driven_m": 1084.74,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 349,
+   "wall_s": 29.4
+  },
+  "L1T0": {
+   "outcome": "frontier",
+   "driven_m": 1084.74,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 338,
+   "wall_s": 30.2
+  },
+  "L0T1": {
+   "outcome": "frontier",
+   "driven_m": 1322.69,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 312,
+   "wall_s": 33.0
+  },
+  "L1T1": {
+   "outcome": "goal_reached",
+   "driven_m": 316.53,
+   "rho_exp": 0.0,
+   "tilt_exp": 0.7,
+   "p95_ms": 478,
+   "wall_s": 33.2
+  }
+ },
+ {
+  "scenario": "env1km_full_rsbothh_mu0p5_19",
+  "straight_m": 178.8,
+  "coarse_a_m": 390.7,
+  "coarse_b_m": 208.8,
+  "L0T0": {
+   "outcome": "frontier",
+   "driven_m": 1129.62,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 168,
+   "wall_s": 30.4
+  },
+  "L1T0": {
+   "outcome": "frontier",
+   "driven_m": 1129.62,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 142,
+   "wall_s": 29.9
+  },
+  "L0T1": {
+   "outcome": "goal_reached",
+   "driven_m": 211.55,
+   "rho_exp": 0.0,
+   "tilt_exp": 0.8,
+   "p95_ms": 285,
+   "wall_s": 44.5
+  },
+  "L1T1": {
+   "outcome": "goal_reached",
+   "driven_m": 204.71,
+   "rho_exp": 0.0,
+   "tilt_exp": 1.2,
+   "p95_ms": 205,
+   "wall_s": 26.0
+  }
+ },
+ {
+  "scenario": "env1km_full_rsbothh_mu0p5_20",
+  "straight_m": 146.1,
+  "coarse_a_m": 383.8,
+  "coarse_b_m": 202.6,
+  "L0T0": {
+   "outcome": "frontier",
+   "driven_m": 904.24,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 266,
+   "wall_s": 29.9
+  },
+  "L1T0": {
+   "outcome": "frontier",
+   "driven_m": 1082.95,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 118,
+   "wall_s": 28.9
+  },
+  "L0T1": {
+   "outcome": "frontier",
+   "driven_m": 1297.64,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 2619,
+   "wall_s": 68.2
+  },
+  "L1T1": {
+   "outcome": "frontier",
+   "driven_m": 933.62,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 142,
+   "wall_s": 29.8
+  }
+ },
+ {
+  "scenario": "env1km_full_rsbothh_mu0p5_21",
+  "straight_m": 162.3,
+  "coarse_a_m": 367.8,
+  "coarse_b_m": 194.5,
+  "L0T0": {
+   "outcome": "frontier",
+   "driven_m": 892.59,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 266,
+   "wall_s": 28.3
+  },
+  "L1T0": {
+   "outcome": "frontier",
+   "driven_m": 892.59,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 251,
+   "wall_s": 28.9
+  },
+  "L0T1": {
+   "outcome": "frontier",
+   "driven_m": 1315.86,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 328,
+   "wall_s": 32.6
+  },
+  "L1T1": {
+   "outcome": "frontier",
+   "driven_m": 1315.86,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 340,
+   "wall_s": 32.5
+  }
+ },
+ {
+  "scenario": "env1km_full_rsbothh_mu0p5_22",
+  "straight_m": 158.8,
+  "coarse_a_m": 376.0,
+  "coarse_b_m": 206.2,
+  "L0T0": {
+   "outcome": "frontier",
+   "driven_m": 895.89,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 260,
+   "wall_s": 28.6
+  },
+  "L1T0": {
+   "outcome": "frontier",
+   "driven_m": 895.89,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 265,
+   "wall_s": 29.2
+  },
+  "L0T1": {
+   "outcome": "frontier",
+   "driven_m": 969.39,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 552,
+   "wall_s": 30.2
+  },
+  "L1T1": {
+   "outcome": "frontier",
+   "driven_m": 969.39,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 551,
+   "wall_s": 30.0
+  }
+ },
+ {
+  "scenario": "env1km_full_rsbothh_mu0p5_23",
+  "straight_m": 208.7,
+  "coarse_a_m": 636.9,
+  "coarse_b_m": 468.8,
+  "L0T0": {
+   "outcome": "frontier",
+   "driven_m": 865.34,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 2544,
+   "wall_s": 37.2
+  },
+  "L1T0": {
+   "outcome": "frontier",
+   "driven_m": 865.34,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 2383,
+   "wall_s": 37.6
+  },
+  "L0T1": {
+   "outcome": "frontier",
+   "driven_m": 902.84,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 269,
+   "wall_s": 29.6
+  },
+  "L1T1": {
+   "outcome": "frontier",
+   "driven_m": 902.84,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 277,
+   "wall_s": 29.6
+  }
+ },
+ {
+  "scenario": "env1km_full_rsbothh_mu0p5_24",
+  "straight_m": 218.5,
+  "coarse_a_m": 402.5,
+  "coarse_b_m": 237.1,
+  "L0T0": {
+   "outcome": "frontier",
+   "driven_m": 1276.8,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 218,
+   "wall_s": 28.7
+  },
+  "L1T0": {
+   "outcome": "frontier",
+   "driven_m": 1276.8,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 227,
+   "wall_s": 29.7
+  },
+  "L0T1": {
+   "outcome": "goal_reached",
+   "driven_m": 277.71,
+   "rho_exp": 0.0,
+   "tilt_exp": 0.6,
+   "p95_ms": 1462,
+   "wall_s": 39.9
+  },
+  "L1T1": {
+   "outcome": "goal_reached",
+   "driven_m": 254.16,
+   "rho_exp": 0.0,
+   "tilt_exp": 1.0,
+   "p95_ms": 135,
+   "wall_s": 28.0
+  }
+ },
+ {
+  "scenario": "env1km_full_rsbothh_mu0p5_25",
+  "straight_m": 162.1,
+  "coarse_a_m": 359.4,
+  "coarse_b_m": 195.5,
+  "L0T0": {
+   "outcome": "frontier",
+   "driven_m": 894.02,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 412,
+   "wall_s": 30.0
+  },
+  "L1T0": {
+   "outcome": "frontier",
+   "driven_m": 894.02,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 431,
+   "wall_s": 29.9
+  },
+  "L0T1": {
+   "outcome": "frontier",
+   "driven_m": 1091.34,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 664,
+   "wall_s": 31.1
+  },
+  "L1T1": {
+   "outcome": "frontier",
+   "driven_m": 1091.34,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 552,
+   "wall_s": 31.2
+  }
+ },
+ {
+  "scenario": "env1km_full_rsbothh_mu0p5_26",
+  "straight_m": 156.5,
+  "coarse_a_m": 375.9,
+  "coarse_b_m": 218.4,
+  "L0T0": {
+   "outcome": "frontier",
+   "driven_m": 1585.03,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 9665,
+   "wall_s": 70.1
+  },
+  "L1T0": {
+   "outcome": "frontier",
+   "driven_m": 1585.03,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 8877,
+   "wall_s": 67.5
+  },
+  "L0T1": {
+   "outcome": "frontier",
+   "driven_m": 1047.47,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 3695,
+   "wall_s": 35.5
+  },
+  "L1T1": {
+   "outcome": "frontier",
+   "driven_m": 1047.47,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 3585,
+   "wall_s": 34.8
+  }
+ },
+ {
+  "scenario": "env1km_full_rsbothh_mu0p5_27",
+  "straight_m": 171.4,
+  "coarse_a_m": 390.2,
+  "coarse_b_m": 234.7,
+  "L0T0": {
+   "outcome": "frontier",
+   "driven_m": 1062.7,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 130,
+   "wall_s": 27.2
+  },
+  "L1T0": {
+   "outcome": "frontier",
+   "driven_m": 1062.7,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 113,
+   "wall_s": 27.4
+  },
+  "L0T1": {
+   "outcome": "goal_reached",
+   "driven_m": 232.47,
+   "rho_exp": 0.0,
+   "tilt_exp": 1.2,
+   "p95_ms": 404,
+   "wall_s": 30.0
+  },
+  "L1T1": {
+   "outcome": "goal_reached",
+   "driven_m": 231.94,
+   "rho_exp": 0.0,
+   "tilt_exp": 0.9,
+   "p95_ms": 423,
+   "wall_s": 29.5
+  }
+ },
+ {
+  "scenario": "env1km_full_rsbothh_mu0p5_28",
+  "straight_m": 189.5,
+  "coarse_a_m": 406.0,
+  "coarse_b_m": 251.1,
+  "L0T0": {
+   "outcome": "frontier",
+   "driven_m": 889.3,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 528,
+   "wall_s": 31.3
+  },
+  "L1T0": {
+   "outcome": "frontier",
+   "driven_m": 889.3,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 513,
+   "wall_s": 31.1
+  },
+  "L0T1": {
+   "outcome": "frontier",
+   "driven_m": 1275.21,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 388,
+   "wall_s": 30.2
+  },
+  "L1T1": {
+   "outcome": "frontier",
+   "driven_m": 1275.21,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 391,
+   "wall_s": 30.2
+  }
+ },
+ {
+  "scenario": "env1km_full_rsbothh_mu0p5_29",
+  "straight_m": 139.6,
+  "coarse_a_m": 329.6,
+  "coarse_b_m": 175.7,
+  "L0T0": {
+   "outcome": "frontier",
+   "driven_m": 899.4,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 170,
+   "wall_s": 28.8
+  },
+  "L1T0": {
+   "outcome": "frontier",
+   "driven_m": 899.4,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 164,
+   "wall_s": 29.4
+  },
+  "L0T1": {
+   "outcome": "frontier",
+   "driven_m": 1294.95,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 311,
+   "wall_s": 30.3
+  },
+  "L1T1": {
+   "outcome": "frontier",
+   "driven_m": 1294.95,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 298,
+   "wall_s": 30.1
+  }
+ },
+ {
+  "scenario": "env1km_full_rsbothh_mu0p5_30",
+  "straight_m": 205.2,
+  "coarse_a_m": 406.7,
+  "coarse_b_m": 252.8,
+  "L0T0": {
+   "outcome": "frontier",
+   "driven_m": 1065.36,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 220,
+   "wall_s": 28.0
+  },
+  "L1T0": {
+   "outcome": "frontier",
+   "driven_m": 1065.36,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 216,
+   "wall_s": 28.3
+  },
+  "L0T1": {
+   "outcome": "frontier",
+   "driven_m": 1317.96,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 817,
+   "wall_s": 34.9
+  },
+  "L1T1": {
+   "outcome": "frontier",
+   "driven_m": 1317.96,
+   "rho_exp": null,
+   "tilt_exp": null,
+   "p95_ms": 794,
+   "wall_s": 33.6
+  }
+ }
+]
