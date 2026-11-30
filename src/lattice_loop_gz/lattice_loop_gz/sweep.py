@@ -27,7 +27,7 @@ Spec (TOML):
 
 A key with a dot is an ssp setting (given to the nodes as ssp_overrides); any other key is a launch
 argument of gz_loop.launch.py. Each run is results/sweeps/<name>/runs/desktop_<route>_<tag>/; a run
-with a metrics.json is not run again, so a stopped sweep continues where it stopped. After each
+with a sweep_run.json is not run again, so a stopped sweep continues where it stopped. After each
 run, results.csv and progress.json are written again; report.md and frontier.json at the end (and
 with --report).
 """
@@ -48,7 +48,7 @@ import time
 import tomllib
 from pathlib import Path
 
-from lattice_loop.maps import ROOT, load_config
+from lattice_loop.maps import ROOT, load_config, scenario_path
 
 from . import sweep_report
 
@@ -101,13 +101,25 @@ def sim_limit(scenario: str, params: dict) -> float:
     return round(60.0 + 3.0 * d / v)
 
 
-def code_stamp() -> str:
-    """Hash of the loop's and ssp's Python files: runs of one sweep with different code differ in it."""
+def code_files(scenario: str | None = None) -> list[Path]:
+    """The files that the code hash covers: the Python files of the loop and of ssp, the xacro
+    files of the vehicle, the TOML defaults of ssp (not paths.toml, which differs per computer),
+    and the scenario file of the run."""
+    ssp = ROOT / 'vendor' / 'basic-simulation-planner'
+    files = [*(ROOT / 'src').rglob('*.py'), *(ROOT / 'src').rglob('*.xacro'), *(ssp / 'ssp').glob('*.py'),
+             *(f for f in (ssp / 'config').glob('*.toml') if f.name != 'paths.toml')]
+    files = sorted(f for f in files if 'build' not in f.parts)
+    if scenario is not None:
+        files.append(scenario_path(scenario))
+    return files
+
+
+def code_stamp(scenario: str | None = None) -> str:
+    """Hash of code_files, when a run starts: runs of one sweep with different code differ in it."""
     import hashlib
     h = hashlib.sha1()
-    for f in sorted([*(ROOT / 'src').rglob('*.py'), *(ROOT / 'vendor' / 'basic-simulation-planner' / 'ssp').glob('*.py')]):
-        if 'build' not in f.parts:
-            h.update(f.read_bytes())
+    for f in code_files(scenario):
+        h.update(f.read_bytes())
     return h.hexdigest()[:10]
 
 
@@ -160,7 +172,10 @@ class Sweep:
         self.code = code_stamp()
 
     def done(self, run: dict) -> bool:
-        return (self.runs_dir / run['name'] / 'metrics.json').exists()
+        """A run is done when Sweep.one wrote its sweep_run.json (not only metrics.json: a run that
+        the sweep stopped also has metrics.json) and it did not fail to start."""
+        f = self.runs_dir / run['name'] / 'sweep_run.json'
+        return f.exists() and not json.loads(f.read_text()).get('failed', False)
 
     def log(self, msg: str) -> None:
         line = f'{time.strftime("%Y-%m-%d %H:%M:%S")} {msg}'
@@ -178,6 +193,7 @@ class Sweep:
         d = self.runs_dir / run['name']
         for attempt in (1, 2):
             t = time.time()
+            code = code_stamp(run['scenario'])
             p = subprocess.Popen(['bash', str(RUN_LOOP), run['name'], run['scenario'], str(mu),
                                   'true' if rocks else 'false', *args],
                                  env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)
@@ -191,9 +207,11 @@ class Sweep:
                 return
             summ = json.loads((d / 'summary.json').read_text()) if (d / 'summary.json').exists() else {}
             ok = (d / 'metrics.json').exists() and summ.get('ticks', 0) > 1
-            if ok:
+            if ok or attempt == 2:      # after two runs without ticks: a 'failed' row, run again at a resume
                 (d / 'sweep_run.json').write_text(json.dumps({**run, 'wall_s': round(wall, 1), 'attempt': attempt,
-                                                              'wall_limit_s': wall_limit, 'code': self.code}, indent=1))
+                                                              'wall_limit_s': wall_limit, 'code': code,
+                                                              **({} if ok else {'failed': True})}, indent=1))
+            if ok:
                 break
             # Gazebo or a node did not start (no ticks): the computer's fault, not the planner's; once more
             self.log(f'{run["name"]}: no ticks (attempt {attempt}); launch.log tail: '

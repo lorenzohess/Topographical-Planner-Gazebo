@@ -51,14 +51,17 @@ def coarse_cost_to_go(cf, goal_ij: tuple[int, int], cell_m: float):
     rows, cols = rho.shape
     R, C = -(-rows // k), -(-cols // k)
     mult = np.empty((R, C), np.float64)
+    tilt_on = getattr(cf, "tilt", None) is not None
+    chunk = 10 * k                                  # rows of the tilt blocking at a time (it reads a2 around)
     for b in range(R):                              # one band of k rows at a time (rho can be a memmap)
         band = np.asarray(rho[b * k:(b + 1) * k], dtype=np.float64)
         m = 1.0 + cf.w * cf.phi(band)
-        m[band < cf.tau_lethal] = np.inf
-        if getattr(cf, "tilt", None) is not None:
-            sl = slice(b * k, (b + 1) * k)
-            m[tilt.static_blocked(np.asarray(cf.zx[sl]), np.asarray(cf.zy[sl]), np.asarray(cf.mu[sl]),
-                                  cf.tilt.m_lethal)] = np.inf
+        m[~(band >= cf.tau_lethal)] = np.inf           # NaN is lethal
+        if tilt_on:
+            if b % 10 == 0:
+                tb = tilt.heuristic_blocked(cf, b * k, b * k + chunk)
+            o = (b % 10) * k
+            m[tb[o:o + m.shape[0]]] = np.inf
         pad = np.full((k, C * k), np.inf)
         pad[:m.shape[0], :cols] = m
         mult[b] = pad.reshape(k, C, k).min(axis=(0, 2))

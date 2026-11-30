@@ -48,6 +48,7 @@ from PIL import Image, ImageDraw, ImageFont
 from lattice_loop.maps import ROOT, load_config
 
 from .sweep import RUN_LOOP, launch_args
+from .worlds import mu_tag
 
 OUT = ROOT / 'results' / 'recordings'
 FPS = 25
@@ -199,7 +200,7 @@ def main(argv=None):
     out = OUT / name
     mu, rocks, args, _ = launch_args(sr['params'])
     sc = load_config(sr['scenario'], mu)['scenario']
-    world = f"{sc['map']['dataset']}{'' if rocks else '_norocks'}_mu{f'{mu:.1f}'.replace('.', '')}"
+    world = f"{sc['map']['dataset']}{'' if rocks else '_norocks'}_mu{mu_tag(mu)}"
     if a.worlds_dir is None:
         a.worlds_dir = ROOT / 'worlds_vis' / a.run_dir.name
     wdir = a.worlds_dir.resolve() / world

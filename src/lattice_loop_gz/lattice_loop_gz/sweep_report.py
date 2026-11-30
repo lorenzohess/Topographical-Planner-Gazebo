@@ -44,9 +44,12 @@ def load_rows(out: Path) -> tuple[list[dict], list[str], str]:
         mode = tomllib.loads(spec_file.read_text()).get('mode', 'fixed')
     for d in sorted((out / 'runs').glob('*/')):
         mf, sf = d / 'metrics.json', d / 'sweep_run.json'
-        if not (mf.exists() and sf.exists()):
+        if not sf.exists():             # not done, or stopped by the sweep: run again at a resume
             continue
-        m, s = json.loads(mf.read_text()), json.loads(sf.read_text())
+        s = json.loads(sf.read_text())
+        m = {} if s.get('failed') or not mf.exists() else json.loads(mf.read_text())
+        if not m:
+            m = {'outcome': 'failed'}   # no ticks in two attempts (Gazebo or a node did not start)
         keys = keys or s['keys']
         row = {'name': s['name'], 'route': s['route'], 'scenario': s['scenario'],
                **{k: s['params'][k] for k in s['keys']}, 'wall_s': s['wall_s'], 'code': s.get('code'),
@@ -56,6 +59,11 @@ def load_rows(out: Path) -> tuple[list[dict], list[str], str]:
         row['mu'] = m.get('mu', s['params'].get('mu'))
         rows.append(row)
     return rows, keys, mode
+
+
+def _mean(v: list, nd: int = 2):
+    """Mean of the values that a run has; None if no run has one (not 0 for a run without it)."""
+    return round(sum(v) / len(v), nd) if v else None
 
 
 def criteria(out: Path) -> tuple[str, ...]:
@@ -144,7 +152,7 @@ def report(out: Path) -> Path:
             lines.append([k, v, _pct(len(g), len(sel)),
                           round(sum(r['driven_m'] for r in g) / len(g), 1) if g else None,
                           round(sum(r['risk_exposure_m'] for r in g) / len(g), 2) if g else None,
-                          *([round(sum(r['tilt_exposure_m'] or 0 for r in g) / len(g), 2) if g else None] if tilt_any else []),
+                          *([_mean([r['tilt_exposure_m'] for r in g if r.get('tilt_exposure_m') is not None])] if tilt_any else []),
                           round(p95[len(p95) // 2] * 1000, 1) if p95 else None,
                           _pct(sum(t <= 0.05 for t in p95), len(p95))])
     md.append(_md(['parameter', 'value', 'goal rate', 'mean length (goal) [m]', 'mean risk exposure (goal) [m]',

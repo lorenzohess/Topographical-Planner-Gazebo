@@ -242,6 +242,6 @@ def lethal(cf, i: int, j: int, t: Table, exempt: np.ndarray | None = None) -> np
         idx, w = t.interp
         cells = t.cell_of[e]
         hit = np.zeros(len(t.psi), bool)
-        hit[e] = cf.rho(r[cells], c[cells], idx=idx[e], w=w[e]) < cf.tau_lethal
+        hit[e] = ~(cf.rho(r[cells], c[cells], idx=idx[e], w=w[e]) >= cf.tau_lethal)   # NaN is lethal
         bad |= np.logical_or.reduceat(hit, t.starts)
     return bad

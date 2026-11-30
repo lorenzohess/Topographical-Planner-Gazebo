@@ -496,6 +496,64 @@ Recordings of 2026-11-21 (`results/recordings/desktop_rec_show_ridge_000{1,5}_we
 
 On env1km, a lower ρ weight does not make λ change the path. On the Simran terrains, λ changes the goal rate from 0 % to 50 %, and a lower ρ weight gives more ρ exposure and more `stuck` runs.
 
+## Review of 2026-11-25
+
+The review of the code before the code freeze is in [review/REPORT_2026-11-25.md](../review/REPORT_2026-11-25.md). Baseline: branch `pre-review-2026-11-25`, commit `550803b`, desktop computer.
+
+| Test | Result |
+|---|---|
+| Unit tests of the loop, before the change | 35 passed |
+| Unit tests of the loop, after the change | 36 passed (new: `test_sweep_plots.py`) |
+| Tests of `ssp` (before and after) | 38 passed, 1 failed (`test_deterministic`). The only different field is `plan_over_drive_ratio_max` (0.202 and 0.196), a ratio of wall times. The other 25 fields were equal. |
+| Gazebo run `desktop_review_smoke` (`terrain_0100_sw_ne`, μ 0.7, rocks, `max_sim_time_s:=20 bag:=false gzlog:=false`) | `timeout`, 361 ticks, 51.04 m, 32 s of wall time |
+
+Change: `sweep_plots.py` did not show the outcomes that are not in `OUTCOME_COLOURS` (for example `running`) in `outcomes.png`, `candidates.png`, and `routes.png`. In `e1_fixed_hard`, the 3 runs with `running` were not in `outcomes.png`. Now each outcome has a bar.
+
+The 5 runs with `flipped` of `e1_fixed_hard` (2026-11-20): on #16, the vehicle drove onto a rock of approximately 1.7 m height (`heightmap.npy`). ρ at the heading of the plan was 1.87. The slope layer (base heights, without rocks) gave a pitch of 9°. Gazebo measured a pitch of 39° to 44° nose up. The vehicle stopped, slid back, turned by 55°, and rolled over.
+
+## Fixes of 2026-11-27
+
+The fixes of findings 4, 5, 6, 7, 9, 10, 11 and 13 of [review/REPORT_2026-11-25.md](../review/REPORT_2026-11-25.md), and the test `test_deterministic` of `ssp`:
+
+- Ctrl+C of a sweep now stops its runs. `run_loop.sh` sends INT and TERM on to `timeout`. The runner operates a stopped run again when the sweep continues.
+- A run without ticks in two attempts has the outcome `failed` in `results.csv`.
+- The code hash is calculated at the start of each run. It also has the `.xacro` files, the TOML defaults of `ssp`, and the scenario file.
+- The planner and `route_search` stop with an error if the cell size of the PRMM is not 0.1 m.
+- The launch selects the world of μ with the tag of `make_worlds.sh` (μ 0.25 gives `mu025`). It stops if the friction in `metadata.json` is different.
+- A NaN ρ, slope, or μ is lethal.
+- `plan_time.png` reads the checks from `[fixed]` too. The mean tilt exposure leaves out the runs without tilt metrics.
+
+| Test | Result |
+|---|---|
+| Unit tests of the loop | 46 passed (new: `test_review_fixes.py`, 10 tests; all 10 failed with the code of `550803b`) |
+| Tests of `ssp` | 39 passed |
+| Sweep `desktop_review_resume` (2 runs on `terrain_0100_sw_ne`, μ 0.7, `max_sim_time_s` 20, 1 worker), with Ctrl+C (SIGINT to the runner) 10 s into run 2, then the same command again | The runner stopped in less than 1 s, with no Gazebo process left after 5 s. The second start operated only run 2. `results.csv` has 2 rows: `timeout` and 51.54 m (window 30 m), `timeout` and 50.23 m (window 10 m). Wall time 35 s and 32 s for each run. |
+
+### Decisions of 2026-11-27
+
+The user decided on the open items of the review:
+
+1. The frontier keeps `plan_time_p95_s` (wall time). The frontier can thus change with the load of the computer (review, finding 1).
+2. New rule of the outcome `limit`: the search of each tick is at its limit for `limit_streak_s` (3 s of sim time), also if the vehicle moves. The 3 s come from all sweep runs until 2026-11-25 (2025019 ticks):
+
+   | Runs | Longest time with the search at its limit on each tick |
+   |---|---|
+   | 1362 runs with `goal` | 2.7 s at most |
+   | 278 runs with `no_progress` | 3.45 s at most (1 run of 3 s or more) |
+   | 12 runs with `interrupted` or `running` (wall-time limit) | 3.2 s to 4.85 s |
+
+   A replay of the new rule on the recorded ticks gives `limit` for the 12 runs at the wall-time limit and for 1 run with `no_progress` (`e1_fixed_hard`, `..._mu0p5_16_mu0p5_lam1_tlam0_v20_w30`, at 5.0 s in place of 51 s). 125 runs with `limit` get `limit` up to 2.25 s of sim time earlier. No other outcome changes.
+3. The tilt part of the heuristic is now a lower bound ([planner.md](planner.md), "Tilt check").
+
+| Test | Result |
+|---|---|
+| Unit tests of the loop | 51 passed (5 new tests of the decisions in `test_review_fixes.py`) |
+| `desktop_review_smoke2` (`terrain_0100_sw_ne`, μ 0.7, `max_sim_time_s:=20 bag:=false gzlog:=false`) | `timeout`, 361 ticks, 51.04 m, 32 s of wall time: the same as `desktop_review_smoke` |
+| `desktop_review_tilt` (the same, with `tilt.enabled`) | `timeout`, 361 ticks, 39.13 m, 65 s of wall time. The heuristic took 0.05 s. |
+| `desktop_review_limit` (the parameters of `e1_fixed_hard` run `..._mu0p5_10_mu0p7_lam0_tlam1_v20_w30`, `WALL_TIMEOUT=900`) | `limit` (`limit_rule` `streak`) after 181 ticks, 9.0 s of sim time, 16.01 m, 359 s of wall time. In `e1_fixed_hard`: `interrupted` after 9.9 s of sim time, 16.03 m, at the wall-time limit of 609 s. |
+| Time of the heuristic on `env1km_full` with `tilt.enabled` | 9.1 s (before: 2.8 s for the same run; mean 3.1 s for the 540 runs of `e1_fixed_hard`). Without `tilt.enabled`, no change. |
+| Cells that the tilt part of the heuristic blocks (full map, the scripted count) | `env1km_full` μ 0.7: 0.86 M (before 9.0 M); μ 0.3: 1.9 M (before 22.9 M); `level7_full` μ 0.5: 0.75 M (before 23.9 M) |
+
 ## Measurements of 2026-10-29
 
 The user reported these measurements. The computer was a laptop with an i5-1135G7. All runs used μ 0.7. The column "2026-11-18" gives the result of a run of 2026-11-18 with the same scenario.

@@ -9,6 +9,22 @@ import re
 import numpy as np
 
 
+def mu_tag(mu: float) -> str:
+    """The friction part of a world name, as make_worlds.sh makes it from the text of mu:
+    0.7 -> '07', 0.25 -> '025', 1.0 -> '10'."""
+    return repr(float(mu)).replace('.', '')
+
+
+def check_friction(world_dir: str, mu: float) -> None:
+    """Stop if the world's metadata.json gives another friction than mu (the planner uses mu)."""
+    meta = os.path.join(world_dir, 'metadata.json')
+    if not os.path.isfile(meta):
+        return
+    f = json.load(open(meta)).get('params', {}).get('friction')
+    if f is not None and abs(float(f) - float(mu)) > 1e-9:
+        raise RuntimeError(f'{world_dir} has friction {f}, but the run has mu {mu}')
+
+
 def world_name(sdf_path: str) -> str:
     m = re.search(r'<world\s+name\s*=\s*"([^"]+)"', open(sdf_path).read())
     if not m:

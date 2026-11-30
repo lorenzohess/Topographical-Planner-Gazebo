@@ -84,7 +84,7 @@ The sweep runner ([sweeps.md](sweeps.md)) sets these environment variables. Othe
 | `prmmviz` | `false` | | Send the vehicle outline, the plan, and the driven trail to prmmviz |
 | `prmmviz_url` | `http://localhost:8000` | | Address of prmmviz |
 
-`gz_loop.launch.py` selects the world `terrain_0100_mu<MU>` or `terrain_0100_norocks_mu<MU>` in `worlds_dir`. For example, μ 0.7 gives `mu07`. The launch file gives `max_sim_time_s` + 10 s to the stepper.
+`gz_loop.launch.py` selects the world `terrain_0100_mu<MU>` or `terrain_0100_norocks_mu<MU>` in `worlds_dir`. For example, μ 0.7 gives `mu07` and μ 0.25 gives `mu025`, the same as `make_worlds.sh`. If the `metadata.json` of the world gives a different friction, the launch stops with an error (since 2026-11-27). The launch file gives `max_sim_time_s` + 10 s to the stepper.
 
 ## Launch arguments of bicycle_loop.launch.py only
 
@@ -177,6 +177,7 @@ These values of the planner have no parameter:
 |---|---|---|---|
 | `progress_time_s` | `40.0` | s of sim time | Time for the outcome `no_progress` |
 | `limit_time_s` | `2.0` | s of sim time | Time for the outcome `limit`: the vehicle is stopped and the search is at its expansion limit or its time limit. Each tick searches again with the full budget. Thus a long stop at the limit costs much wall time. |
+| `limit_streak_s` | `3.0` | s of sim time | Time for the outcome `limit` with the vehicle in motion: the search of each tick is at its limit for this time. On a slow map, one such tick can take 8 s of wall time. Without this rule, the run gets to the wall-time limit of a sweep, at a sim time that changes with the speed of the computer. In the sweeps until 2026-11-25, the longest time at the limit was 2.7 s in a run that got to the goal, and 3.2 s to 4.85 s in the 12 runs that got to the wall-time limit. |
 
 ### Stepper
 
@@ -248,6 +249,8 @@ The loop uses these values of `ssp` without a change:
 | `costfield.tau_safe` | 1.5 | ρ at and above this value has no risk cost |
 | `costfield.tau_min` | 0.9 | Lowest ρ that a risk configuration can accept |
 | `costfield.risk_lambda` | 0.0 | With 0, the lethal threshold is `tau_safe` |
+| `costfield.risk_weight` | 4.0 | w: the cost multiplier at ρ = `tau_min` is 1 + w |
+| `costfield.risk_power` | 1.0 | p: the exponent of φ between `tau_min` and `tau_safe` |
 | `costfield.heading_interp` | `"linear"` | Interpolation of ρ between the data headings |
 | `costfield.geometric_check` | `true` | Turns tighter than the turning radius of the model are not valid |
 | `planner.non_straight_penalty` | 1.05 | Nav2 default |

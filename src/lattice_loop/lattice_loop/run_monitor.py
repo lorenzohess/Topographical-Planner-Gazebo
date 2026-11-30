@@ -7,7 +7,11 @@ controller's debug output and command, and the published path. Outcomes:
     no_path    no plan and stopped for stuck_time_s
     limit      no plan because the search ran out of its budget (expansion_cap, time_cap), and
                stopped for limit_time_s (each tick searches again at the full budget, so a stop
-               at the limit costs much wall time)
+               at the limit costs much wall time); or the search of each tick ran out of its
+               budget for limit_streak_s of sim time, also while the vehicle moves (on a slow
+               map such a tick costs seconds of wall time, and the run would get to the wall-time
+               limit of the sweep at a sim time that depends on the computer).
+               summary.json: limit_rule 'stopped' or 'streak'.
     no_progress  not 1 m closer to the goal for progress_time_s (the sim's "loop")
     flipped    |roll| or |pitch| above 60 deg
     timeout    max_sim_time_s of sim time
@@ -57,6 +61,7 @@ class RunMonitor(Node):
         self.progress_time = declare(self, 'progress_time_s', 40.0)
         self.max_sim = declare(self, 'max_sim_time_s', 300.0)
         self.limit_time = declare(self, 'limit_time_s', 2.0)
+        self.limit_streak = declare(self, 'limit_streak_s', 3.0)
         self.meta = json.loads(declare(self, 'meta_json', '{}') or '{}')
         # The planner's configuration, also for launches without a meta (the bicycle loop).
         for k, v in (('prmm_heading', 'ccw_from_x'), ('rho_point', 'leading'), ('crop_margin_m', 10.0),
@@ -77,6 +82,8 @@ class RunMonitor(Node):
         self.stops: list[dict] = []
         self.last_cmd = TwistStamped()
         self.slow_since = None
+        self.cap_since = None                   # first tick of the current run of ticks at the limit
+        self.limit_rule = None
         self.best_goal_d = (math.inf, 0.0)      # closest approach to the goal and when
         self.t_goal = None
         self.outcome = None
@@ -140,6 +147,15 @@ class RunMonitor(Node):
         elif t - self.best_goal_d[1] > self.progress_time:
             self.log_stop(s, 'no_progress')
             return self.finish('no_progress')
+        at_limit = ps.status in ('expansion_cap', 'time_cap')
+        if not at_limit:
+            self.cap_since = None
+        elif self.cap_since is None:
+            self.cap_since = t
+        elif t - self.cap_since >= self.limit_streak - 1e-9:
+            self.limit_rule = 'streak'
+            self.log_stop(s, 'limit')
+            return self.finish('limit')
         moving_cmd = abs(dbg.v_cmd) > 0.3
         no_plan = ps.status not in ('goal', 'frontier', 'goal_plan')
         if abs(s['v']) < 0.05 and (moving_cmd or no_plan):
@@ -147,11 +163,13 @@ class RunMonitor(Node):
                 self.slow_since = t
             elif (ps.status in ('expansion_cap', 'time_cap') and not moving_cmd
                   and t - self.slow_since >= self.limit_time):
+                self.limit_rule = 'stopped'
                 self.log_stop(s, 'limit')
                 return self.finish('limit')
             elif t - self.slow_since >= self.stuck_time:
                 kind = ('stuck' if moving_cmd else
                         'limit' if ps.status in ('expansion_cap', 'time_cap') else 'no_path')
+                self.limit_rule = 'stopped' if kind == 'limit' else None
                 self.log_stop(s, kind)
                 return self.finish(kind)
         else:
@@ -209,7 +227,8 @@ class RunMonitor(Node):
         np.savez_compressed(tmp, ticks=rows, columns=np.array(COLUMNS), status=np.array(self.statuses), paths=paths)
         tmp.replace(self.run_dir / 'run.npz')
         summary = {'outcome': outcome, 'scenario': self.scenario, 'mu': self.mu, 'rocks': self.rocks,
-                   't_goal': self.t_goal, 'ticks': len(rows), 'stops': self.stops, **self.meta}
+                   't_goal': self.t_goal, 'ticks': len(rows), 'stops': self.stops, 'limit_rule': self.limit_rule,
+                   **self.meta}
         (self.run_dir / 'summary.tmp.json').write_text(json.dumps(summary, indent=2))
         (self.run_dir / 'summary.tmp.json').replace(self.run_dir / 'summary.json')
 

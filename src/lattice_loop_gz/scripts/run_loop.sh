@@ -26,7 +26,15 @@ export ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST ROS_DOMAIN_ID=$DOMAIN GZ_PARTITIO
 export GZ_IP="${GZ_IP:-127.0.0.1}"
 rm -rf "$D"; mkdir -p "$D"
 T0=$(date +%s)
+# timeout puts itself and the launch in a new process group, so a SIGINT or SIGTERM to this script's
+# group (Ctrl+C of a sweep, Sweep.stop) does not get to the launch. Send it on to timeout, which
+# sends it to the launch.
 timeout -k 30 "${WALL_TIMEOUT:-300}" ros2 launch lattice_loop_gz gz_loop.launch.py scenario:=$SC mu:=$MU rocks:=$ROCKS run_dir:=$D "$@" \
-    > "$D/launch.log" 2>&1
+    > "$D/launch.log" 2>&1 &
+TPID=$!
+trap 'kill -INT $TPID 2>/dev/null' INT
+trap 'kill -TERM $TPID 2>/dev/null' TERM
+while kill -0 $TPID 2>/dev/null; do wait $TPID; done
+trap - INT TERM
 echo "wall time $(( $(date +%s) - T0 )) s" >> "$D/launch.log"
 cd "$ROOT/src/lattice_loop" && python3 -m lattice_loop.analyze "$D" ${NO_PLOT:+--no-plot} | tail -1

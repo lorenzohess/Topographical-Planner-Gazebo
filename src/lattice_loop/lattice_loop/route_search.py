@@ -229,6 +229,8 @@ def main(argv=None):
     cfg_a, cfg_b = load_config(scen, a.mu, A), load_config(scen, a.mu, B)
     prmm = load_prmm(cfg_a)
     cell = prmm.meta.cell_m
+    if abs(cell - 0.1) > 1e-9:                                  # FINE and BLOCK are in 0.1 m cells
+        raise SystemExit(f'PRMM cell size {cell} m: route_search needs 0.1 m cells')
     r0, r1, c0, c1 = area(pkg, cell, prmm.shape, whole=a.whole_map)
     rho_f = pool_min(np.asarray(prmm.worst[r0:r1, c0:c1]), FINE).astype(np.float64)
     ms_f = np.full(rho_f.shape, np.inf)

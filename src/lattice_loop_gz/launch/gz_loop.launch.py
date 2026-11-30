@@ -34,7 +34,7 @@ from launch_ros.actions import Node
 
 from lattice_loop.launch_args import ARGS
 from lattice_loop.maps import ROOT, load_config, psi_to_yaw
-from lattice_loop_gz.worlds import world_name
+from lattice_loop_gz.worlds import check_friction, mu_tag, world_name
 
 BAG_TOPICS = ['/vehicle/state', '/ground_truth/odom', '/planner/path', '/planner/speed_cap', '/planner/status',
               '/controller/debug', '/controller/ack', '/cmd_vel', '/clock', '/loop/done']
@@ -65,7 +65,7 @@ def setup(context):
         a['plan_time_cap_s'] = '2.0' if mode == 'realtime' else '0.0'
     mu = float(a['mu'])
     rocks = a['rocks'].lower() in ('true', '1')
-    tag = f'{mu:.1f}'.replace('.', '')
+    tag = mu_tag(mu)
     ssp_overrides = json.loads(a['ssp_overrides'] or '{}')
     sc = load_config(a['scenario'], mu, ssp_overrides)['scenario']
     dataset = sc['map']['dataset']
@@ -73,6 +73,7 @@ def setup(context):
     sdf = os.path.join(a['worlds_dir'], name, f'{name}.sdf')
     if not os.path.isfile(sdf):
         raise RuntimeError(f'{sdf} not found: run DATASET={dataset} src/lattice_loop_gz/scripts/make_worlds.sh "" {mu}')
+    check_friction(os.path.dirname(sdf), mu)
     yaw_deg = math.degrees(float(psi_to_yaw(sc['start']['psi_deg'])))
     run_dir = os.path.abspath(a['run_dir'])
     os.makedirs(run_dir, exist_ok=True)

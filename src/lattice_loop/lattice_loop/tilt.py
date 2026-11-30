@@ -237,9 +237,91 @@ class Params:
         return np.clip((self.m_safe - m) / span, 0.0, 1.0)
 
 
+# ---- the heuristic ---------------------------------------------------------------------------
+H_SPEED_FACTOR = 1.5         # the heuristic is a lower bound for check speeds up to this x v_target
+
+
+@dataclass(frozen=True)
+class EndPoses:
+    """The facing yaws that the last pose of an edge can have at a node (the lattice headings, and
+    the reverse ones if the planner can reverse), the cell of the CG from the node for each (one
+    or two cells per yaw if a2 cos or a2 sin is near a half cell), and the largest |a_y| there."""
+    c: np.ndarray
+    s: np.ndarray
+    di: np.ndarray
+    dj: np.ndarray
+    a_max: float
+
+    @staticmethod
+    def from_motion(motion: MotionTable, veh: Vehicle, v_max: float, reverse: bool) -> "EndPoses":
+        yaws = np.asarray(motion.angles, float)
+        if reverse:
+            yaws = np.r_[yaws, yaws + math.pi]
+        c, s = np.cos(yaws), np.sin(yaws)
+        out = set()
+        for k in range(len(yaws)):
+            fx, fy = veh.a2 / motion.res * c[k], veh.a2 / motion.res * s[k]
+            for ex in (-1e-6, 1e-6):           # table() rounds x + a2 c; x of a node is an integer
+                for ey in (-1e-6, 1e-6):
+                    out.add((k, int(np.rint(fx + ex)), int(np.rint(fy + ey))))
+        k, di, dj = (np.array(v) for v in zip(*sorted(out)))
+        kap = max((float(np.abs(b.extra["tilt"].kd).max()) for b in motion.all_batches()
+                   if "tilt" in b.extra and len(b.extra["tilt"].kd)), default=0.0)
+        return EndPoses(c[k], s[k], di, dj, v_max * v_max * kap)
+
+
+def heuristic_blocked(cf, r0: int, r1: int) -> np.ndarray:
+    """Rows r0:r1 of the cells that the heuristic blocks for the tilt check: a node there fails the
+    tilt check at the last pose of each edge into it. That is, at each facing yaw of cf.tilt_ends,
+    the margin at the CG cell is below m_lethal for each lateral acceleration in
+    [-a_max, a_max] (the best one makes f_y as small as it can). A CG cell off the map, or with a
+    NaN slope or mu, fails. Without cf.tilt_ends no cell is blocked."""
+    ep = getattr(cf, "tilt_ends", None)
+    r1 = min(r1, cf.rows)
+    if ep is None or cf.tilt is None or r1 <= r0:
+        return np.zeros((max(r1 - r0, 0), cf.cols), bool)
+    P = cf.tilt
+    veh, ml = P.veh, P.m_lethal
+    R, C = int(np.abs(ep.dj).max()), int(np.abs(ep.di).max())
+    a, b = max(0, r0 - R), min(cf.rows, r1 + R)
+    H, W = (r1 - r0) + 2 * R, cf.cols + 2 * C
+    pad = lambda x: _padded(np.asarray(x[a:b], np.float64), a - (r0 - R), H, W, C)
+    p, q, mu = pad(cf.zx), pad(cf.zy), pad(cf.mu)
+    # cells that pass at each yaw and a_y = 0 (m at rest >= k / tan(slope), see margins()); the
+    # best a_y only makes |f_y| smaller. Only the other cells can be a CG cell that fails.
+    k = np.minimum(mu, min(veh.track / (2.0 * veh.h), veh.a2 / veh.h, veh.a1 / veh.h))
+    cand = ~(ml * np.hypot(p, q) <= k)
+    n = r1 - r0
+    blocked = np.ones((n, cf.cols), bool)
+    for di, dj in zip(ep.di, ep.dj):
+        blocked &= cand[R + dj:R + dj + n, C + di:C + di + cf.cols]
+    rr, cc = np.nonzero(blocked)
+    if len(rr):
+        g = veh.g
+        for c, s, di, dj in zip(ep.c, ep.s, ep.di, ep.dj):
+            if not len(rr):
+                break
+            y, x = rr + R + dj, cc + C + di
+            pp, qq, mm = p[y, x], q[y, x], mu[y, x]
+            N = np.sqrt(1.0 + pp * pp + qq * qq)
+            sf = pp * c + qq * s
+            fy0 = g * (qq * c - pp * s) / (N * np.sqrt(1.0 + sf * sf))
+            m = margin(pp, qq, mm, c, s, np.clip(-fy0, -ep.a_max, ep.a_max), veh)
+            bad = ~(m >= ml)
+            blocked[rr[~bad], cc[~bad]] = False
+            rr, cc = rr[bad], cc[bad]
+    return blocked
+
+
+def _padded(x: np.ndarray, top: int, H: int, W: int, C: int) -> np.ndarray:
+    out = np.full((H, W), np.nan)
+    out[top:top + x.shape[0], C:C + x.shape[1]] = x
+    return out
+
+
 def static_blocked(zx, zy, mu, m_lethal: float):
     """Cells where the vehicle slides at rest whatever its heading: mu / tan(slope) < m_lethal."""
-    return np.asarray(mu) < m_lethal * np.hypot(zx, zy)
+    return ~(np.asarray(mu) >= m_lethal * np.hypot(zx, zy))     # NaN is blocked
 
 
 # ---- tables of the primitives ---------------------------------------------------------------
@@ -326,9 +408,9 @@ def check(cf, i: int, j: int, t: Table, valid: np.ndarray, cost: np.ndarray):
     m = margin(cf.zx[rc, cc], cf.zy[rc, cc], cf.mu[rc, cc], t.c, t.s, cf.v2 * t.kd, P.veh)
     if cf.tilt_exempt is not None:
         m = np.where(cf.tilt_exempt[rc, cc], np.inf, m)
-    bad = ~inb | (m < P.m_lethal)
+    bad = ~inb | ~(m >= P.m_lethal)                 # NaN is lethal
     valid = valid & ~np.logical_or.reduceat(bad, t.starts)
-    add = np.add.reduceat(t.ds * np.where(inb, P.risk(m), 0.0), t.starts)
+    add = np.add.reduceat(t.ds * np.where(inb & ~np.isnan(m), P.risk(m), 0.0), t.starts)
     return valid, cost + P.w * add
 
 

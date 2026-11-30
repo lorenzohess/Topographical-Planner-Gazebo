@@ -30,7 +30,20 @@ from matplotlib.colors import LogNorm  # noqa: E402
 from . import sweep_report  # noqa: E402
 
 OUTCOME_COLOURS = {'goal': '#2a9d8f', 'stuck': '#e76f51', 'no_path': '#f4a261', 'limit': '#9b5de5',
-                   'no_progress': '#e9c46a', 'flipped': '#264653', 'timeout': '#8d99ae', 'interrupted': '#adb5bd'}
+                   'no_progress': '#e9c46a', 'flipped': '#264653', 'timeout': '#8d99ae', 'interrupted': '#adb5bd',
+                   'running': '#6c757d'}
+OTHER_COLOUR = '#343a40'
+
+
+def outcome_list(rows) -> list:
+    """The outcomes of the rows: those of OUTCOME_COLOURS in its order, then any other (so that the
+    stacked bars count every run)."""
+    have = {r.get('outcome') for r in rows}
+    return [o for o in OUTCOME_COLOURS if o in have] + sorted(have - set(OUTCOME_COLOURS), key=str)
+
+
+def colour(outcome) -> str:
+    return OUTCOME_COLOURS.get(outcome, OTHER_COLOUR)
 
 
 Y_LABELS = {'risk_exposure_m': 'risk exposure ∫φ ds [m]', 'tilt_exposure_m': 'tilt exposure ∫r(m) ds [m]'}
@@ -76,7 +89,7 @@ def rate_plots(rows, keys, out_rate: Path, out_outcomes: Path):
     nr = -(-n // cols)
     fig, axes = plt.subplots(nr, cols, figsize=(4.2 * cols, 3.3 * nr), squeeze=False)
     fig2, axes2 = plt.subplots(nr, cols, figsize=(4.2 * cols, 3.3 * nr), squeeze=False)
-    outcomes = [o for o in OUTCOME_COLOURS if any(r.get('outcome') == o for r in rows)]
+    outcomes = outcome_list(rows)
     for i, k in enumerate(keys):
         ax, ax2 = axes[i // cols][i % cols], axes2[i // cols][i % cols]
         vals = sorted({r[k] for r in rows if k in r}, key=lambda v: (str(type(v)), v))
@@ -95,7 +108,7 @@ def rate_plots(rows, keys, out_rate: Path, out_outcomes: Path):
         ax.set_ylabel('goal rate [%]')
         for o in outcomes:
             cnt = np.array([sum(r.get('outcome') == o for r in rows if r.get(k) == v) for v in vals], float)
-            ax2.bar(range(len(vals)), cnt, bottom=bottoms, color=OUTCOME_COLOURS[o], label=o)
+            ax2.bar(range(len(vals)), cnt, bottom=bottoms, color=colour(o), label=o)
             bottoms += cnt
         ax2.set_xticks(range(len(vals)), [str(v) for v in vals], fontsize=8)
         ax2.set_title(short(k), fontsize=10)
@@ -114,19 +127,27 @@ def rate_plots(rows, keys, out_rate: Path, out_outcomes: Path):
     plt.close(fig2)
 
 
+def param(r: dict, k: str, default=None):
+    """A parameter of a run, from the grid or from [fixed] of the spec (all of them are in _params)."""
+    return r.get('_params', {}).get(k, r.get(k, default))
+
+
+def checks_on(r: dict) -> bool:
+    return bool(param(r, 'costfield.geometric_check', True)) and bool(param(r, 'costfield.dynamic_check', True))
+
+
 def plan_time_plot(rows, keys, out: Path):
-    wk = 'window_m' if 'window_m' in keys else None
-    groups = sorted({r.get(wk) for r in rows}) if wk else [None]
-    checks = [('both on', lambda r: r.get('costfield.geometric_check', True) and r.get('costfield.dynamic_check', True)),
-              ('a check off', lambda r: not (r.get('costfield.geometric_check', True) and r.get('costfield.dynamic_check', True)))]
+    wk = 'window_m'
+    groups = sorted({param(r, wk) for r in rows}, key=str)
+    checks = [('both on', checks_on), ('a check off', lambda r: not checks_on(r))]
     fig, ax = plt.subplots(figsize=(7, 4.2))
     data, labels = [], []
     for w in groups:
         for name, f in checks:
-            v = [r['plan_time_p95_s'] * 1000 for r in rows if r.get(wk) == w and f(r) and r.get('plan_time_p95_s') is not None]
+            v = [r['plan_time_p95_s'] * 1000 for r in rows if param(r, wk) == w and f(r) and r.get('plan_time_p95_s') is not None]
             if v:
                 data.append(v)
-                labels.append(f'w {w} m\n{name}')
+                labels.append(f'w {w if w is not None else "default"} m\n{name}')
     if data:
         ax.boxplot(data, showfliers=True)
         ax.set_xticks(range(1, len(labels) + 1), labels, fontsize=8)
@@ -196,14 +217,14 @@ def candidates_plot(rows, keys, out: Path):
         by.setdefault(tuple(r.get(k) for k in keys), []).append(r)
     items = sorted(by.items(), key=lambda kv: (-sum(r.get('outcome') == 'goal' for r in kv[1]),
                                                 max((r.get('plan_time_p95_s') or 0) for r in kv[1])))
-    outcomes = [o for o in OUTCOME_COLOURS if any(r.get('outcome') == o for r in rows)]
+    outcomes = outcome_list(rows)
     fig, (ax, ax2) = plt.subplots(1, 2, figsize=(15, 0.42 * len(items) + 1.6), sharey=True,
                                   gridspec_kw={'width_ratios': [1.6, 1]})
     y = np.arange(len(items))[::-1]
     left = np.zeros(len(items))
     for o in outcomes:
         cnt = np.array([sum(r.get('outcome') == o for r in rs) for _, rs in items], float)
-        ax.barh(y, cnt, left=left, color=OUTCOME_COLOURS[o], label=o)
+        ax.barh(y, cnt, left=left, color=colour(o), label=o)
         left += cnt
     ax.set_yticks(y, [cand_label(rs[0], keys) for _, rs in items], fontsize=8)
     ax.set_xlabel('runs (one per route)')
@@ -224,12 +245,12 @@ def candidates_plot(rows, keys, out: Path):
 
 def routes_plot(rows, out: Path):
     routes = sorted({r['route'] for r in rows}, key=lambda s: (len(s), s))
-    outcomes = [o for o in OUTCOME_COLOURS if any(r.get('outcome') == o for r in rows)]
+    outcomes = outcome_list(rows)
     fig, ax = plt.subplots(figsize=(11, 3.8))
     bottom = np.zeros(len(routes))
     for o in outcomes:
         cnt = np.array([sum(r['route'] == rt and r.get('outcome') == o for r in rows) for rt in routes], float)
-        ax.bar(range(len(routes)), cnt, bottom=bottom, color=OUTCOME_COLOURS[o], label=o)
+        ax.bar(range(len(routes)), cnt, bottom=bottom, color=colour(o), label=o)
         bottom += cnt
     ax.set_xticks(range(len(routes)), routes, rotation=45, fontsize=8)
     ax.set_ylabel('runs (one per candidate)')
