@@ -1,0 +1,24 @@
+# Extra data for the project report (2026-11-29). Tilt on routes that a route search did not select:
+# the routes of final_l7_fixed are from a search for routes where lambda_t changes the result. This
+# sweep gives a full grid of lambda_t on the random routes rand1 to rand20 of Level7.
+# 20 routes x 3 x 3 = 180 runs.
+name = "final_l7_tilt_rand"
+mode = "fixed"
+routes = ["level7_full_rand1", "level7_full_rand2", "level7_full_rand3", "level7_full_rand4", "level7_full_rand5", "level7_full_rand6", "level7_full_rand7", "level7_full_rand8", "level7_full_rand9", "level7_full_rand10", "level7_full_rand11", "level7_full_rand12", "level7_full_rand13", "level7_full_rand14", "level7_full_rand15", "level7_full_rand16", "level7_full_rand17", "level7_full_rand18", "level7_full_rand19", "level7_full_rand20"]
+workers = 3
+seed = 1
+frontier = ["driven_m", "risk_exposure_m", "tilt_exposure_m", "plan_time_p95_s"]
+
+[fixed]
+rocks = true
+"tilt.enabled" = true
+"costfield.geometric_check" = true
+"costfield.dynamic_check" = true
+"planner.max_expansions" = 5000
+"costfield.risk_lambda" = 1.0
+"vehicle.speed_kmh" = 10
+window_m = 30
+
+[grid]
+mu = [0.3, 0.5, 0.7]
+"tilt.risk_lambda" = [0.0, 0.5, 1.0]

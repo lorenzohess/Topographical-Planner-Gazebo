@@ -1,0 +1,371 @@
+{
+ "sweep": "final_e1_fixed",
+ "keys": [
+  "mu",
+  "costfield.risk_lambda",
+  "tilt.risk_lambda",
+  "vehicle.speed_kmh",
+  "window_m"
+ ],
+ "candidates": [
+  {
+   "params": {
+    "mu": 0.5,
+    "costfield.risk_lambda": 0.0,
+    "tilt.risk_lambda": 1.0,
+    "vehicle.speed_kmh": 10,
+    "window_m": 20
+   },
+   "found_on": [
+    "rsbothh_mu0p5_10",
+    "rsbothh_mu0p5_14",
+    "rsbothh_mu0p5_16",
+    "rsbothh_mu0p5_24"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "costfield.risk_lambda": 0.0,
+    "tilt.risk_lambda": 1.0,
+    "vehicle.speed_kmh": 10,
+    "window_m": 30
+   },
+   "found_on": [
+    "rsbothh_mu0p5_10"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "costfield.risk_lambda": 0.5,
+    "tilt.risk_lambda": 1.0,
+    "vehicle.speed_kmh": 10,
+    "window_m": 20
+   },
+   "found_on": [
+    "rsbothh_mu0p5_10",
+    "rsbothh_mu0p5_18"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "costfield.risk_lambda": 0.5,
+    "tilt.risk_lambda": 1.0,
+    "vehicle.speed_kmh": 10,
+    "window_m": 30
+   },
+   "found_on": [
+    "rsbothh_mu0p5_10",
+    "rsbothh_mu0p5_14",
+    "rsbothh_mu0p5_18"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "costfield.risk_lambda": 1.0,
+    "tilt.risk_lambda": 0.0,
+    "vehicle.speed_kmh": 10,
+    "window_m": 30
+   },
+   "found_on": [
+    "rsbothh_mu0p5_10"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "costfield.risk_lambda": 1.0,
+    "tilt.risk_lambda": 0.5,
+    "vehicle.speed_kmh": 10,
+    "window_m": 20
+   },
+   "found_on": [
+    "rsbothh_mu0p5_10",
+    "rsbothh_mu0p5_16",
+    "rsbothh_mu0p5_18"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "costfield.risk_lambda": 1.0,
+    "tilt.risk_lambda": 0.5,
+    "vehicle.speed_kmh": 10,
+    "window_m": 30
+   },
+   "found_on": [
+    "rsbothh_mu0p5_10",
+    "rsbothh_mu0p5_14",
+    "rsbothh_mu0p5_16",
+    "rsbothh_mu0p5_18",
+    "rsbothh_mu0p5_24"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "costfield.risk_lambda": 1.0,
+    "tilt.risk_lambda": 1.0,
+    "vehicle.speed_kmh": 20,
+    "window_m": 30
+   },
+   "found_on": [
+    "rsbothh_mu0p5_10"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "costfield.risk_lambda": 0.0,
+    "tilt.risk_lambda": 1.0,
+    "vehicle.speed_kmh": 10,
+    "window_m": 30
+   },
+   "found_on": [
+    "rsbothh_mu0p5_10"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "costfield.risk_lambda": 0.5,
+    "tilt.risk_lambda": 0.0,
+    "vehicle.speed_kmh": 10,
+    "window_m": 20
+   },
+   "found_on": [
+    "rsbothh_mu0p5_10"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "costfield.risk_lambda": 1.0,
+    "tilt.risk_lambda": 1.0,
+    "vehicle.speed_kmh": 10,
+    "window_m": 30
+   },
+   "found_on": [
+    "rsbothh_mu0p5_10",
+    "rsbothh_mu0p5_14"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "costfield.risk_lambda": 0.5,
+    "tilt.risk_lambda": 0.5,
+    "vehicle.speed_kmh": 10,
+    "window_m": 20
+   },
+   "found_on": [
+    "rsbothh_mu0p5_14",
+    "rsbothh_mu0p5_16",
+    "rsbothh_mu0p5_24"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "costfield.risk_lambda": 1.0,
+    "tilt.risk_lambda": 1.0,
+    "vehicle.speed_kmh": 10,
+    "window_m": 20
+   },
+   "found_on": [
+    "rsbothh_mu0p5_14",
+    "rsbothh_mu0p5_18",
+    "rsbothh_mu0p5_24"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "costfield.risk_lambda": 1.0,
+    "tilt.risk_lambda": 1.0,
+    "vehicle.speed_kmh": 10,
+    "window_m": 30
+   },
+   "found_on": [
+    "rsbothh_mu0p5_14",
+    "rsbothh_mu0p5_18",
+    "rsbothh_mu0p5_24"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "costfield.risk_lambda": 0.0,
+    "tilt.risk_lambda": 1.0,
+    "vehicle.speed_kmh": 10,
+    "window_m": 20
+   },
+   "found_on": [
+    "rsbothh_mu0p5_14"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "costfield.risk_lambda": 1.0,
+    "tilt.risk_lambda": 1.0,
+    "vehicle.speed_kmh": 10,
+    "window_m": 20
+   },
+   "found_on": [
+    "rsbothh_mu0p5_14",
+    "rsbothh_mu0p5_24"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "costfield.risk_lambda": 0.0,
+    "tilt.risk_lambda": 0.5,
+    "vehicle.speed_kmh": 10,
+    "window_m": 20
+   },
+   "found_on": [
+    "rsbothh_mu0p5_16",
+    "rsbothh_mu0p5_24"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "costfield.risk_lambda": 0.5,
+    "tilt.risk_lambda": 0.5,
+    "vehicle.speed_kmh": 10,
+    "window_m": 30
+   },
+   "found_on": [
+    "rsbothh_mu0p5_16",
+    "rsbothh_mu0p5_18"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "costfield.risk_lambda": 1.0,
+    "tilt.risk_lambda": 0.0,
+    "vehicle.speed_kmh": 10,
+    "window_m": 20
+   },
+   "found_on": [
+    "rsbothh_mu0p5_16"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "costfield.risk_lambda": 1.0,
+    "tilt.risk_lambda": 0.0,
+    "vehicle.speed_kmh": 10,
+    "window_m": 30
+   },
+   "found_on": [
+    "rsbothh_mu0p5_16",
+    "rsbothh_mu0p5_24"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "costfield.risk_lambda": 0.0,
+    "tilt.risk_lambda": 0.5,
+    "vehicle.speed_kmh": 10,
+    "window_m": 30
+   },
+   "found_on": [
+    "rsbothh_mu0p5_18"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "costfield.risk_lambda": 0.0,
+    "tilt.risk_lambda": 0.0,
+    "vehicle.speed_kmh": 10,
+    "window_m": 30
+   },
+   "found_on": [
+    "rsbothh_mu0p5_18"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "costfield.risk_lambda": 0.0,
+    "tilt.risk_lambda": 1.0,
+    "vehicle.speed_kmh": 20,
+    "window_m": 20
+   },
+   "found_on": [
+    "rsbothh_mu0p5_18"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "costfield.risk_lambda": 0.5,
+    "tilt.risk_lambda": 0.5,
+    "vehicle.speed_kmh": 10,
+    "window_m": 30
+   },
+   "found_on": [
+    "rsbothh_mu0p5_18"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "costfield.risk_lambda": 0.0,
+    "tilt.risk_lambda": 0.0,
+    "vehicle.speed_kmh": 10,
+    "window_m": 20
+   },
+   "found_on": [
+    "rsbothh_mu0p5_24"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "costfield.risk_lambda": 1.0,
+    "tilt.risk_lambda": 0.0,
+    "vehicle.speed_kmh": 10,
+    "window_m": 20
+   },
+   "found_on": [
+    "rsbothh_mu0p5_24"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "costfield.risk_lambda": 0.5,
+    "tilt.risk_lambda": 0.0,
+    "vehicle.speed_kmh": 10,
+    "window_m": 30
+   },
+   "found_on": [
+    "rsbothh_mu0p5_24"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "costfield.risk_lambda": 0.5,
+    "tilt.risk_lambda": 1.0,
+    "vehicle.speed_kmh": 10,
+    "window_m": 20
+   },
+   "found_on": [
+    "rsbothh_mu0p5_24"
+   ]
+  }
+ ]
+}

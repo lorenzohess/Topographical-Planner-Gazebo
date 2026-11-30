@@ -1,0 +1,107 @@
+{
+ "sweep": "final_l7_realtime",
+ "keys": [
+  "mu",
+  "vehicle.speed_kmh",
+  "window_m"
+ ],
+ "candidates": [
+  {
+   "params": {
+    "mu": 0.5,
+    "vehicle.speed_kmh": 10,
+    "window_m": 20
+   },
+   "found_on": [
+    "hard3",
+    "rstilts_mu0p3_5",
+    "rstilts_mu0p3_7",
+    "rstilts_mu0p5_9"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "vehicle.speed_kmh": 10,
+    "window_m": 20
+   },
+   "found_on": [
+    "hard3",
+    "rstilts_mu0p3_7",
+    "rstilts_mu0p5_9"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "vehicle.speed_kmh": 10,
+    "window_m": 30
+   },
+   "found_on": [
+    "hard3",
+    "rstilts_mu0p3_5",
+    "rstilts_mu0p3_7",
+    "rstilts_mu0p5_12",
+    "rstilts_mu0p5_9"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "vehicle.speed_kmh": 10,
+    "window_m": 30
+   },
+   "found_on": [
+    "rstilts_mu0p3_5",
+    "rstilts_mu0p5_12",
+    "rstilts_mu0p5_9"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "vehicle.speed_kmh": 20,
+    "window_m": 20
+   },
+   "found_on": [
+    "rstilts_mu0p3_5",
+    "rstilts_mu0p3_7",
+    "rstilts_mu0p5_9"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "vehicle.speed_kmh": 20,
+    "window_m": 20
+   },
+   "found_on": [
+    "rstilts_mu0p3_5",
+    "rstilts_mu0p3_7",
+    "rstilts_mu0p5_12",
+    "rstilts_mu0p5_9"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "vehicle.speed_kmh": 20,
+    "window_m": 30
+   },
+   "found_on": [
+    "rstilts_mu0p5_12",
+    "rstilts_mu0p5_9"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "vehicle.speed_kmh": 20,
+    "window_m": 30
+   },
+   "found_on": [
+    "rstilts_mu0p5_9"
+   ]
+  }
+ ]
+}

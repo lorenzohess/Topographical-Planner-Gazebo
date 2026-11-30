@@ -1,0 +1,20 @@
+# Final data for the project report (2026-11-28). Random mode: the 28 frontier candidates of
+# final_e1_fixed on the random routes rand1 to rand16 of env1km (maps/env1km/routes.json), each at
+# the friction it was found at. 28 x 16 = 448 runs (about 1000 env1km runs with final_e1_fixed).
+name = "final_e1_random"
+mode = "random"
+candidates_from = "final_e1_fixed"
+routes = ["env1km_full_rand1", "env1km_full_rand2", "env1km_full_rand3", "env1km_full_rand4",
+          "env1km_full_rand5", "env1km_full_rand6", "env1km_full_rand7", "env1km_full_rand8",
+          "env1km_full_rand9", "env1km_full_rand10", "env1km_full_rand11", "env1km_full_rand12",
+          "env1km_full_rand13", "env1km_full_rand14", "env1km_full_rand15", "env1km_full_rand16"]
+workers = 3
+seed = 1
+frontier = ["driven_m", "risk_exposure_m", "tilt_exposure_m", "plan_time_p95_s"]
+
+[fixed]
+rocks = true
+"planner.max_expansions" = 5000
+"tilt.enabled" = true
+"costfield.geometric_check" = true
+"costfield.dynamic_check" = true
