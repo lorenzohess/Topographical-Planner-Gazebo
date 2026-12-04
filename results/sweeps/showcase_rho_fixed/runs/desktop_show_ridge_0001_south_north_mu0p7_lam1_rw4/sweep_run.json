@@ -1,0 +1,29 @@
+{
+ "name": "desktop_show_ridge_0001_south_north_mu0p7_lam1_rw4",
+ "scenario": "show_ridge_0001_south_north",
+ "route": "show_ridge_0001_south_north",
+ "params": {
+  "rocks": true,
+  "planner.max_expansions": 5000,
+  "tilt.enabled": true,
+  "tilt.risk_lambda": 0.5,
+  "tilt.risk_weight": 4.0,
+  "costfield.geometric_check": true,
+  "costfield.dynamic_check": true,
+  "vehicle.speed_kmh": 10,
+  "window_m": 30,
+  "mu": 0.7,
+  "costfield.risk_lambda": 1.0,
+  "costfield.risk_weight": 4.0,
+  "max_sim_time_s": 190
+ },
+ "keys": [
+  "mu",
+  "costfield.risk_lambda",
+  "costfield.risk_weight"
+ ],
+ "wall_s": 92.4,
+ "attempt": 1,
+ "wall_limit_s": 750,
+ "code": "6e23e17c4d"
+}

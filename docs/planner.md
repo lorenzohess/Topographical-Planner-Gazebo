@@ -70,7 +70,7 @@ The crop margin covers the parts of a search that are outside its window, measur
 
 ## Search
 
-The planner uses the lattice search of `ssp` without a change. The theory is on the state-lattice slides 12 to 26. `ssp` builds the lattice one time, at the start of the run, at v_target. The heuristic is the cost-to-go from the goal over the full map. The planner calculates it one time for each goal.
+The planner uses the lattice search of `ssp` without a change. All node and cell indices use the resolution of the lattice (`lattice.grid_resolution`, 0.1 m). If the cell size of the PRMM (`cell_m` of its metadata) is different, the planner stops with an error (since 2026-11-27). The theory is on the state-lattice slides 12 to 26. `ssp` builds the lattice one time, at the start of the run, at v_target. The heuristic is the cost-to-go from the goal over the full map. The planner calculates it one time for each goal.
 
 The loop calculates the heuristic on blocks of `heuristic_cell_m` (default 1.0 m, 10 × 10 cells) (`coarse_cost_to_go` in `heuristic.py`):
 
@@ -153,7 +153,7 @@ The stopping distance is v² / (2 a) + a margin, with the measured speed v.
 
 ## Footprint check
 
-The footprint check is an addition of the loop. `ssp` examines only one line of cells along the path of the rear axle. With `footprint:=underbody`, the planner also examines each cell under the body of the vehicle. A cell with its center in the rectangle is under the footprint. The planner examines the cells at each pose along an edge, at the heading that the vehicle faces. In reverse, the vehicle faces against the direction of the primitive. If one of these cells is lethal, the edge is not valid.
+The footprint check is an addition of the loop. `ssp` examines only one line of cells along the path of the rear axle. With `footprint:=underbody`, the planner also examines each cell under the body of the vehicle. A cell with its center in the rectangle is under the footprint. The planner examines the cells at each pose along an edge, at the heading that the vehicle faces. In reverse, the vehicle faces against the direction of the primitive. If one of these cells is lethal, the edge is not valid. A cell with a NaN ρ is lethal (since 2026-11-27).
 
 The edge must also pass the check of `ssp` on the line of cells of the rear axle. With `footprint:=full`, the rectangle covers the body and the four tires. With `footprint:=point`, there is no footprint, and `ssp` reads ρ on one line of cells at `rho_point`.
 
@@ -198,7 +198,9 @@ m is the smallest of the four. m = 1 is at a limit. f_x, f_y and f_n are the for
 - An edge is not valid if m < m_lethal at a pose. m_lethal = m_safe − λ_t (m_safe − m_min), the same rule as the lethal threshold of ρ. With the defaults (m_min 1.0, m_safe 1.5, λ_t = `tilt.risk_lambda` 0.5), m_lethal = 1.25.
 - Between m_lethal and m_safe, each metre costs w r(m), with r(m) = clamp((m_safe − m) / (m_safe − m_min), 0, 1) and w = `costfield.risk_weight` (4.0). The cost of a metre is then 1 + w φ(ρ) + w r(m).
 - With m_safe = 1.5, the tilt check also limits the turns on flat ground: a_y ≤ min(μ g, a_y^T) / m_lethal. For this reason, with `tilt.enabled`, `load_config` divides `lattice.design_mu` by m_safe. The lattice then has turns with m ≥ m_safe on flat ground at v_target, for example a radius of 6.74 m at 20 km/h and μ 0.7. On 2026-11-19 the division by m_lethal gave a radius of 5.62 m, smaller than the radius of model 1b (5.72 m). Thus the tightest turns had m = 1.27 on flat ground, just above m_lethal = 1.25, and failed on small slopes. On Level7 `hard3`, the vehicle then drove a loop and a detour of 301 m in place of 166 m ([status.md](status.md), "Tilt check").
-- The heuristic h_2D also blocks the cells where the vehicle slides at rest at each heading: μ / tan σ < m_lethal. At rest, m_slide does not change with the heading.
+- The heuristic h_2D also blocks cells for the tilt check (since 2026-11-27, `heuristic_blocked` in `tilt.py`). A cell is blocked only if each edge that ends with the rear axle in the cell fails the tilt check at its last pose. Thus the planner examines, for each facing yaw of a node (the 16 lattice headings, and the reverse yaws with `planner.allow_reverse`), the margin at the CG cell, a_2 ahead. The lateral acceleration is the one that makes f_y the smallest, in the range ±v_max² κ_max. κ_max is the largest curvature of the lattice, and v_max = 1.5 × v_target. If m < m_lethal at each yaw, the cell is blocked. A CG cell off the map fails. Thus the heuristic is a lower bound for check speeds up to 1.5 × v_target. In the sweeps until 2026-11-25, v_plan was at most 1.24 × v_target.
+- Before 2026-11-27, the heuristic blocked the cells where the vehicle slides at rest at each heading (μ / tan σ < m_lethal), at the rear-axle cell. This rule was not a lower bound: in a turn, and with the CG on another cell, the tilt check can pass such a cell (review/REPORT_2026-11-25.md, finding 8). On `env1km_full` at μ 0.7, the old rule blocked 9.0 M cells and the new rule blocks 0.86 M cells.
+- A cell with a NaN slope or a NaN μ fails the tilt check (since 2026-11-27). In the heuristic, a cell with a NaN ρ is blocked.
 - If m at rest at the search start is below m_lethal, the tilt check does not use the CG cells within 0.5 m (`tilt.start_exempt_m`) of the CG at the start. The planner writes a warning. `/planner/status` and `run.npz` give the number of exempt cells (`tilt_exempt_cells`).
 - The dead-end check also uses the tilt check.
 
@@ -276,7 +278,7 @@ The run monitor records each tick and decides the outcome of the run. At a stop 
 | `goal` | The planner gives `goal_reached`. After the vehicle stops, or after 5 s, the run ends. |
 | `stuck` | The command is faster than 0.3 m/s, but the vehicle is slower than 0.05 m/s for `stuck_time_s` (10 s) |
 | `no_path` | No plan, and the vehicle is slower than 0.05 m/s for `stuck_time_s` (10 s) |
-| `limit` | No plan because the search got to its expansion limit or its time limit (`expansion_cap`, `time_cap`), and the vehicle is slower than 0.05 m/s for `limit_time_s` (2 s). Also after `stuck_time_s`, if the last search got to its limit. |
+| `limit` | No plan because the search got to its expansion limit or its time limit (`expansion_cap`, `time_cap`), and the vehicle is slower than 0.05 m/s for `limit_time_s` (2 s). Also after `stuck_time_s`, if the last search got to its limit. Since 2026-11-27 also: the search of each tick got to its limit for `limit_streak_s` (3 s), also if the vehicle moves. `summary.json` gives the rule in `limit_rule` (`stopped` or `streak`). |
 | `no_progress` | The vehicle does not get 1 m nearer to the goal in `progress_time_s` (40 s) |
 | `flipped` | \|roll\| or \|pitch\| is more than 60° |
 | `timeout` | The sim time gets to `max_sim_time_s` (300 s) |

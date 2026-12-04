@@ -20,7 +20,7 @@ Replace `REPOSITORY` with the absolute path of the repository. Before the first 
    colcon build --symlink-install --base-paths src vendor/ros2_simulation/src
    ```
 
-2. Do the unit tests of the loop. The result on 2026-11-19 was `34 passed`:
+2. Do the unit tests of the loop. The result on 2026-11-21 was `35 passed`:
 
    ```bash
    cd src/lattice_loop && python3 -m pytest -q test
@@ -109,3 +109,4 @@ This table names the files and the functions for each topic of `docs/`.
 | Runs | `results/runs/` |
 | Sweeps | `results/sweeps/<name>/` |
 | Recordings | `results/recordings/<name>/`, recording worlds in `worlds_vis/` (git ignores it) |
+| Collision-only source worlds for recordings (`record.py --src-worlds`) | `worlds_col/` (git ignores it) |

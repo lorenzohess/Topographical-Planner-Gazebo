@@ -1,0 +1,92 @@
+{
+ "sweep": "final_e1_speed",
+ "keys": [
+  "mu",
+  "vehicle.speed_kmh",
+  "window_m"
+ ],
+ "candidates": [
+  {
+   "params": {
+    "mu": 0.5,
+    "vehicle.speed_kmh": 15,
+    "window_m": 20
+   },
+   "found_on": [
+    "rsbothh_mu0p5_10"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "vehicle.speed_kmh": 15,
+    "window_m": 20
+   },
+   "found_on": [
+    "rsbothh_mu0p5_10",
+    "rsbothh_mu0p5_18",
+    "rsbothh_mu0p5_24"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "vehicle.speed_kmh": 5,
+    "window_m": 30
+   },
+   "found_on": [
+    "rsbothh_mu0p5_10",
+    "rsbothh_mu0p5_14",
+    "rsbothh_mu0p5_16",
+    "rsbothh_mu0p5_18",
+    "rsbothh_mu0p5_24"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "vehicle.speed_kmh": 5,
+    "window_m": 20
+   },
+   "found_on": [
+    "rsbothh_mu0p5_14",
+    "rsbothh_mu0p5_16"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "vehicle.speed_kmh": 5,
+    "window_m": 30
+   },
+   "found_on": [
+    "rsbothh_mu0p5_14",
+    "rsbothh_mu0p5_16",
+    "rsbothh_mu0p5_18"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "vehicle.speed_kmh": 15,
+    "window_m": 30
+   },
+   "found_on": [
+    "rsbothh_mu0p5_16",
+    "rsbothh_mu0p5_18",
+    "rsbothh_mu0p5_24"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "vehicle.speed_kmh": 5,
+    "window_m": 20
+   },
+   "found_on": [
+    "rsbothh_mu0p5_16",
+    "rsbothh_mu0p5_24"
+   ]
+  }
+ ]
+}

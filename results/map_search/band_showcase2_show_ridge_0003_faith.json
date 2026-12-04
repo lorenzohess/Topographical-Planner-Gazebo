@@ -1,0 +1,30 @@
+{
+ "npz": "maps/showcase2_2026-11-21/prmm/show_ridge_0003/show_ridge_0003_prmm.npz",
+ "shape": [
+  2501,
+  2501
+ ],
+ "cell_m": 0.1,
+ "area_km2": 0.063,
+ "layers": 12,
+ "pct_lethal_lt0.9": 0.0,
+ "pct_band_0.9_1.5": 4.77,
+ "pct_1.5_3": 6.56,
+ "pct_ge3": 88.67,
+ "pct_wide_band_ge0.6m": 4.767,
+ "pct_wide_band_ge1.0m": 4.767,
+ "wide_patches": 761,
+ "wide_patches_ge25m2": 35,
+ "largest_wide_patches_m2": [
+  179.8,
+  163.4,
+  145.1,
+  126.2,
+  107.7,
+  105.9,
+  104.5,
+  102.6,
+  102.3,
+  98.0
+ ]
+}

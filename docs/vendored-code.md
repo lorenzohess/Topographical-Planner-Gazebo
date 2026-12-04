@@ -34,8 +34,7 @@ A comparison of `vendor/` between commit `91769de` (the import) and commit `cfc3
    - `config/costfield.toml`: a new key, `prmm_heading`, with the default `"cw_from_y"` (h = ψ = 90° − yaw). The value `"ccw_from_x"` reads the data at h = yaw.
    - `ssp/costfield.py`: each heading lookup uses this key.
 5. The cache of lattices (`cache/lattice/`) has no new file. The cache had all lattices that the loop uses.
-
-The test `tests/test_planner.py::test_deterministic` of `ssp` fails. It compares the field `plan_over_drive_ratio_max`, which is a ratio of wall times. The test ignores only the fields that start with `plan_time`.
+6. `tests/test_planner.py::test_deterministic` (2026-11-27): the test also ignores the field `plan_over_drive_ratio_max`. This field is a ratio of wall times (planning time / drive time), the same as the fields that start with `plan_time`. Before this change, the test failed because this field was different between the two searches. The other fields were equal.
 
 ## New lattices in the cache of ssp
 

@@ -1,0 +1,26 @@
+# Fixed-spawn sweep on env1km (the 1 km map), five hard routes from the route search of 2026-11-20
+# (lattice_loop.route_search --kind both --mu 0.5 --tag h; docs/status.md "Hard routes on env1km").
+# In the scripted runner, with lambda 0 and lambda_t 0 the vehicle got to none of these goals; with
+# lambda_t 1 (#14, #24) or lambda 1 and lambda_t 1 (#10, #16, #18) it did.
+# The tilt check and both lateral checks stay on (decided 2026-11-19). 3 x 3 x 3 x 2 x 2 = 108 runs a route.
+name = "e1_smoke"
+mode = "fixed"
+routes = ["env1km_full_rsbothh_mu0p5_24"]
+workers = 1
+seed = 1
+# frontier on length, rho risk exposure, tilt risk exposure, and planning time
+frontier = ["driven_m", "risk_exposure_m", "tilt_exposure_m", "plan_time_p95_s"]
+
+[fixed]
+rocks = true
+"planner.max_expansions" = 5000
+"tilt.enabled" = true
+"costfield.geometric_check" = true
+"costfield.dynamic_check" = true
+
+[grid]
+mu = [0.5]
+"costfield.risk_lambda" = [1.0]
+"tilt.risk_lambda" = [1.0]
+"vehicle.speed_kmh" = [20]
+window_m = [30]

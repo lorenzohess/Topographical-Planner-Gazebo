@@ -1,0 +1,22 @@
+{
+ "package": "/home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/maps/simran_ds15sep",
+ "kind": "rho",
+ "mu": 0.7,
+ "A": {
+  "costfield.risk_lambda": 0.0,
+  "tilt.enabled": true,
+  "tilt.risk_lambda": 0.5,
+  "tilt.risk_weight": 4.0,
+  "costfield.risk_weight": 0.5
+ },
+ "B": {
+  "costfield.risk_lambda": 1.0,
+  "tilt.enabled": true,
+  "tilt.risk_lambda": 0.5,
+  "tilt.risk_weight": 4.0,
+  "costfield.risk_weight": 0.5
+ },
+ "pairs": 600,
+ "candidates": 0,
+ "top": []
+}

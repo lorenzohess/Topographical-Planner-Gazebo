@@ -189,7 +189,7 @@ Do these steps in the container, or on Ubuntu 24.04, in the repository.
    ls /opt/ros/jazzy/opt/gz_tools_vendor/bin/gz
    ```
 
-4. Do the unit tests. On 2026-11-19 the output was `34 passed`:
+4. Do the unit tests. On 2026-11-21 the output was `35 passed`:
 
    ```bash
    cd src/lattice_loop && python3 -m pytest -q test && cd ../..

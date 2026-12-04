@@ -1,0 +1,66 @@
+{
+ "frame": "map frame: cell (i, j) at (0.1 j, 0.1 i) m, yaw in rad counterclockwise from +x",
+ "origin_ros": [
+  0.0,
+  0.0
+ ],
+ "datasets": [
+  "show_iso_0001",
+  "show_ridge_0001"
+ ],
+ "note": "the same routes for both maps: start and goal 10 m outside the rough zone (centre 125, 125; radius 50 m), on opposite sides",
+ "routes": [
+  {
+   "id": "west_east",
+   "start": [
+    65.0,
+    125.0,
+    0.0
+   ],
+   "goal": [
+    185.0,
+    125.0
+   ],
+   "straight_m": 120.0
+  },
+  {
+   "id": "south_north",
+   "start": [
+    125.0,
+    65.0,
+    1.570796
+   ],
+   "goal": [
+    125.0,
+    185.0
+   ],
+   "straight_m": 120.0
+  },
+  {
+   "id": "southwest_northeast",
+   "start": [
+    82.57,
+    82.57,
+    0.785398
+   ],
+   "goal": [
+    167.43,
+    167.43
+   ],
+   "straight_m": 120.0
+  },
+  {
+   "id": "northwest_southeast",
+   "start": [
+    82.57,
+    167.43,
+    -0.785398
+   ],
+   "goal": [
+    167.43,
+    82.57
+   ],
+   "straight_m": 120.0
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "name": "desktop_rsbothh_mu0p5_18_mu0p3_lam1_tlam0p5_v10_w20",
+ "scenario": "env1km_full_rsbothh_mu0p5_18",
+ "route": "rsbothh_mu0p5_18",
+ "params": {
+  "rocks": true,
+  "planner.max_expansions": 5000,
+  "tilt.enabled": true,
+  "costfield.geometric_check": true,
+  "costfield.dynamic_check": true,
+  "mu": 0.3,
+  "costfield.risk_lambda": 1.0,
+  "tilt.risk_lambda": 0.5,
+  "vehicle.speed_kmh": 10,
+  "window_m": 20,
+  "max_sim_time_s": 242
+ },
+ "keys": [
+  "mu",
+  "costfield.risk_lambda",
+  "tilt.risk_lambda",
+  "vehicle.speed_kmh",
+  "window_m"
+ ],
+ "wall_s": 156.0,
+ "attempt": 1,
+ "wall_limit_s": 906,
+ "code": "cc5ebd319f"
+}

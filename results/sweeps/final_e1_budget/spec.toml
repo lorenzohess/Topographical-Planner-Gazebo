@@ -1,0 +1,30 @@
+# Extra data for the project report (2026-11-30). Search budget on env1km: does a larger expansion
+# limit change the outcomes limit and no_progress? Routes: the five hard routes of final_e1_fixed,
+# and the random routes where final_e1_tilt_rand (window 30 m) got the outcome limit with each
+# lambda_t (rand2, rand4, rand6, rand7, rand12, rand15, rand16). The points with 5000 expansions are
+# in final_e1_fixed and final_e1_tilt_rand (lock-step runs are deterministic: final_l7_repeat).
+# A run at 20000 expansions can get to the wall-time limit of the sweep (outcome interrupted).
+# 12 routes x 2 = 24 runs.
+name = "final_e1_budget"
+mode = "fixed"
+routes = ["env1km_full_rsbothh_mu0p5_10", "env1km_full_rsbothh_mu0p5_16", "env1km_full_rsbothh_mu0p5_18",
+          "env1km_full_rsbothh_mu0p5_14", "env1km_full_rsbothh_mu0p5_24",
+          "env1km_full_rand2", "env1km_full_rand4", "env1km_full_rand6", "env1km_full_rand7",
+          "env1km_full_rand12", "env1km_full_rand15", "env1km_full_rand16"]
+workers = 3
+seed = 1
+frontier = ["driven_m", "risk_exposure_m", "tilt_exposure_m", "plan_time_p95_s"]
+
+[fixed]
+rocks = true
+"tilt.enabled" = true
+"costfield.geometric_check" = true
+"costfield.dynamic_check" = true
+mu = 0.5
+"costfield.risk_lambda" = 1.0
+"tilt.risk_lambda" = 1.0
+"vehicle.speed_kmh" = 10
+window_m = 30
+
+[grid]
+"planner.max_expansions" = [10000, 20000]

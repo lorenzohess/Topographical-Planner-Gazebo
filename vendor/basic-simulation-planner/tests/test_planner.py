@@ -239,7 +239,8 @@ def test_terrain_no_risk_is_safe(scenario, source):
 def test_deterministic():
     a = metrics("terrain_0100_sw_ne", 'costfield.map_source="heading"')
     b = metrics("terrain_0100_sw_ne", 'costfield.map_source="heading"')
-    keys = [k for k in a if not k.startswith("plan_time")]
+    # plan_time_* and plan_over_drive_ratio_max are wall times (changed 2026-11-27, see docs/vendored-code.md)
+    keys = [k for k in a if not k.startswith("plan_time") and k != "plan_over_drive_ratio_max"]
     assert {k: a[k] for k in keys} == {k: b[k] for k in keys}
 
 

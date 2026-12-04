@@ -183,6 +183,7 @@ class LoopCostField(CostField):
     exempt = None
     tilt = None
     tilt_exempt = None
+    tilt_ends = None                     # tl.EndPoses: the tilt part of the heuristic
     zx = zy = None
 
     def set_tilt(self, params: "tl.Params", layers) -> None:
@@ -198,8 +199,11 @@ class LoopCostField(CostField):
 
     def multiplier_lower_bound(self):
         mult, lethal = super().multiplier_lower_bound()
-        if self.tilt is not None:
-            lethal = lethal | tl.static_blocked(self.zx, self.zy, self.mu, self.tilt.m_lethal)
+        rho = self.worst if self.source == "worst" else self.best_ub
+        lethal = lethal | np.isnan(rho)          # NaN is lethal (ssp: rho < tau_lethal is False)
+        if self.tilt is not None:                # in bands: the blocking reads a2 around each row
+            for r0 in range(0, self.rows, 512):
+                lethal[r0:r0 + 512] |= tl.heuristic_blocked(self, r0, r0 + 512)
         return mult, lethal
 
 
@@ -285,6 +289,8 @@ class LoopPlanner:
                                                 # so the window stays inside the stub's crop
         self.motion, self.lattice_paths = lattice.load(cfg)     # built once, at v_target
         self.res = self.motion.res
+        if abs(float(prmm.meta.cell_m) - self.res) > 1e-9:     # all node and cell indices use one size
+            raise ValueError(f"PRMM cell size {prmm.meta.cell_m} m differs from the lattice resolution {self.res} m")
         self.full = cost_field(prmm, cfg, friction, LoopCostField)   # memory-mapped layers, no copy
         self.source = MapSource(prmm, friction)                     # for crops sent as bounds only
         self.heuristic_cell_m = heuristic_cell_m                     # block size of h_2D (heuristic.py)
@@ -300,6 +306,9 @@ class LoopPlanner:
                 raise ValueError(f"slope layers {self.tilt_layers.shape} do not match the PRMM {prmm.shape}")
             self.full.set_tilt(tl.Params.from_cfg(cfg), self.tilt_layers)
             self.tilt_entries = tl.attach(self.motion, self.full.tilt.veh)
+            self.full.tilt_ends = tl.EndPoses.from_motion(
+                self.motion, self.full.tilt.veh, tl.H_SPEED_FACTOR * vehicle.speed_mps(cfg["vehicle"]),
+                bool(self.pc.get("allow_reverse", True)))
         self.full.prepare(self.motion)
         self.speed = vehicle.speed_mps(cfg["vehicle"])          # speed the bins are prepared for
         self.v_target = self.speed
@@ -367,7 +376,7 @@ class LoopPlanner:
         r, c = cj - self.crop.oj, ci - self.crop.oi
         ok = (r >= 0) & (r < self.crop.rows) & (c >= 0) & (c < self.crop.cols)
         r, c = r[ok], c[ok]
-        bad = self.crop.rho(r, c, psi_deg=np.full(len(r), float(self.motion.psi[k]))) < self.crop.tau_lethal
+        bad = ~(self.crop.rho(r, c, psi_deg=np.full(len(r), float(self.motion.psi[k]))) >= self.crop.tau_lethal)  # NaN too
         if not bad.any():
             return None, 0
         mask = np.zeros((self.crop.rows, self.crop.cols), bool)

@@ -1,0 +1,18 @@
+name = "env1km_full_rsrhoband_mu0p7_1"
+description = "route_search --kind rho --mu 0.7 --seed 0 --set tilt.enabled=true --set tilt.risk_lambda=0.5 --set tilt.risk_weight=4.0 --set costfield.risk_weight=0.5: candidate 1; coarse routes 250.0 m (A) and 242.6 m (B), 6.3 m of B in the rho band"
+
+[map]
+kind = "prmm"
+dataset = "env1km_full"   # set costfield.prmm_heading = "ccw_from_x" (the loop's default)
+
+[start]
+x_m = 592.500
+y_m = 168.500
+psi_deg = 149.036   # compass; yaw -59.036 deg ccw from +x
+
+[goal]
+x_m = 808.500
+y_m = 142.500
+
+[friction]
+default_mu = 0.7

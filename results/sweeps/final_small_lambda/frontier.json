@@ -1,0 +1,149 @@
+{
+ "sweep": "final_small_lambda",
+ "keys": [
+  "mu",
+  "costfield.risk_lambda"
+ ],
+ "candidates": [
+  {
+   "params": {
+    "mu": 0.5,
+    "costfield.risk_lambda": 0.0
+   },
+   "found_on": [
+    "show_iso_0001_west_east",
+    "show_ridge_0001_southwest_northeast",
+    "show_ridge_0001_west_east",
+    "show_ridge_0002_west_east",
+    "show_ridge_0003_west_east",
+    "show_ridge_0005_west_east",
+    "show_stripe_0002_southwest_northeast",
+    "ssw_terrain_0027_rsrhobandt_mu0p7_4"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "costfield.risk_lambda": 0.5
+   },
+   "found_on": [
+    "show_iso_0001_west_east",
+    "show_ridge_0001_southwest_northeast",
+    "show_ridge_0001_west_east",
+    "show_stripe_0001_west_east",
+    "show_stripe_0002_southwest_northeast"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "costfield.risk_lambda": 1.0
+   },
+   "found_on": [
+    "show_iso_0001_west_east",
+    "show_ridge_0001_southwest_northeast",
+    "show_ridge_0002_west_east",
+    "show_ridge_0005_west_east",
+    "show_stripe_0002_southwest_northeast",
+    "ssw_terrain_0027_rsrhobandt_mu0p7_2",
+    "ssw_terrain_0027_rsrhobandt_mu0p7_4"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "costfield.risk_lambda": 0.0
+   },
+   "found_on": [
+    "show_iso_0001_west_east",
+    "show_ridge_0001_southwest_northeast",
+    "show_ridge_0001_west_east",
+    "show_ridge_0002_west_east",
+    "show_ridge_0003_west_east",
+    "show_ridge_0005_west_east",
+    "show_stripe_0001_west_east",
+    "show_stripe_0002_southwest_northeast"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "costfield.risk_lambda": 0.25
+   },
+   "found_on": [
+    "show_iso_0001_west_east",
+    "show_ridge_0001_southwest_northeast",
+    "show_ridge_0001_west_east",
+    "show_ridge_0002_west_east",
+    "show_ridge_0003_west_east",
+    "show_ridge_0005_west_east",
+    "show_stripe_0001_west_east",
+    "show_stripe_0002_southwest_northeast",
+    "ssw_terrain_0027_rsrhobandt_mu0p7_2",
+    "ssw_terrain_0027_rsrhobandt_mu0p7_4"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "costfield.risk_lambda": 0.5
+   },
+   "found_on": [
+    "show_iso_0001_west_east",
+    "show_ridge_0001_southwest_northeast",
+    "show_stripe_0001_west_east"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "costfield.risk_lambda": 1.0
+   },
+   "found_on": [
+    "show_iso_0001_west_east",
+    "show_ridge_0001_west_east",
+    "show_ridge_0002_west_east",
+    "show_stripe_0001_west_east",
+    "ssw_terrain_0027_rsrhobandt_mu0p7_2",
+    "ssw_terrain_0027_rsrhobandt_mu0p7_4"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "costfield.risk_lambda": 0.25
+   },
+   "found_on": [
+    "show_ridge_0001_southwest_northeast",
+    "show_ridge_0001_west_east",
+    "show_ridge_0002_west_east",
+    "show_ridge_0003_west_east",
+    "show_ridge_0005_west_east",
+    "show_stripe_0001_west_east",
+    "ssw_terrain_0027_rsrhobandt_mu0p7_4"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "costfield.risk_lambda": 0.75
+   },
+   "found_on": [
+    "show_ridge_0001_west_east",
+    "show_ridge_0003_west_east",
+    "show_stripe_0001_west_east"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "costfield.risk_lambda": 0.75
+   },
+   "found_on": [
+    "show_ridge_0003_west_east",
+    "show_ridge_0005_west_east",
+    "show_stripe_0002_southwest_northeast"
+   ]
+  }
+ ]
+}

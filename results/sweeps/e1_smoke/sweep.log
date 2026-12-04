@@ -1,0 +1,4 @@
+2026-11-20 10:50:38 sweep e1_smoke (fixed): 1 runs, 0 done, 1 to run now, 1 workers, code cc5ebd319f
+2026-11-20 10:50:38 lattices of 1 configurations ready (0 s)
+2026-11-20 10:52:01 [1/1] desktop_rsbothh_mu0p5_24_mu0p5_lam1_tlam1_v20_w30: goal, 255.35 m, wall 83 s; about 0.0 h left
+2026-11-20 10:52:01 report: /home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/results/sweeps/e1_smoke/report.md

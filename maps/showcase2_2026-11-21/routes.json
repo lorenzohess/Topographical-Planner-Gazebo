@@ -1,0 +1,308 @@
+{
+ "frame": "map frame: cell (i, j) at (0.1 j, 0.1 i) m, yaw in rad counterclockwise from +x",
+ "origin_ros": [
+  0.0,
+  0.0
+ ],
+ "note": "start and goal 10 m outside the rough zone, on opposite sides",
+ "per_dataset": {
+  "show_ridge_0002": [
+   {
+    "id": "west_east",
+    "start": [
+     65.0,
+     125.0,
+     0.0
+    ],
+    "goal": [
+     185.0,
+     125.0
+    ],
+    "straight_m": 120.0
+   },
+   {
+    "id": "south_north",
+    "start": [
+     125.0,
+     65.0,
+     1.570796
+    ],
+    "goal": [
+     125.0,
+     185.0
+    ],
+    "straight_m": 120.0
+   },
+   {
+    "id": "southwest_northeast",
+    "start": [
+     82.57,
+     82.57,
+     0.785398
+    ],
+    "goal": [
+     167.43,
+     167.43
+    ],
+    "straight_m": 120.0
+   },
+   {
+    "id": "northwest_southeast",
+    "start": [
+     82.57,
+     167.43,
+     -0.785398
+    ],
+    "goal": [
+     167.43,
+     82.57
+    ],
+    "straight_m": 120.0
+   }
+  ],
+  "show_ridge_0003": [
+   {
+    "id": "west_east",
+    "start": [
+     65.0,
+     125.0,
+     0.0
+    ],
+    "goal": [
+     185.0,
+     125.0
+    ],
+    "straight_m": 120.0
+   },
+   {
+    "id": "south_north",
+    "start": [
+     125.0,
+     65.0,
+     1.570796
+    ],
+    "goal": [
+     125.0,
+     185.0
+    ],
+    "straight_m": 120.0
+   },
+   {
+    "id": "southwest_northeast",
+    "start": [
+     82.57,
+     82.57,
+     0.785398
+    ],
+    "goal": [
+     167.43,
+     167.43
+    ],
+    "straight_m": 120.0
+   },
+   {
+    "id": "northwest_southeast",
+    "start": [
+     82.57,
+     167.43,
+     -0.785398
+    ],
+    "goal": [
+     167.43,
+     82.57
+    ],
+    "straight_m": 120.0
+   }
+  ],
+  "show_ridge_0004": [
+   {
+    "id": "west_east",
+    "start": [
+     65.0,
+     125.0,
+     0.0
+    ],
+    "goal": [
+     185.0,
+     125.0
+    ],
+    "straight_m": 120.0
+   },
+   {
+    "id": "south_north",
+    "start": [
+     125.0,
+     65.0,
+     1.570796
+    ],
+    "goal": [
+     125.0,
+     185.0
+    ],
+    "straight_m": 120.0
+   },
+   {
+    "id": "southwest_northeast",
+    "start": [
+     82.57,
+     82.57,
+     0.785398
+    ],
+    "goal": [
+     167.43,
+     167.43
+    ],
+    "straight_m": 120.0
+   },
+   {
+    "id": "northwest_southeast",
+    "start": [
+     82.57,
+     167.43,
+     -0.785398
+    ],
+    "goal": [
+     167.43,
+     82.57
+    ],
+    "straight_m": 120.0
+   }
+  ],
+  "show_ridge_0005": [
+   {
+    "id": "west_east",
+    "start": [
+     115.0,
+     225.0,
+     0.0
+    ],
+    "goal": [
+     335.0,
+     225.0
+    ],
+    "straight_m": 220.0
+   },
+   {
+    "id": "south_north",
+    "start": [
+     225.0,
+     115.0,
+     1.570796
+    ],
+    "goal": [
+     225.0,
+     335.0
+    ],
+    "straight_m": 220.0
+   },
+   {
+    "id": "southwest_northeast",
+    "start": [
+     147.22,
+     147.22,
+     0.785398
+    ],
+    "goal": [
+     302.78,
+     302.78
+    ],
+    "straight_m": 220.0
+   },
+   {
+    "id": "northwest_southeast",
+    "start": [
+     147.22,
+     302.78,
+     -0.785398
+    ],
+    "goal": [
+     302.78,
+     147.22
+    ],
+    "straight_m": 220.0
+   }
+  ],
+  "show_stripe_0001": [
+   {
+    "id": "west_east",
+    "start": [
+     85.0,
+     125.0,
+     0.0
+    ],
+    "goal": [
+     165.0,
+     125.0
+    ],
+    "straight_m": 80.0
+   },
+   {
+    "id": "southwest_northeast",
+    "start": [
+     85.0,
+     85.0,
+     0.785398
+    ],
+    "goal": [
+     165.0,
+     165.0
+    ],
+    "straight_m": 113.1
+   },
+   {
+    "id": "northwest_southeast",
+    "start": [
+     85.0,
+     165.0,
+     -0.785398
+    ],
+    "goal": [
+     165.0,
+     85.0
+    ],
+    "straight_m": 113.1
+   }
+  ],
+  "show_stripe_0002": [
+   {
+    "id": "west_east",
+    "start": [
+     85.0,
+     125.0,
+     0.0
+    ],
+    "goal": [
+     165.0,
+     125.0
+    ],
+    "straight_m": 80.0
+   },
+   {
+    "id": "southwest_northeast",
+    "start": [
+     85.0,
+     85.0,
+     0.785398
+    ],
+    "goal": [
+     165.0,
+     165.0
+    ],
+    "straight_m": 113.1
+   },
+   {
+    "id": "northwest_southeast",
+    "start": [
+     85.0,
+     165.0,
+     -0.785398
+    ],
+    "goal": [
+     165.0,
+     85.0
+    ],
+    "straight_m": 113.1
+   }
+  ]
+ }
+}

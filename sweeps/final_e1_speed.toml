@@ -1,0 +1,24 @@
+# Extra data for the project report (2026-11-29). Speed on env1km: final_e1_fixed has only 10 km/h
+# (49 % goal) and 20 km/h (14 % goal). This sweep adds 5 and 15 km/h.
+# 5 routes x 2 x 2 x 2 = 40 runs.
+name = "final_e1_speed"
+mode = "fixed"
+routes = ["env1km_full_rsbothh_mu0p5_10", "env1km_full_rsbothh_mu0p5_16", "env1km_full_rsbothh_mu0p5_18",
+          "env1km_full_rsbothh_mu0p5_14", "env1km_full_rsbothh_mu0p5_24"]
+workers = 3
+seed = 1
+frontier = ["driven_m", "risk_exposure_m", "tilt_exposure_m", "plan_time_p95_s"]
+
+[fixed]
+rocks = true
+"tilt.enabled" = true
+"costfield.geometric_check" = true
+"costfield.dynamic_check" = true
+"planner.max_expansions" = 5000
+"costfield.risk_lambda" = 1.0
+"tilt.risk_lambda" = 1.0
+
+[grid]
+mu = [0.5, 0.7]
+"vehicle.speed_kmh" = [5, 15]
+window_m = [20, 30]

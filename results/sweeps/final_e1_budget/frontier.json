@@ -1,0 +1,28 @@
+{
+ "sweep": "final_e1_budget",
+ "keys": [
+  "planner.max_expansions"
+ ],
+ "candidates": [
+  {
+   "params": {
+    "planner.max_expansions": 20000
+   },
+   "found_on": [
+    "rand2",
+    "rsbothh_mu0p5_10",
+    "rsbothh_mu0p5_24"
+   ]
+  },
+  {
+   "params": {
+    "planner.max_expansions": 10000
+   },
+   "found_on": [
+    "rsbothh_mu0p5_14",
+    "rsbothh_mu0p5_16",
+    "rsbothh_mu0p5_18"
+   ]
+  }
+ ]
+}

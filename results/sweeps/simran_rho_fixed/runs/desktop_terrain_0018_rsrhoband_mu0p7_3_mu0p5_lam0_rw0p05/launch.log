@@ -1,0 +1,132 @@
+[INFO] [launch]: All log files can be found below /home/lh/.ros/log/2026-11-21-03-57-44-521877-faith-3802280
+[INFO] [launch]: Default logging verbosity is set to INFO
+[vehicle_world] world terrain_0018_mu05 (/home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/worlds/terrain_0018_mu05/terrain_0018_mu05_loop.sdf); mrzr_d4 (box) at (22.50, 61.50, 1.355), yaw 11.3 deg; xacro {'wheel_slip': 'true', 'slip_scale': '1.0', 'wheel_mu': '1.0', 'gt_odom_rate': '100', 'steer_p_gain': '10.0', 'gt_odom': 'true', 'chase_camera': 'false'}
+[INFO] [gz-1]: process started with pid [3802289]
+[INFO] [create-2]: process started with pid [3802290]
+[INFO] [parameter_bridge-3]: process started with pid [3802291]
+[INFO] [parameter_bridge-4]: process started with pid [3802292]
+[INFO] [gz_stepper-5]: process started with pid [3802293]
+[INFO] [perception_stub-6]: process started with pid [3802294]
+[INFO] [planner-7]: process started with pid [3802295]
+[INFO] [controller-8]: process started with pid [3802296]
+[INFO] [run_monitor-9]: process started with pid [3802297]
+[parameter_bridge-3] [INFO] [1795251465.386601106] [loop_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1795251465.389696484] [loop_bridge]: Creating GZ->ROS Bridge: [/ground_truth/odom (gz.msgs.Odometry) -> /ground_truth/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1795251465.416507903] [loop_bridge]: Creating ROS->GZ Bridge: [/cmd_vel (geometry_msgs/msg/TwistStamped) -> /cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-3] [INFO] [1795251465.417410252] [loop_bridge]: Creating ROS->GZ service bridge [/world/terrain_0018_mu05/control (ros_gz_interfaces/srv/ControlWorld -> /)]
+[parameter_bridge-4] [INFO] [1795251465.667450228] [cmd_echo_bridge]: Creating GZ->ROS Bridge: [/cmd_vel (gz.msgs.Twist) -> /cmd_vel (geometry_msgs/msg/TwistStamped)] (Lazy 0)
+[create-2] [INFO] [1795251466.869037284] [ros_gz_sim]: Entity creation successful.
+[INFO] [create-2]: process has finished cleanly [pid 3802290]
+[gz_stepper-5] [INFO] [1795251467.720110666] [gz_stepper]: waiting for /world/terrain_0018_mu05/control
+[perception_stub-6] [INFO] [1795251468.198746163] [perception_stub]: terrain_0018_rsrhoband_mu0p7_3, mu 0.5: crop half-size 25.0 m, bounds only
+[controller-8] [INFO] [1795251468.463057775] [controller]: TrackerParams(wheelbase_m=2.04178, max_steer_deg=20.0, lookahead_min_m=1.5, lookahead_gain_s=0.25, lookahead_max_m=6.0, v_rev_max=2.0, a_brake=2.0, stop_tol_m=0.1, cusp_speed=0.25, a_lat_max=2.5, preview_m=15.0, steer_feedback=0.0, kappa_filter_s=0.1, kp=0.5, ki=0.4, i_max=2.0)
+[gz-1] [1;36mDbg[0m ODE Heightfield AABB: min = {-51.15, -51.15, -0.05} max = {51.15, 51.15, 2.9782}
+[gz_stepper-5] [INFO] [1795251471.311129716] [gz_stepper]: settled at t = 2.000 s; mode lockstep, 50 steps per tick
+[gz_stepper-5] [INFO] [1795251481.315756494] [gz_stepper]: tick t = 2.000 s: waiting for /controller/ack for 10 s
+[planner-7] [INFO] [1795251482.536220594] [planner]: terrain_0018_rsrhoband_mu0p7_3, mu 0.5, window 30.0 m, ssp overrides {'planner.max_expansions': 5000, 'tilt.enabled': True, 'tilt.risk_lambda': 0.5, 'tilt.risk_weight': 4.0, 'costfield.geometric_check': True, 'costfield.dynamic_check': True, 'vehicle.speed_kmh': 10, 'costfield.risk_lambda': 0.0, 'costfield.risk_weight': 0.05}, start committed, footprint underbody of the box vehicle, x -0.10..2.14 m, y +-0.57 m (margin 0.1 m), 581368 cells traced; outline on the map, PRMM heading ccw_from_x, search time cap none; lattice ['lattice_c04d7e70426a.json']; goal (86.5, 78.5), heuristic 0.02 s
+[planner-7] [WARN] [1795251489.613172272] [planner]: t = 2.00 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251489.615350743] [planner]: t = 2.00 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[parameter_bridge-3] [INFO] [1795251489.614062592] [loop_bridge]: Passing message from ROS geometry_msgs/msg/TwistStamped to Gazebo gz.msgs.Twist (showing msg only once per type)
+[planner-7] [WARN] [1795251496.639100344] [planner]: t = 2.05 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251496.640847798] [planner]: t = 2.05 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251503.170579535] [planner]: t = 2.10 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251503.171217701] [planner]: t = 2.10 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251510.235733967] [planner]: t = 2.15 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251510.238347909] [planner]: t = 2.15 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251517.236067330] [planner]: t = 2.20 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251517.236720574] [planner]: t = 2.20 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251524.166177617] [planner]: t = 2.25 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251524.167356191] [planner]: t = 2.25 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251531.662371666] [planner]: t = 2.30 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251531.663009628] [planner]: t = 2.30 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251538.936741985] [planner]: t = 2.35 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251538.938010231] [planner]: t = 2.35 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251545.735531559] [planner]: t = 2.40 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251545.736198460] [planner]: t = 2.40 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251552.798627245] [planner]: t = 2.45 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251552.799939469] [planner]: t = 2.45 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251560.075650776] [planner]: t = 2.50 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251560.076310266] [planner]: t = 2.50 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251567.132580354] [planner]: t = 2.55 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251567.134103670] [planner]: t = 2.55 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251574.207931408] [planner]: t = 2.60 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251574.208576470] [planner]: t = 2.60 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251581.426559920] [planner]: t = 2.65 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251581.427673911] [planner]: t = 2.65 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251588.685588861] [planner]: t = 2.70 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251588.688634157] [planner]: t = 2.70 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251595.818546205] [planner]: t = 2.75 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251595.820586952] [planner]: t = 2.75 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251602.672649357] [planner]: t = 2.80 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251602.673271661] [planner]: t = 2.80 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251609.876363045] [planner]: t = 2.85 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251609.877031630] [planner]: t = 2.85 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251616.569605314] [planner]: t = 2.90 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251616.571438122] [planner]: t = 2.90 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251623.266916847] [planner]: t = 2.95 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251623.270217842] [planner]: t = 2.95 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251630.387125757] [planner]: t = 3.00 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251630.387759614] [planner]: t = 3.00 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251637.390187272] [planner]: t = 3.05 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251637.390804515] [planner]: t = 3.05 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251644.675650276] [planner]: t = 3.10 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251644.677282547] [planner]: t = 3.10 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251651.551701722] [planner]: t = 3.15 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251651.552336889] [planner]: t = 3.15 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251658.852461934] [planner]: t = 3.20 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251658.853736123] [planner]: t = 3.20 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251665.893287598] [planner]: t = 3.25 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251665.894576665] [planner]: t = 3.25 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251672.934206920] [planner]: t = 3.30 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251672.934842078] [planner]: t = 3.30 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251680.108478841] [planner]: t = 3.35 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251680.112224729] [planner]: t = 3.35 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251687.416038245] [planner]: t = 3.40 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251687.417348518] [planner]: t = 3.40 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251694.538992517] [planner]: t = 3.45 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251694.539643904] [planner]: t = 3.45 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251701.975591407] [planner]: t = 3.50 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251701.976736824] [planner]: t = 3.50 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251708.505824837] [planner]: t = 3.55 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251708.506452360] [planner]: t = 3.55 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251716.121865308] [planner]: t = 3.60 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251716.122483186] [planner]: t = 3.60 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251723.590917944] [planner]: t = 3.65 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251723.592230776] [planner]: t = 3.65 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251731.092706980] [planner]: t = 3.70 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251731.093627890] [planner]: t = 3.70 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251737.883210688] [planner]: t = 3.75 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251737.884397706] [planner]: t = 3.75 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251744.658080356] [planner]: t = 3.80 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251744.659326398] [planner]: t = 3.80 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251751.654206685] [planner]: t = 3.85 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251751.654852092] [planner]: t = 3.85 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251758.619262674] [planner]: t = 3.90 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251758.620941339] [planner]: t = 3.90 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251765.441739458] [planner]: t = 3.95 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251765.443859389] [planner]: t = 3.95 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[planner-7] [WARN] [1795251772.536638405] [planner]: t = 4.00 s: footprint at the search start (226, 615, 0) covers 28 lethal cells; ignored in this search
+[planner-7] [WARN] [1795251772.537288644] [planner]: t = 4.00 s: expansion_cap from (226, 615, 0) at (22.56, 61.51)
+[run_monitor-9] [WARN] [1795251773.306712090] [run_monitor]: stop: {'kind': 'limit', 't': 4.0, 'x': 22.557, 'y': 61.512, 'psi_deg': 78.8, 'rho_at_heading': 3.194, 'rho_worst': 2.866, 'heightmap_file': '/home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/maps/simran_ds15sep/terrain/terrain_0018/heightmap.npy', 'heightmap_origin_rc': [585, 196], 'height_range_m': [0.533, 1.528], 'file': 'stop_0.npz'}
+[run_monitor-9] [INFO] [1795251773.310208432] [run_monitor]: run finished: limit after 41 ticks -> /home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/results/sweeps/simran_rho_fixed/runs/desktop_terrain_0018_rsrhoband_mu0p7_3_mu0p5_lam0_rw0p05
+[gz_stepper-5] [INFO] [1795251773.314670445] [gz_stepper]: stepper stops at t = 4.050 s after 41 ticks
+[gz_stepper-5] [INFO] [1795251773.316637673] [gz_stepper]: loop done: limit
+[INFO] [run_monitor-9]: process has finished cleanly [pid 3802297]
+[INFO] [controller-8]: sending signal 'SIGINT' to process[controller-8]
+[INFO] [planner-7]: sending signal 'SIGINT' to process[planner-7]
+[INFO] [perception_stub-6]: sending signal 'SIGINT' to process[perception_stub-6]
+[INFO] [gz_stepper-5]: sending signal 'SIGINT' to process[gz_stepper-5]
+[INFO] [parameter_bridge-4]: sending signal 'SIGINT' to process[parameter_bridge-4]
+[INFO] [parameter_bridge-3]: sending signal 'SIGINT' to process[parameter_bridge-3]
+[INFO] [gz-1]: sending signal 'SIGINT' to process[gz-1]
+[parameter_bridge-4] [INFO] [1795251773.472536743] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[parameter_bridge-3] [INFO] [1795251773.486438812] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ERROR] [gz_stepper-5]: process has died [pid 3802293, exit code -2, cmd '/home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/install/lattice_loop_gz/lib/lattice_loop_gz/gz_stepper --ros-args -r __node:=gz_stepper --params-file /tmp/launch_params_07zrkwi8'].
+[INFO] [parameter_bridge-4]: process has finished cleanly [pid 3802292]
+[INFO] [gz-1]: process has finished cleanly [pid 3802289]
+[INFO] [launch]: process[gz-1] was required: shutting down launched system
+[INFO] [parameter_bridge-3]: process has finished cleanly [pid 3802291]
+[INFO] [controller-8]: process has finished cleanly [pid 3802296]
+[INFO] [perception_stub-6]: process has finished cleanly [pid 3802294]
+[INFO] [planner-7]: process has finished cleanly [pid 3802295]
+wall time 309 s

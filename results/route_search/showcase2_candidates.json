@@ -1,0 +1,137 @@
+{
+ "mu": 0.7,
+ "top": [
+  {
+   "scenario": "show_ridge_0002_west_east",
+   "len_a_m": null,
+   "len_b_m": 120.0,
+   "band_b_m": null
+  },
+  {
+   "scenario": "show_ridge_0002_south_north",
+   "len_a_m": null,
+   "len_b_m": 120.0,
+   "band_b_m": null
+  },
+  {
+   "scenario": "show_ridge_0002_southwest_northeast",
+   "len_a_m": null,
+   "len_b_m": 120.0,
+   "band_b_m": null
+  },
+  {
+   "scenario": "show_ridge_0002_northwest_southeast",
+   "len_a_m": null,
+   "len_b_m": 120.0,
+   "band_b_m": null
+  },
+  {
+   "scenario": "show_ridge_0003_west_east",
+   "len_a_m": null,
+   "len_b_m": 120.0,
+   "band_b_m": null
+  },
+  {
+   "scenario": "show_ridge_0003_south_north",
+   "len_a_m": null,
+   "len_b_m": 120.0,
+   "band_b_m": null
+  },
+  {
+   "scenario": "show_ridge_0003_southwest_northeast",
+   "len_a_m": null,
+   "len_b_m": 120.0,
+   "band_b_m": null
+  },
+  {
+   "scenario": "show_ridge_0003_northwest_southeast",
+   "len_a_m": null,
+   "len_b_m": 120.0,
+   "band_b_m": null
+  },
+  {
+   "scenario": "show_ridge_0004_west_east",
+   "len_a_m": null,
+   "len_b_m": 120.0,
+   "band_b_m": null
+  },
+  {
+   "scenario": "show_ridge_0004_south_north",
+   "len_a_m": null,
+   "len_b_m": 120.0,
+   "band_b_m": null
+  },
+  {
+   "scenario": "show_ridge_0004_southwest_northeast",
+   "len_a_m": null,
+   "len_b_m": 120.0,
+   "band_b_m": null
+  },
+  {
+   "scenario": "show_ridge_0004_northwest_southeast",
+   "len_a_m": null,
+   "len_b_m": 120.0,
+   "band_b_m": null
+  },
+  {
+   "scenario": "show_ridge_0005_west_east",
+   "len_a_m": null,
+   "len_b_m": 220.0,
+   "band_b_m": null
+  },
+  {
+   "scenario": "show_ridge_0005_south_north",
+   "len_a_m": null,
+   "len_b_m": 220.0,
+   "band_b_m": null
+  },
+  {
+   "scenario": "show_ridge_0005_southwest_northeast",
+   "len_a_m": null,
+   "len_b_m": 220.0,
+   "band_b_m": null
+  },
+  {
+   "scenario": "show_ridge_0005_northwest_southeast",
+   "len_a_m": null,
+   "len_b_m": 220.0,
+   "band_b_m": null
+  },
+  {
+   "scenario": "show_stripe_0001_west_east",
+   "len_a_m": null,
+   "len_b_m": 80.0,
+   "band_b_m": null
+  },
+  {
+   "scenario": "show_stripe_0001_southwest_northeast",
+   "len_a_m": null,
+   "len_b_m": 113.1,
+   "band_b_m": null
+  },
+  {
+   "scenario": "show_stripe_0001_northwest_southeast",
+   "len_a_m": null,
+   "len_b_m": 113.1,
+   "band_b_m": null
+  },
+  {
+   "scenario": "show_stripe_0002_west_east",
+   "len_a_m": null,
+   "len_b_m": 80.0,
+   "band_b_m": null
+  },
+  {
+   "scenario": "show_stripe_0002_southwest_northeast",
+   "len_a_m": null,
+   "len_b_m": 113.1,
+   "band_b_m": null
+  },
+  {
+   "scenario": "show_stripe_0002_northwest_southeast",
+   "len_a_m": null,
+   "len_b_m": 113.1,
+   "band_b_m": null
+  }
+ ]
+}

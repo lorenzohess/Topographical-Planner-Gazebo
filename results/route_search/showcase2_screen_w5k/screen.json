@@ -1,0 +1,1190 @@
+[
+ {
+  "scenario": "show_ridge_0002_west_east",
+  "coarse_a_m": null,
+  "coarse_b_m": 120.0,
+  "band_b_m": null,
+  "w4_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 145.03,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 2.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 23.9
+  },
+  "w4_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 126.42,
+   "rho_exp": 0.48,
+   "body_lt1p5_m": 33.8,
+   "body_lt1_m": 0.0,
+   "wall_s": 18.4
+  },
+  "w1_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 145.03,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 2.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 24.0
+  },
+  "w1_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 123.09,
+   "rho_exp": 3.88,
+   "body_lt1p5_m": 70.6,
+   "body_lt1_m": 0.0,
+   "wall_s": 13.4
+  },
+  "w0.25_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 145.03,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 2.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 17.0
+  },
+  "w0.25_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 119.62,
+   "rho_exp": 15.99,
+   "body_lt1p5_m": 102.2,
+   "body_lt1_m": 0.0,
+   "wall_s": 12.0
+  }
+ },
+ {
+  "scenario": "show_ridge_0002_south_north",
+  "coarse_a_m": null,
+  "coarse_b_m": 120.0,
+  "band_b_m": null,
+  "w4_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 140.17,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.9,
+   "body_lt1_m": 0.0,
+   "wall_s": 15.7
+  },
+  "w4_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 125.73,
+   "rho_exp": 0.33,
+   "body_lt1p5_m": 22.8,
+   "body_lt1_m": 0.0,
+   "wall_s": 11.7
+  },
+  "w1_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 140.17,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.9,
+   "body_lt1_m": 0.0,
+   "wall_s": 14.9
+  },
+  "w1_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 123.37,
+   "rho_exp": 3.05,
+   "body_lt1p5_m": 57.8,
+   "body_lt1_m": 0.0,
+   "wall_s": 11.7
+  },
+  "w0.25_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 140.17,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.9,
+   "body_lt1_m": 0.0,
+   "wall_s": 15.5
+  },
+  "w0.25_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 119.62,
+   "rho_exp": 15.97,
+   "body_lt1p5_m": 102.2,
+   "body_lt1_m": 0.0,
+   "wall_s": 10.0
+  }
+ },
+ {
+  "scenario": "show_ridge_0002_southwest_northeast",
+  "coarse_a_m": null,
+  "coarse_b_m": 120.0,
+  "band_b_m": null,
+  "w4_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 152.31,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.5,
+   "body_lt1_m": 0.0,
+   "wall_s": 827.8
+  },
+  "w4_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 123.96,
+   "rho_exp": 1.11,
+   "body_lt1p5_m": 53.4,
+   "body_lt1_m": 0.0,
+   "wall_s": 11.3
+  },
+  "w1_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 152.31,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.5,
+   "body_lt1_m": 0.0,
+   "wall_s": 822.0
+  },
+  "w1_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 122.71,
+   "rho_exp": 1.26,
+   "body_lt1p5_m": 60.4,
+   "body_lt1_m": 0.0,
+   "wall_s": 11.4
+  },
+  "w0.25_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 152.31,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.5,
+   "body_lt1_m": 0.0,
+   "wall_s": 828.8
+  },
+  "w0.25_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 120.21,
+   "rho_exp": 10.0,
+   "body_lt1p5_m": 98.2,
+   "body_lt1_m": 0.0,
+   "wall_s": 10.8
+  }
+ },
+ {
+  "scenario": "show_ridge_0002_northwest_southeast",
+  "coarse_a_m": null,
+  "coarse_b_m": 120.0,
+  "band_b_m": null,
+  "w4_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 145.92,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 570.5
+  },
+  "w4_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 122.02,
+   "rho_exp": 0.7,
+   "body_lt1p5_m": 59.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 11.5
+  },
+  "w1_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 145.92,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 575.5
+  },
+  "w1_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 120.21,
+   "rho_exp": 2.3,
+   "body_lt1p5_m": 81.1,
+   "body_lt1_m": 0.0,
+   "wall_s": 11.3
+  },
+  "w0.25_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 145.92,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 576.1
+  },
+  "w0.25_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 120.07,
+   "rho_exp": 3.76,
+   "body_lt1p5_m": 98.3,
+   "body_lt1_m": 0.0,
+   "wall_s": 9.8
+  }
+ },
+ {
+  "scenario": "show_ridge_0003_west_east",
+  "coarse_a_m": null,
+  "coarse_b_m": 120.0,
+  "band_b_m": null,
+  "w4_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 136.98,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 14.6
+  },
+  "w4_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 124.75,
+   "rho_exp": 0.48,
+   "body_lt1p5_m": 23.9,
+   "body_lt1_m": 0.0,
+   "wall_s": 10.6
+  },
+  "w1_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 136.98,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 13.3
+  },
+  "w1_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 123.5,
+   "rho_exp": 1.45,
+   "body_lt1p5_m": 41.2,
+   "body_lt1_m": 0.0,
+   "wall_s": 10.8
+  },
+  "w0.25_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 136.98,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 13.4
+  },
+  "w0.25_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 119.62,
+   "rho_exp": 14.06,
+   "body_lt1p5_m": 103.2,
+   "body_lt1_m": 0.0,
+   "wall_s": 10.7
+  }
+ },
+ {
+  "scenario": "show_ridge_0003_south_north",
+  "coarse_a_m": null,
+  "coarse_b_m": 120.0,
+  "band_b_m": null,
+  "w4_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 136.98,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 12.7
+  },
+  "w4_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 124.89,
+   "rho_exp": 0.3,
+   "body_lt1p5_m": 20.9,
+   "body_lt1_m": 0.0,
+   "wall_s": 11.1
+  },
+  "w1_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 136.98,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 13.5
+  },
+  "w1_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 123.09,
+   "rho_exp": 1.78,
+   "body_lt1p5_m": 46.9,
+   "body_lt1_m": 0.0,
+   "wall_s": 10.8
+  },
+  "w0.25_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 136.98,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 13.6
+  },
+  "w0.25_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 119.62,
+   "rho_exp": 14.07,
+   "body_lt1p5_m": 103.2,
+   "body_lt1_m": 0.0,
+   "wall_s": 10.7
+  }
+ },
+ {
+  "scenario": "show_ridge_0003_southwest_northeast",
+  "coarse_a_m": null,
+  "coarse_b_m": 120.0,
+  "band_b_m": null,
+  "w4_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 149.66,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 15.6
+  },
+  "w4_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 122.99,
+   "rho_exp": 0.5,
+   "body_lt1p5_m": 35.2,
+   "body_lt1_m": 0.0,
+   "wall_s": 11.0
+  },
+  "w1_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 149.66,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 16.3
+  },
+  "w1_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 122.3,
+   "rho_exp": 0.78,
+   "body_lt1p5_m": 49.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 10.4
+  },
+  "w0.25_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 149.66,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 16.6
+  },
+  "w0.25_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 119.94,
+   "rho_exp": 8.94,
+   "body_lt1p5_m": 103.6,
+   "body_lt1_m": 0.0,
+   "wall_s": 10.8
+  }
+ },
+ {
+  "scenario": "show_ridge_0003_northwest_southeast",
+  "coarse_a_m": null,
+  "coarse_b_m": 120.0,
+  "band_b_m": null,
+  "w4_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 133.13,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.3,
+   "body_lt1_m": 0.0,
+   "wall_s": 11.9
+  },
+  "w4_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 120.07,
+   "rho_exp": 0.3,
+   "body_lt1p5_m": 63.4,
+   "body_lt1_m": 0.0,
+   "wall_s": 10.7
+  },
+  "w1_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 133.13,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.3,
+   "body_lt1_m": 0.0,
+   "wall_s": 13.0
+  },
+  "w1_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 120.07,
+   "rho_exp": 0.59,
+   "body_lt1p5_m": 65.7,
+   "body_lt1_m": 0.0,
+   "wall_s": 9.6
+  },
+  "w0.25_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 133.13,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.3,
+   "body_lt1_m": 0.0,
+   "wall_s": 12.8
+  },
+  "w0.25_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 120.07,
+   "rho_exp": 0.59,
+   "body_lt1p5_m": 65.7,
+   "body_lt1_m": 0.0,
+   "wall_s": 9.7
+  }
+ },
+ {
+  "scenario": "show_ridge_0004_west_east",
+  "coarse_a_m": null,
+  "coarse_b_m": 120.0,
+  "band_b_m": null,
+  "w4_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 127.39,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 14.4
+  },
+  "w4_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 123.64,
+   "rho_exp": 0.13,
+   "body_lt1p5_m": 21.6,
+   "body_lt1_m": 0.0,
+   "wall_s": 10.3
+  },
+  "w1_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 127.39,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 11.6
+  },
+  "w1_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 119.96,
+   "rho_exp": 4.09,
+   "body_lt1p5_m": 95.4,
+   "body_lt1_m": 0.0,
+   "wall_s": 10.2
+  },
+  "w0.25_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 127.39,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 10.8
+  },
+  "w0.25_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 119.62,
+   "rho_exp": 5.3,
+   "body_lt1p5_m": 103.2,
+   "body_lt1_m": 0.0,
+   "wall_s": 10.3
+  }
+ },
+ {
+  "scenario": "show_ridge_0004_south_north",
+  "coarse_a_m": null,
+  "coarse_b_m": 120.0,
+  "band_b_m": null,
+  "w4_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 125.87,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 10.9
+  },
+  "w4_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 123.5,
+   "rho_exp": 0.48,
+   "body_lt1p5_m": 40.6,
+   "body_lt1_m": 0.0,
+   "wall_s": 10.5
+  },
+  "w1_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 125.87,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 11.7
+  },
+  "w1_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 119.96,
+   "rho_exp": 4.07,
+   "body_lt1p5_m": 94.7,
+   "body_lt1_m": 0.0,
+   "wall_s": 10.2
+  },
+  "w0.25_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 125.87,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 10.7
+  },
+  "w0.25_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 119.62,
+   "rho_exp": 5.29,
+   "body_lt1p5_m": 103.2,
+   "body_lt1_m": 0.0,
+   "wall_s": 10.5
+  }
+ },
+ {
+  "scenario": "show_ridge_0004_southwest_northeast",
+  "coarse_a_m": null,
+  "coarse_b_m": 120.0,
+  "band_b_m": null,
+  "w4_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 124.1,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 10.3
+  },
+  "w4_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 121.88,
+   "rho_exp": 0.02,
+   "body_lt1p5_m": 13.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 9.9
+  },
+  "w1_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 124.1,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 11.4
+  },
+  "w1_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 119.94,
+   "rho_exp": 1.87,
+   "body_lt1p5_m": 98.9,
+   "body_lt1_m": 0.0,
+   "wall_s": 10.0
+  },
+  "w0.25_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 124.1,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 10.7
+  },
+  "w0.25_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 120.07,
+   "rho_exp": 1.96,
+   "body_lt1p5_m": 102.5,
+   "body_lt1_m": 0.0,
+   "wall_s": 10.5
+  }
+ },
+ {
+  "scenario": "show_ridge_0004_northwest_southeast",
+  "coarse_a_m": null,
+  "coarse_b_m": 120.0,
+  "band_b_m": null,
+  "w4_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 120.49,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 10.0
+  },
+  "w4_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 120.07,
+   "rho_exp": 0.11,
+   "body_lt1p5_m": 3.4,
+   "body_lt1_m": 0.0,
+   "wall_s": 9.6
+  },
+  "w1_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 120.49,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 10.1
+  },
+  "w1_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 120.07,
+   "rho_exp": 0.11,
+   "body_lt1p5_m": 3.4,
+   "body_lt1_m": 0.0,
+   "wall_s": 10.5
+  },
+  "w0.25_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 120.49,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 9.9
+  },
+  "w0.25_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 120.07,
+   "rho_exp": 0.11,
+   "body_lt1p5_m": 3.4,
+   "body_lt1_m": 0.0,
+   "wall_s": 9.5
+  }
+ },
+ {
+  "scenario": "show_ridge_0005_west_east",
+  "coarse_a_m": null,
+  "coarse_b_m": 220.0,
+  "band_b_m": null,
+  "w4_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 272.53,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 2.2,
+   "body_lt1_m": 0.0,
+   "wall_s": 49.5
+  },
+  "w4_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 233.83,
+   "rho_exp": 0.39,
+   "body_lt1p5_m": 35.1,
+   "body_lt1_m": 0.0,
+   "wall_s": 19.2
+  },
+  "w1_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 272.53,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 2.2,
+   "body_lt1_m": 0.0,
+   "wall_s": 40.5
+  },
+  "w1_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 223.92,
+   "rho_exp": 10.92,
+   "body_lt1p5_m": 139.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 13.9
+  },
+  "w0.25_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 272.53,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 2.2,
+   "body_lt1_m": 0.0,
+   "wall_s": 39.1
+  },
+  "w0.25_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 219.62,
+   "rho_exp": 27.31,
+   "body_lt1p5_m": 203.2,
+   "body_lt1_m": 0.0,
+   "wall_s": 11.2
+  }
+ },
+ {
+  "scenario": "show_ridge_0005_south_north",
+  "coarse_a_m": null,
+  "coarse_b_m": 220.0,
+  "band_b_m": null,
+  "w4_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 247.25,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 15.8
+  },
+  "w4_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 231.56,
+   "rho_exp": 0.32,
+   "body_lt1p5_m": 30.4,
+   "body_lt1_m": 0.0,
+   "wall_s": 12.3
+  },
+  "w1_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 247.25,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 16.4
+  },
+  "w1_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 224.84,
+   "rho_exp": 7.81,
+   "body_lt1p5_m": 114.1,
+   "body_lt1_m": 0.0,
+   "wall_s": 13.7
+  },
+  "w0.25_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 247.25,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 15.7
+  },
+  "w0.25_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 219.62,
+   "rho_exp": 27.22,
+   "body_lt1p5_m": 203.2,
+   "body_lt1_m": 0.0,
+   "wall_s": 11.2
+  }
+ },
+ {
+  "scenario": "show_ridge_0005_southwest_northeast",
+  "coarse_a_m": null,
+  "coarse_b_m": 220.0,
+  "band_b_m": null,
+  "w4_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 261.71,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 2.7,
+   "body_lt1_m": 0.0,
+   "wall_s": 250.1
+  },
+  "w4_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 227.68,
+   "rho_exp": 1.88,
+   "body_lt1p5_m": 86.9,
+   "body_lt1_m": 0.0,
+   "wall_s": 13.2
+  },
+  "w1_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 261.71,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 2.7,
+   "body_lt1_m": 0.0,
+   "wall_s": 252.3
+  },
+  "w1_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 225.57,
+   "rho_exp": 2.02,
+   "body_lt1p5_m": 96.8,
+   "body_lt1_m": 0.0,
+   "wall_s": 12.9
+  },
+  "w0.25_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 261.71,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 2.7,
+   "body_lt1_m": 0.0,
+   "wall_s": 250.4
+  },
+  "w0.25_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 220.05,
+   "rho_exp": 16.76,
+   "body_lt1p5_m": 198.9,
+   "body_lt1_m": 0.0,
+   "wall_s": 11.1
+  }
+ },
+ {
+  "scenario": "show_ridge_0005_northwest_southeast",
+  "coarse_a_m": null,
+  "coarse_b_m": 220.0,
+  "band_b_m": null,
+  "w4_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 255.75,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 1.5,
+   "body_lt1_m": 0.0,
+   "wall_s": 72.4
+  },
+  "w4_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 220.05,
+   "rho_exp": 0.63,
+   "body_lt1p5_m": 116.9,
+   "body_lt1_m": 0.0,
+   "wall_s": 10.9
+  },
+  "w1_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 255.75,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 1.5,
+   "body_lt1_m": 0.0,
+   "wall_s": 72.2
+  },
+  "w1_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 219.77,
+   "rho_exp": 0.86,
+   "body_lt1p5_m": 122.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 10.6
+  },
+  "w0.25_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 255.75,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 1.5,
+   "body_lt1_m": 0.0,
+   "wall_s": 71.4
+  },
+  "w0.25_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 219.77,
+   "rho_exp": 0.86,
+   "body_lt1p5_m": 122.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 10.6
+  }
+ },
+ {
+  "scenario": "show_stripe_0001_west_east",
+  "coarse_a_m": null,
+  "coarse_b_m": 80.0,
+  "band_b_m": null,
+  "w4_l0": {
+   "outcome": "frontier",
+   "driven_m": 554.32,
+   "rho_exp": null,
+   "body_lt1p5_m": null,
+   "body_lt1_m": null,
+   "wall_s": 76.1
+  },
+  "w4_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 85.14,
+   "rho_exp": 1.41,
+   "body_lt1p5_m": 62.2,
+   "body_lt1_m": 0.0,
+   "wall_s": 10.5
+  },
+  "w1_l0": {
+   "outcome": "frontier",
+   "driven_m": 554.32,
+   "rho_exp": null,
+   "body_lt1p5_m": null,
+   "body_lt1_m": null,
+   "wall_s": 73.7
+  },
+  "w1_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 83.23,
+   "rho_exp": 3.82,
+   "body_lt1p5_m": 64.9,
+   "body_lt1_m": 0.0,
+   "wall_s": 11.0
+  },
+  "w0.25_l0": {
+   "outcome": "frontier",
+   "driven_m": 554.32,
+   "rho_exp": null,
+   "body_lt1p5_m": null,
+   "body_lt1_m": null,
+   "wall_s": 73.5
+  },
+  "w0.25_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 79.62,
+   "rho_exp": 8.53,
+   "body_lt1p5_m": 63.2,
+   "body_lt1_m": 0.0,
+   "wall_s": 9.7
+  }
+ },
+ {
+  "scenario": "show_stripe_0001_southwest_northeast",
+  "coarse_a_m": null,
+  "coarse_b_m": 113.1,
+  "band_b_m": null,
+  "w4_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 112.67,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 9.9
+  },
+  "w4_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 112.67,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 9.6
+  },
+  "w1_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 112.67,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 9.8
+  },
+  "w1_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 112.67,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 9.6
+  },
+  "w0.25_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 112.67,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 9.7
+  },
+  "w0.25_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 112.67,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 9.4
+  }
+ },
+ {
+  "scenario": "show_stripe_0001_northwest_southeast",
+  "coarse_a_m": null,
+  "coarse_b_m": 113.1,
+  "band_b_m": null,
+  "w4_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 112.67,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 9.9
+  },
+  "w4_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 112.67,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 9.4
+  },
+  "w1_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 112.67,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 9.8
+  },
+  "w1_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 112.67,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 9.6
+  },
+  "w0.25_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 112.67,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 10.0
+  },
+  "w0.25_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 112.67,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 9.5
+  }
+ },
+ {
+  "scenario": "show_stripe_0002_west_east",
+  "coarse_a_m": null,
+  "coarse_b_m": 80.0,
+  "band_b_m": null,
+  "w4_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 79.62,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 11.5
+  },
+  "w4_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 79.62,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 9.4
+  },
+  "w1_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 79.62,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 9.7
+  },
+  "w1_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 79.62,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 9.4
+  },
+  "w0.25_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 79.62,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 9.8
+  },
+  "w0.25_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 79.62,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 9.4
+  }
+ },
+ {
+  "scenario": "show_stripe_0002_southwest_northeast",
+  "coarse_a_m": null,
+  "coarse_b_m": 113.1,
+  "band_b_m": null,
+  "w4_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 178.35,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.1,
+   "body_lt1_m": 0.0,
+   "wall_s": 21.1
+  },
+  "w4_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 118.78,
+   "rho_exp": 3.22,
+   "body_lt1p5_m": 80.4,
+   "body_lt1_m": 0.0,
+   "wall_s": 12.7
+  },
+  "w1_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 178.35,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.1,
+   "body_lt1_m": 0.0,
+   "wall_s": 21.3
+  },
+  "w1_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 114.48,
+   "rho_exp": 6.79,
+   "body_lt1p5_m": 90.7,
+   "body_lt1_m": 0.0,
+   "wall_s": 13.5
+  },
+  "w0.25_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 178.35,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.1,
+   "body_lt1_m": 0.0,
+   "wall_s": 21.2
+  },
+  "w0.25_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 112.67,
+   "rho_exp": 8.17,
+   "body_lt1p5_m": 87.4,
+   "body_lt1_m": 0.0,
+   "wall_s": 9.7
+  }
+ },
+ {
+  "scenario": "show_stripe_0002_northwest_southeast",
+  "coarse_a_m": null,
+  "coarse_b_m": 113.1,
+  "band_b_m": null,
+  "w4_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 112.67,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 9.9
+  },
+  "w4_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 112.67,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 9.6
+  },
+  "w1_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 112.67,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 9.8
+  },
+  "w1_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 112.67,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 9.4
+  },
+  "w0.25_l0": {
+   "outcome": "goal_reached",
+   "driven_m": 112.67,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 9.8
+  },
+  "w0.25_l1": {
+   "outcome": "goal_reached",
+   "driven_m": 112.67,
+   "rho_exp": 0.0,
+   "body_lt1p5_m": 0.0,
+   "body_lt1_m": 0.0,
+   "wall_s": 9.1
+  }
+ }
+]

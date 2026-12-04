@@ -57,6 +57,7 @@ TILT_DEFAULTS = {
     "risk_lambda": 0.5,       # m_lethal = m_safe - risk_lambda (m_safe - m_min), as tau_lethal for rho
     "r_fit_m": 1.0,           # radius of the plane fit of the slope layer
     "start_exempt_m": 0.5,    # at a search start on a lethal pose, CG cells this close are not checked
+    "risk_weight": None,      # w of the tilt cost; None: costfield.risk_weight
 }
 
 

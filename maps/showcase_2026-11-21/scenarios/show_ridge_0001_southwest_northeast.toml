@@ -1,0 +1,18 @@
+name = "show_ridge_0001_southwest_northeast"
+description = "showcase_2026-11-21 route southwest_northeast (routes.json), straight 120.0 m"
+
+[map]
+kind = "prmm"
+dataset = "show_ridge_0001"   # set costfield.prmm_heading = "ccw_from_x" (the loop's default)
+
+[start]
+x_m = 82.570
+y_m = 82.570
+psi_deg = 45.000   # compass; yaw 45.000 deg ccw from +x
+
+[goal]
+x_m = 167.430
+y_m = 167.430
+
+[friction]
+default_mu = 0.7

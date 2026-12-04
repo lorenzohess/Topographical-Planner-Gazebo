@@ -1,0 +1,30 @@
+{
+ "npz": "/home/avmi5/lorenzo-offroad-sim/exports/env1km_prmm_full/env1km_R_full_prmm.npz",
+ "shape": [
+  10238,
+  10238
+ ],
+ "cell_m": 0.1,
+ "area_km2": 1.048,
+ "layers": 12,
+ "pct_lethal_lt0.9": 10.61,
+ "pct_band_0.9_1.5": 4.17,
+ "pct_1.5_3": 11.69,
+ "pct_ge3": 73.53,
+ "pct_wide_band_ge0.6m": 0.646,
+ "pct_wide_band_ge1.0m": 0.315,
+ "wide_patches": 36847,
+ "wide_patches_ge25m2": 0,
+ "largest_wide_patches_m2": [
+  18.9,
+  17.7,
+  17.0,
+  16.7,
+  15.6,
+  13.9,
+  13.4,
+  12.2,
+  11.9,
+  11.1
+ ]
+}

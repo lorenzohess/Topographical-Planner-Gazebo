@@ -1,0 +1,111 @@
+{
+ "package": "/home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/maps/simran_unique",
+ "kind": "rho",
+ "mu": 0.7,
+ "A": {
+  "costfield.risk_lambda": 0.0,
+  "tilt.enabled": true,
+  "tilt.risk_lambda": 0.5,
+  "tilt.risk_weight": 4.0,
+  "costfield.risk_weight": 0.5
+ },
+ "B": {
+  "costfield.risk_lambda": 1.0,
+  "tilt.enabled": true,
+  "tilt.risk_lambda": 0.5,
+  "tilt.risk_weight": 4.0,
+  "costfield.risk_weight": 0.5
+ },
+ "pairs": 600,
+ "candidates": 32,
+ "top": [
+  {
+   "scenario": "ssw_terrain_0026_rsrhobandt_mu0p7_1",
+   "start": [
+    20.5,
+    84.5,
+    -1.1903
+   ],
+   "goal": [
+    61.5,
+    69.5
+   ],
+   "straight_m": 43.7,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 70.0,
+   "len_b_m": 53.8,
+   "saving": 0.232,
+   "apart_m": 10.8,
+   "risky_b_m": 26.0,
+   "band_a_m": 0.1,
+   "band_b_m": 11.3
+  },
+  {
+   "scenario": "ssw_terrain_0026_rsrhobandt_mu0p7_2",
+   "start": [
+    75.5,
+    61.5,
+    -2.7611
+   ],
+   "goal": [
+    20.5,
+    84.5
+   ],
+   "straight_m": 59.6,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 90.5,
+   "len_b_m": 70.3,
+   "saving": 0.224,
+   "apart_m": 10.6,
+   "risky_b_m": 27.0,
+   "band_a_m": 0.2,
+   "band_b_m": 10.6
+  },
+  {
+   "scenario": "ssw_terrain_0026_rsrhobandt_mu0p7_3",
+   "start": [
+    21.5,
+    77.5,
+    -0.7854
+   ],
+   "goal": [
+    84.5,
+    60.5
+   ],
+   "straight_m": 65.3,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 91.1,
+   "len_b_m": 71.5,
+   "saving": 0.216,
+   "apart_m": 10.6,
+   "risky_b_m": 28.0,
+   "band_a_m": 0.3,
+   "band_b_m": 9.3
+  },
+  {
+   "scenario": "ssw_terrain_0026_rsrhobandt_mu0p7_4",
+   "start": [
+    63.5,
+    71.5,
+    -2.6012
+   ],
+   "goal": [
+    20.5,
+    84.5
+   ],
+   "straight_m": 44.9,
+   "feasible_a": true,
+   "feasible_b": true,
+   "len_a_m": 72.9,
+   "len_b_m": 56.6,
+   "saving": 0.223,
+   "apart_m": 10.6,
+   "risky_b_m": 20.0,
+   "band_a_m": 0.0,
+   "band_b_m": 8.6
+  }
+ ]
+}

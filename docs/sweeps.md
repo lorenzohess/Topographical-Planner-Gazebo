@@ -31,7 +31,7 @@ Run b dominates run a if b is as good as a or better on all three criteria, and 
 
 | Column | Meaning |
 |---|---|
-| `outcome` | `goal`, `no_path`, `limit` (the search got to its expansion limit), `stuck`, `no_progress`, `flipped`, `timeout`, or `interrupted` ([planner.md](planner.md), "Run monitor") |
+| `outcome` | `goal`, `no_path`, `limit` (the search got to its expansion limit), `stuck`, `no_progress`, `flipped`, `timeout`, `interrupted`, `running`, or `failed` ([planner.md](planner.md), "Run monitor"). `interrupted`: the launch stopped before an outcome, for example at the wall-time limit. Since 2026-11-27, a run whose search is at its limit for 3 s gets `limit` before the wall-time limit (`limit_streak_s`, [configuration.md](configuration.md)). `running`: the launch was killed at the wall-time limit, and `summary.json` is the last checkpoint of the run monitor (each 200 ticks). `failed`: the run had no ticks in two attempts (Gazebo or a node did not start); the other columns are empty. |
 | `driven_m` | Path length: the distance that the vehicle drove |
 | `relative_length` | `driven_m` divided by the shortest `driven_m` of the reference runs with the same route, speed, and μ. In `fixed` mode, the reference runs are the frontier candidates. In `random` mode, they are all runs that reach the goal. |
 | `time_to_goal_s` | `driven_m` divided by the speed of the planner (`vehicle.speed_kmh`). Only for the runs that reach the goal. |
@@ -54,7 +54,7 @@ Run b dominates run a if b is as good as a or better on all three criteria, and 
 | `final_goal_distance_m` | Distance from the vehicle to the goal at the end of the run |
 | `wall_s` | Wall time of the run |
 | `frontier` | `True` for a frontier candidate |
-| `code` | Hash of the Python files of the loop and of `ssp` when the run started |
+| `code` | Hash of the files of the code when the run started: the Python files and the `.xacro` files of `src/`, the Python files of `ssp`, the TOML files in `vendor/basic-simulation-planner/config/` (not `paths.toml`), and the scenario file of the run. Since 2026-11-27; before, the hash had only the Python files, and the runner calculated it one time when the sweep started. |
 
 ## Spec file
 
@@ -93,6 +93,12 @@ The grid of `l7_fixed_hard3`:
 
 All runs of the three specs have `planner.max_expansions = 5000`, not the default of 300000. A search of 5000 expansions takes about 2.5 s on Level7. The same limit for all configurations gives the same search budget to each configuration.
 
+### Frontier criteria
+
+By default, the frontier uses three criteria: `driven_m`, `risk_exposure_m`, and `plan_time_p95_s`. The key `frontier` of a spec gives other criteria, for example `frontier = ["driven_m", "risk_exposure_m", "tilt_exposure_m", "plan_time_p95_s"]` in `sweeps/e1_fixed_hard.toml`. A run without one of the criteria in its `metrics.json` is not a frontier candidate, for example a run before the tilt metrics (2026-11-19).
+
+`report.md` gives the criteria of the spec. If the runs have tilt metrics, the tables of the frontier candidates have the columns "tilt exp." (`tilt_exposure_m`) and "min tilt m" (`tilt_margin_min`), and the table of the goal rate has the mean tilt exposure of the runs that reach the goal and have tilt metrics. If the criteria have `tilt_exposure_m`, the y-axis of `plots/frontier_<route>.png` is the tilt exposure, not the ρ risk exposure.
+
 ## Limits of each run
 
 | Limit | Value |
@@ -101,7 +107,7 @@ All runs of the three specs have `planner.max_expansions = 5000`, not the defaul
 | Wall time | 3 × `max_sim_time_s` + 180 s (`WALL_TIMEOUT` of `run_loop.sh`) |
 | ROS domain | 91 + the number of the worker |
 
-If a run has no ticks (Gazebo or a node did not start), the runner tries the run one more time.
+If a run has no ticks (Gazebo or a node did not start), the runner tries the run one more time. If the second attempt also has no ticks, the run has the outcome `failed` in `results.csv`. When the sweep starts again, the runner operates the run again.
 
 ## Operate a sweep
 
@@ -119,7 +125,7 @@ Operate the commands in the container, in the repository, after `source install/
    python3 -m lattice_loop_gz.sweep sweeps/l7_smoke.toml
    ```
 
-3. To stop the sweep, push Ctrl+C. The runner stops only its own runs. To continue the sweep, start the same command again. The runner does not operate a run again if the run has `metrics.json`.
+3. To stop the sweep, push Ctrl+C. The runner stops only its own runs. `run_loop.sh` sends the signal to the launch, which stops in a few seconds. To continue the sweep, start the same command again. The runner does not operate a run again if the run has `sweep_run.json`. A run that the sweep stopped has no `sweep_run.json`, thus the runner operates it again (since 2026-11-27; before, the runs continued to their end after Ctrl+C, and they were not in `results.csv` after the resume).
 
 4. To write the table and the report again from the runs:
 
@@ -141,7 +147,7 @@ Operate the commands in the container, in the repository, after `source install/
    | `paths_<route>.png` | The driven paths of the frontier candidates over the worst ρ of the map |
    | `goal_rate.png` | The goal rate for each value of each grid parameter |
    | `outcomes.png` | The outcomes for each value of each grid parameter |
-   | `plan_time.png` | The planning time p95 of the runs for each window, with the checks on and off, and the line of 50 ms (20 Hz) |
+   | `plan_time.png` | The planning time p95 of the runs for each window, with the checks on and off (from the grid or from `[fixed]`), and the line of 50 ms (20 Hz) |
 
    On 2026-11-19, the command took about 10 s for the 6 runs of `desktop_smoke_b`.
 
@@ -153,15 +159,15 @@ Other flags: `--workers N` (number of runs at the same time), `--limit N` (opera
 |---|---|
 | `spec.toml` | A copy of the spec |
 | `plan.json` | All runs, in the order of the runner |
-| `runs/desktop_<route>_<tag>/` | The folder of each run, as `run_loop.sh` writes it, plus `sweep_run.json` (the parameters, the wall time, and the code hash) |
+| `runs/desktop_<route>_<tag>/` | The folder of each run, as `run_loop.sh` writes it, plus `sweep_run.json` (the parameters, the wall time, the code hash, and `failed` for a run without ticks). The runner writes `sweep_run.json` when the run is done. |
 | `results.csv` | One row for each run. The runner writes it again after each run. |
 | `progress.json` | Runs done, runs in total, and the time left |
 | `sweep.log` | One line for each run |
 | `frontier.json` | `fixed` mode: the frontier candidates, for a `random` sweep |
 | `report.md` | Outcomes for each route, goal rate for each parameter value, the frontier candidates (`fixed`), or the results of each candidate (`random`) |
 
-The tag of a run folder has the short names and the values of the grid parameters: `mu`, `lam` (`risk_lambda`), `geo`, `dyn`, `v` (km/h), `rev`, `w` (`window_m`), `tilt` (`tilt.enabled`), and `tlam` (`tilt.risk_lambda`). For example `desktop_hard3_mu0p7_lam1_geo1_dyn1_v20_rev1_w10`.
+The tag of a run folder has the short names and the values of the grid parameters: `mu`, `lam` (`risk_lambda`), `geo`, `dyn`, `v` (km/h), `rev`, `w` (`window_m`), `tilt` (`tilt.enabled`), `tlam` (`tilt.risk_lambda`), `rw` (`costfield.risk_weight`), and `trw` (`tilt.risk_weight`). For example `desktop_hard3_mu0p7_lam1_geo1_dyn1_v20_rev1_w10`. `<route>` is the scenario name without the dataset name. If two routes of a spec then have the same name (routes of different datasets), `<route>` is the full scenario name.
 
 ## Code changes during a sweep
 
-`colcon build --symlink-install` makes links to the Python files. Thus a change to a file of `src/` changes the next runs of a sweep that operates. The column `code` of `results.csv` shows which runs used which code.
+`colcon build --symlink-install` makes links to the Python files. Thus a change to a file of `src/` changes the next runs of a sweep that operates. The column `code` of `results.csv` shows which runs used which code. A sweep that continues after 2026-11-27 with runs from before has two values in `code`, because the hash has more files since then.

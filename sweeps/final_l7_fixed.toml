@@ -1,0 +1,26 @@
+# Final data for the project report (2026-11-27). Level7 full map: the hardest route of the Unreal
+# sweep (hard3) and four routes of the tilt route search where lambda_t 1 changes the result
+# (docs/status.md "Route search", 2026-11-19: rstilts_mu0p3 #5 and #7 and rstilts_mu0p5 #9: only
+# lambda_t 1 got to the goal; rstilts_mu0p5 #12: lambda_t 1 26 % shorter).
+# The same grid and checks as e1_fixed_hard. 3 x 3 x 3 x 2 x 2 = 108 runs a route, 540 runs.
+name = "final_l7_fixed"
+mode = "fixed"
+routes = ["level7_full_hard3", "level7_full_rstilts_mu0p3_5", "level7_full_rstilts_mu0p3_7",
+          "level7_full_rstilts_mu0p5_9", "level7_full_rstilts_mu0p5_12"]
+workers = 3
+seed = 1
+frontier = ["driven_m", "risk_exposure_m", "tilt_exposure_m", "plan_time_p95_s"]
+
+[fixed]
+rocks = true
+"planner.max_expansions" = 5000
+"tilt.enabled" = true
+"costfield.geometric_check" = true
+"costfield.dynamic_check" = true
+
+[grid]
+mu = [0.3, 0.5, 0.7]
+"costfield.risk_lambda" = [0.0, 0.5, 1.0]
+"tilt.risk_lambda" = [0.0, 0.5, 1.0]
+"vehicle.speed_kmh" = [10, 20]
+window_m = [20, 30]

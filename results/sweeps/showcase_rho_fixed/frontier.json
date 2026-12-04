@@ -1,0 +1,215 @@
+{
+ "sweep": "showcase_rho_fixed",
+ "keys": [
+  "mu",
+  "costfield.risk_lambda",
+  "costfield.risk_weight"
+ ],
+ "candidates": [
+  {
+   "params": {
+    "mu": 0.5,
+    "costfield.risk_lambda": 0.0,
+    "costfield.risk_weight": 4.0
+   },
+   "found_on": [
+    "show_iso_0001_northwest_southeast"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "costfield.risk_lambda": 0.5,
+    "costfield.risk_weight": 0.25
+   },
+   "found_on": [
+    "show_iso_0001_northwest_southeast",
+    "show_iso_0001_southwest_northeast"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "costfield.risk_lambda": 1.0,
+    "costfield.risk_weight": 0.25
+   },
+   "found_on": [
+    "show_iso_0001_northwest_southeast",
+    "show_iso_0001_west_east",
+    "show_ridge_0001_northwest_southeast",
+    "show_ridge_0001_southwest_northeast"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "costfield.risk_lambda": 1.0,
+    "costfield.risk_weight": 4.0
+   },
+   "found_on": [
+    "show_iso_0001_northwest_southeast",
+    "show_iso_0001_south_north",
+    "show_iso_0001_southwest_northeast",
+    "show_iso_0001_west_east",
+    "show_ridge_0001_west_east"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "costfield.risk_lambda": 0.5,
+    "costfield.risk_weight": 4.0
+   },
+   "found_on": [
+    "show_iso_0001_northwest_southeast",
+    "show_iso_0001_south_north",
+    "show_iso_0001_southwest_northeast"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "costfield.risk_lambda": 1.0,
+    "costfield.risk_weight": 0.25
+   },
+   "found_on": [
+    "show_iso_0001_northwest_southeast",
+    "show_iso_0001_west_east",
+    "show_ridge_0001_northwest_southeast",
+    "show_ridge_0001_south_north",
+    "show_ridge_0001_southwest_northeast",
+    "show_ridge_0001_west_east"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "costfield.risk_lambda": 1.0,
+    "costfield.risk_weight": 4.0
+   },
+   "found_on": [
+    "show_iso_0001_northwest_southeast",
+    "show_iso_0001_south_north",
+    "show_iso_0001_southwest_northeast",
+    "show_iso_0001_west_east",
+    "show_ridge_0001_northwest_southeast",
+    "show_ridge_0001_south_north",
+    "show_ridge_0001_southwest_northeast",
+    "show_ridge_0001_west_east"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "costfield.risk_lambda": 0.0,
+    "costfield.risk_weight": 0.25
+   },
+   "found_on": [
+    "show_iso_0001_south_north",
+    "show_ridge_0001_south_north"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "costfield.risk_lambda": 0.5,
+    "costfield.risk_weight": 4.0
+   },
+   "found_on": [
+    "show_iso_0001_south_north",
+    "show_ridge_0001_southwest_northeast"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "costfield.risk_lambda": 0.0,
+    "costfield.risk_weight": 1.0
+   },
+   "found_on": [
+    "show_iso_0001_south_north",
+    "show_iso_0001_southwest_northeast",
+    "show_ridge_0001_southwest_northeast",
+    "show_ridge_0001_west_east"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "costfield.risk_lambda": 1.0,
+    "costfield.risk_weight": 1.0
+   },
+   "found_on": [
+    "show_iso_0001_south_north",
+    "show_ridge_0001_northwest_southeast",
+    "show_ridge_0001_south_north",
+    "show_ridge_0001_southwest_northeast",
+    "show_ridge_0001_west_east"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "costfield.risk_lambda": 0.0,
+    "costfield.risk_weight": 1.0
+   },
+   "found_on": [
+    "show_iso_0001_southwest_northeast"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "costfield.risk_lambda": 0.5,
+    "costfield.risk_weight": 0.25
+   },
+   "found_on": [
+    "show_iso_0001_southwest_northeast",
+    "show_ridge_0001_southwest_northeast"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.5,
+    "costfield.risk_lambda": 1.0,
+    "costfield.risk_weight": 1.0
+   },
+   "found_on": [
+    "show_iso_0001_west_east",
+    "show_ridge_0001_northwest_southeast"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "costfield.risk_lambda": 0.0,
+    "costfield.risk_weight": 4.0
+   },
+   "found_on": [
+    "show_iso_0001_west_east"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "costfield.risk_lambda": 0.5,
+    "costfield.risk_weight": 1.0
+   },
+   "found_on": [
+    "show_ridge_0001_northwest_southeast",
+    "show_ridge_0001_south_north",
+    "show_ridge_0001_west_east"
+   ]
+  },
+  {
+   "params": {
+    "mu": 0.7,
+    "costfield.risk_lambda": 0.0,
+    "costfield.risk_weight": 0.25
+   },
+   "found_on": [
+    "show_ridge_0001_south_north"
+   ]
+  }
+ ]
+}

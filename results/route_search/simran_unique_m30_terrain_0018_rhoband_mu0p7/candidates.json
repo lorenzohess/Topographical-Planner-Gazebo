@@ -1,0 +1,111 @@
+{
+ "package": "/home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/maps/simran_unique",
+ "kind": "rho",
+ "mu": 0.7,
+ "A": {
+  "costfield.risk_lambda": 0.0,
+  "tilt.enabled": true,
+  "tilt.risk_lambda": 0.5,
+  "tilt.risk_weight": 4.0,
+  "costfield.risk_weight": 0.5
+ },
+ "B": {
+  "costfield.risk_lambda": 1.0,
+  "tilt.enabled": true,
+  "tilt.risk_lambda": 0.5,
+  "tilt.risk_weight": 4.0,
+  "costfield.risk_weight": 0.5
+ },
+ "pairs": 599,
+ "candidates": 140,
+ "top": [
+  {
+   "scenario": "m30_terrain_0018_rsrhoband_mu0p7_1",
+   "start": [
+    18.5,
+    47.5,
+    -2.6012
+   ],
+   "goal": [
+    67.5,
+    15.5
+   ],
+   "straight_m": 58.5,
+   "feasible_a": false,
+   "feasible_b": true,
+   "len_a_m": null,
+   "len_b_m": 93.6,
+   "saving": 1.0,
+   "apart_m": Infinity,
+   "risky_b_m": 30.0,
+   "band_a_m": 0.0,
+   "band_b_m": 15.3
+  },
+  {
+   "scenario": "m30_terrain_0018_rsrhoband_mu0p7_2",
+   "start": [
+    18.5,
+    47.5,
+    -2.6012
+   ],
+   "goal": [
+    58.5,
+    28.5
+   ],
+   "straight_m": 44.3,
+   "feasible_a": false,
+   "feasible_b": true,
+   "len_a_m": null,
+   "len_b_m": 76.3,
+   "saving": 1.0,
+   "apart_m": Infinity,
+   "risky_b_m": 21.0,
+   "band_a_m": 0.0,
+   "band_b_m": 10.4
+  },
+  {
+   "scenario": "m30_terrain_0018_rsrhoband_mu0p7_3",
+   "start": [
+    13.5,
+    30.5,
+    -0.6747
+   ],
+   "goal": [
+    67.5,
+    15.5
+   ],
+   "straight_m": 56.0,
+   "feasible_a": false,
+   "feasible_b": true,
+   "len_a_m": null,
+   "len_b_m": 72.8,
+   "saving": 1.0,
+   "apart_m": Infinity,
+   "risky_b_m": 21.0,
+   "band_a_m": 0.0,
+   "band_b_m": 10.1
+  },
+  {
+   "scenario": "m30_terrain_0018_rsrhoband_mu0p7_4",
+   "start": [
+    67.5,
+    15.5,
+    2.7611
+   ],
+   "goal": [
+    13.5,
+    31.5
+   ],
+   "straight_m": 56.3,
+   "feasible_a": false,
+   "feasible_b": true,
+   "len_a_m": null,
+   "len_b_m": 73.3,
+   "saving": 1.0,
+   "apart_m": Infinity,
+   "risky_b_m": 22.0,
+   "band_a_m": 0.0,
+   "band_b_m": 9.2
+  }
+ ]
+}

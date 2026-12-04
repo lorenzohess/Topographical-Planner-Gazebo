@@ -1,0 +1,27 @@
+# Extra data for the project report (2026-11-29). Real time: the routes of final_e1_fixed with
+# step_mode realtime. Gazebo operates at real time, thus the planning time adds sim time, and each
+# search has a time limit of 2.0 s (plan_time_cap_s). Compare with the same points of final_e1_fixed
+# (lock-step). Only 2 runs at the same time, so that the runs get more of the 4 CPU cores.
+# 5 routes x 2 x 2 x 2 = 40 runs.
+name = "final_e1_realtime"
+mode = "fixed"
+routes = ["env1km_full_rsbothh_mu0p5_10", "env1km_full_rsbothh_mu0p5_16", "env1km_full_rsbothh_mu0p5_18",
+          "env1km_full_rsbothh_mu0p5_14", "env1km_full_rsbothh_mu0p5_24"]
+workers = 2
+seed = 1
+frontier = ["driven_m", "risk_exposure_m", "tilt_exposure_m", "plan_time_p95_s"]
+
+[fixed]
+rocks = true
+"tilt.enabled" = true
+"costfield.geometric_check" = true
+"costfield.dynamic_check" = true
+step_mode = "realtime"
+"planner.max_expansions" = 5000
+"costfield.risk_lambda" = 1.0
+"tilt.risk_lambda" = 1.0
+
+[grid]
+mu = [0.5, 0.7]
+"vehicle.speed_kmh" = [10, 20]
+window_m = [20, 30]

@@ -1,0 +1,55 @@
+{
+  "outcome": "limit",
+  "scenario": "env1km_full_rsbothh_mu0p5_16",
+  "mu": 0.5,
+  "rocks": true,
+  "t_goal": null,
+  "ticks": 1436,
+  "stops": [
+    {
+      "kind": "limit",
+      "t": 73.75,
+      "x": 147.406,
+      "y": 166.013,
+      "psi_deg": 241.1,
+      "rho_at_heading": 3.39,
+      "rho_worst": 3.39,
+      "heightmap_file": "/home/lh/topo-planner-gazebo/Topographical-Planner-Gazebo/maps/env1km/terrain/env1km_full/heightmap.npy",
+      "heightmap_origin_rc": [
+        1630,
+        1444
+      ],
+      "height_range_m": [
+        -40.563,
+        -40.011
+      ],
+      "file": "stop_0.npz"
+    }
+  ],
+  "vehicle": "gazebo",
+  "vehicle_model": "box",
+  "world": "env1km_full_mu05",
+  "window_m": 20.0,
+  "start_mode": "committed",
+  "rho_point": "leading",
+  "prmm_heading": "ccw_from_x",
+  "crop_margin_m": 10.0,
+  "footprint": "underbody",
+  "footprint_margin_m": 0.1,
+  "wheel_slip": "true",
+  "slip_scale": 1.0,
+  "steer_p_gain": 10.0,
+  "step_mode": "lockstep",
+  "plan_time_cap_s": 0.0,
+  "heuristic_cell_m": 1.0,
+  "ssp_overrides": {
+    "planner.max_expansions": 5000,
+    "tilt.enabled": true,
+    "costfield.geometric_check": true,
+    "costfield.dynamic_check": true,
+    "costfield.risk_lambda": 0.0,
+    "tilt.risk_lambda": 0.0,
+    "vehicle.speed_kmh": 10
+  },
+  "lower_speed": true
+}
