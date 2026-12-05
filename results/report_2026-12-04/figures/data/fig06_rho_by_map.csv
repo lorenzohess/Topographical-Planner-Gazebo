@@ -1,0 +1,4 @@
+sweep,map,pairs_both_goal,median_len_change_pct,mean_len_change_pct,band
+final_small_fixed,Small maps,68,-16.51,-20.11,wide ρ band: 1.8–10.8 % of the map
+final_e1_fixed,env1km,45,-0.24,-1.76,wide ρ band: 0.26 % of the map
+final_l7_fixed,Level7,139,0.0,-0.14,wide ρ band: 0.03 % of the map

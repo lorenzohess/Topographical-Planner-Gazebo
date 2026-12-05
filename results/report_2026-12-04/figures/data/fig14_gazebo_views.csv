@@ -1,0 +1,9 @@
+file,title,recording,frame,sim_time_s
+screenshots/gazebo_level7_rock_field.jpg,Level7: rock field,final_l7f_hard3_mu0p3_lam0_tlam1_v20_w20,570,22.8
+screenshots/gazebo_level7_boulders_hill.jpg,"Level7: boulders, the hill",final_l7r_rand3_mu0p5_lam0_tlam1_v20_w30,777,31.08
+screenshots/gazebo_level7_slope_mu03.jpg,Level7: slope at μ 0.3,final_l7f_rstilts_mu0p3_7_mu0p3_lam0_tlam1_v20_w30,452,18.08
+screenshots/gazebo_env1km_passage.jpg,env1km: passage,final_e1f_rsbothh_mu0p5_10_mu0p5_lam0_tlam1_v10_w30,482,19.28
+screenshots/gazebo_env1km_valley.jpg,env1km: small valley,final_e1f_rsbothh_mu0p5_16_mu0p5_lam1_tlam1_v10_w20,225,9.0
+screenshots/gazebo_env1km_boulder_field.jpg,env1km: boulder field,final_e1tr_rand5_mu0p7_tlam1,555,22.2
+screenshots/gazebo_small_ridge_0005.jpg,ridge 0005: ρ rings,final_sml_show_ridge_0005_west_east_mu0p7_lam1,427,17.08
+screenshots/gazebo_small_stripe_0001.jpg,stripe 0001: ρ stripes,final_sml_show_stripe_0001_west_east_mu0p7_lam1,259,10.36

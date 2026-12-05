@@ -1,0 +1,17 @@
+# Not needed in the image (Dockerfile). The image builds the workspace and the worlds itself.
+.git
+build
+install
+log
+results
+worlds
+worlds_vis
+worlds_col
+cache
+maps/*/prmm
+maps/*/terrain
+old
+review
+.venv
+**/__pycache__
+**/.pytest_cache

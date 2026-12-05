@@ -1,0 +1,4 @@
+expansions,runs,goal,limit,no_progress,interrupted,p95_median_s_limit_routes
+5000,12,4,8,0,0,4.26
+10000,12,5,6,0,1,12.48
+20000,12,6,1,2,3,18.85
