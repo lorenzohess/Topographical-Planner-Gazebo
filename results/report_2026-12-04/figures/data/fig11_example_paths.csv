@@ -1,0 +1,5 @@
+panel,run,outcome,driven_m,tilt_margin_min,tilt_exposure_m
+"Level7, rstilts_mu0p3_7, μ 0.3, 20 km/h",desktop_rstilts_mu0p3_7_mu0p3_lam0_tlam0_v20_w30,no_progress,100.87,1.531,0.0
+"Level7, rstilts_mu0p3_7, μ 0.3, 20 km/h",desktop_rstilts_mu0p3_7_mu0p3_lam0_tlam1_v20_w30,goal,249.56,1.041,29.44
+"env1km, rsbothh_mu0p5_10, μ 0.5, 10 km/h",desktop_rsbothh_mu0p5_10_mu0p5_lam0_tlam0_v10_w30,limit,102.24,1.51,0.0
+"env1km, rsbothh_mu0p5_10, μ 0.5, 10 km/h",desktop_rsbothh_mu0p5_10_mu0p5_lam0_tlam1_v10_w30,goal,272.41,1.114,1.6

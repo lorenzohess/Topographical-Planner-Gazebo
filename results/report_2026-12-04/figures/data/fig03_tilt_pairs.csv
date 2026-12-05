@@ -1,0 +1,6 @@
+sweep,pairs,only_hi,only_lo,both,neither,p_exact_mcnemar
+final_l7_fixed,180,45,0,114,21,5.684341886080802e-14
+final_e1_fixed,180,45,1,29,105,1.3358203432289883e-12
+final_small_fixed,80,14,0,64,2,0.0001220703125
+final_l7_tilt_rand,60,1,0,58,1,1.0
+final_e1_tilt_rand,40,3,1,16,20,0.625

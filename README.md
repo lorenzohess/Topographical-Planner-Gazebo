@@ -10,6 +10,33 @@ Gazebo ──▶ stepper ──▶ perception stub ──▶ planner ──▶ c
 
 Figure 1. The loop. Legend: each arrow is the data of one tick, from one part to the next. [docs/architecture.md](docs/architecture.md) gives the topics.
 
+## Demo in Docker
+
+The demo operates one Gazebo run with the Gazebo window. The vehicle drives 125 m across a Level7 crop of 100 m × 100 m, and stops at a goal between rocks. The planner uses the settings of the final sweeps: tilt check on, λ 1, λ_t 1, 10 km/h, and a window of 30 m. The image has ROS 2 Jazzy, Gazebo Harmonic, the built workspace, and the world of the demo.
+
+You need Linux with Docker or podman, and a display (X11 or XWayland).
+
+1. Clone the repository. The demo does not need Git LFS:
+
+   ```bash
+   GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/lorenzohess/Topographical-Planner-Gazebo.git
+   cd Topographical-Planner-Gazebo
+   ```
+
+2. Make the image (4.2 GB):
+
+   ```bash
+   docker build -t topo-planner .
+   ```
+
+3. Operate the demo:
+
+   ```bash
+   docker/run_demo.sh
+   ```
+
+The Gazebo window opens, and its camera follows the vehicle. At the goal, the window closes, and the script writes `outcome: goal, driven 125.2 m, 46.2 s of sim time`. [docs/setup.md](docs/setup.md), "Procedure D: Docker", gives the options and the results of the tests.
+
 ## Quick start
 
 This procedure is for a computer with the installation of [docs/setup.md](docs/setup.md). Do the steps in the shell of the container, or on Ubuntu 24.04, in the repository.
@@ -86,4 +113,5 @@ For a run of 20 s, the outcome is `timeout` after 361 ticks. To open the Gazebo 
 | `level7_crops_2026-11-12/` | The Level7 data: terrains, PRMM datasets, and scenarios |
 | `results/` | Runs, reports, and the scripts that made the reports |
 | `docs/` | The documentation |
+| `Dockerfile`, `docker/` | The image with the demo, the demo script, and the script that starts the container ("Demo in Docker") |
 | `worlds/` | The Gazebo worlds. Git ignores this folder. |

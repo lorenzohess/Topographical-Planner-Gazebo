@@ -5,6 +5,7 @@ This page tells how to install the loop on a computer. There are three procedure
 - Procedure A: Ubuntu 24.04.
 - Procedure B: Ubuntu 22.04 with a distrobox container of Ubuntu 24.04.
 - Procedure C: other Linux with a distrobox container of Ubuntu 24.04.
+- Procedure D: Linux with Docker or podman: the image of the `Dockerfile`, with the demo.
 
 After the installation, do the procedure "Make sure that the installation works" and the speed test.
 
@@ -165,6 +166,45 @@ This procedure is for a computer with another Linux, for example Arch Linux. The
 
 4. In the container, do the steps of procedure A.
 5. If the host shell is zsh or fish, start `bash` in the container before you source the ROS files.
+
+## Procedure D: Docker
+
+The `Dockerfile` makes an image with Ubuntu 24.04, ROS 2 Jazzy, Gazebo Harmonic, the packages of procedure A, the built workspace, the Nav2 lattice generator ("Lattice generator"), and the worlds of `level7_c100` at μ 0.7. The script `docker/demo.sh` operates the demo in the container: one lock-stepped run of the route `level7_c100_nw_se` with the Gazebo window, and the settings of the final sweeps. The script `docker/run_demo.sh` starts the container on the host, with the Gazebo window on the display of the host.
+
+1. In the repository, make the image:
+
+   ```bash
+   docker build -t topo-planner .
+   ```
+
+   With podman, use `podman build -t topo-planner .`.
+2. Operate the demo:
+
+   ```bash
+   docker/run_demo.sh
+   ```
+
+   With podman, use `ENGINE=podman docker/run_demo.sh`.
+
+The script writes the outcome at the end. If the outcome is not `goal`, the exit status is 1. The options of `docker/run_demo.sh` are environment variables:
+
+| Variable | Effect |
+|---|---|
+| `ENGINE=podman` | Use podman in place of docker |
+| `GPUS=all` | Give the NVIDIA GPU to the container. The host must have the NVIDIA Container Toolkit. |
+| `SCENARIO=<name>` | Operate another route. If the image has no world for the dataset of the route, `docker/demo.sh` makes the world (about 1 min). The tilt check needs `heightmap_base.npy` of the dataset. |
+| `HEADLESS=1` | No Gazebo window. The run is the same, because lock-step does not depend on the window. |
+
+`docker/run_demo.sh bash` gives a shell in the container. The workspace is in `/ws`. The demo writes the run to `/ws/results/runs/demo_<route>/` in the container. The script removes the container at the end (`--rm`).
+
+`docker/run_demo.sh` gives `/dev/dri` (Intel and AMD GPUs) to the container if the host has it. Without a GPU, Gazebo renders in software. Then the window is slow, but the run is the same. The script uses `xhost +local:`, so that the container can open a window on the display, and `xhost -local:` at the end. In the window, the camera follows the vehicle: `docker/demo.sh` sends the topic `/gui/track` (mode `FOLLOW_LOOK_AT`, gain 0.5). The service `/gui/follow` uses a gain of 0.01 for each frame of the window. With software rendering, the camera then did not get to the vehicle before the end of the run.
+
+Results on 2026-12-05 on the desktop computer, with podman 3.4.4 (the computer has no Docker):
+
+- `podman build -t topo-planner .` made an image of 4.18 GB. The base image `ros:jazzy-ros-base-noble` has 919 MB.
+- `ENGINE=podman HEADLESS=1 docker/run_demo.sh`: outcome `goal`, 125.19 m, 46.2 s of sim time, 66 s of wall time. The same run on the host (distrobox container `jazzy`) gave the same path and the same metrics.
+- The Gazebo window was tested in the container with Xvfb and software rendering (`LIBGL_ALWAYS_SOFTWARE=1`): the window opened, the camera followed the vehicle, and the run got to the goal (125.2 m). The computer had no display, and its NVIDIA driver did not operate. Thus `docker/run_demo.sh` with a real display and a GPU is not tested.
+- The route `level7_c400_hard3` cannot be the demo: `level7_c400` has no `heightmap_base.npy`, thus the planner with the tilt check stops at the start. The routes `level7_c100_nw_se` and `level7_c100_sw_ne` got to the goal (125.2 m and 127.3 m).
 
 ## Make sure that the installation works
 

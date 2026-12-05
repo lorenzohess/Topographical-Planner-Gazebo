@@ -1,0 +1,6 @@
+sweep,runs,goal,no_progress,limit,no_path,stuck,flipped
+final_l7_fixed,540,417,90,9,24,0,0
+final_l7_random,480,443,33,1,0,2,1
+final_e1_fixed,540,171,236,116,0,12,5
+final_e1_random,448,179,112,148,0,9,0
+final_small_fixed,160,142,18,0,0,0,0

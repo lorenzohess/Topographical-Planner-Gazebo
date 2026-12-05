@@ -1,0 +1,61 @@
+map,scenario,kind,dataset,start_x,start_y,goal_x,goal_y,straight_m,runs,goal_rate
+Level7,level7_full_hard3,selected,level7_full,645.0,504.0,515.0,404.0,164.0,112,0.946
+Level7,level7_full_rand1,random,level7_full,455.0,424.0,585.0,194.0,264.2,57,0.877
+Level7,level7_full_rand10,random,level7_full,655.0,714.0,695.0,514.0,204.0,57,0.982
+Level7,level7_full_rand11,random,level7_full,685.0,274.0,565.0,164.0,162.8,9,1.0
+Level7,level7_full_rand12,random,level7_full,645.0,294.0,615.0,474.0,182.5,9,1.0
+Level7,level7_full_rand13,random,level7_full,455.0,144.0,285.0,214.0,183.8,9,1.0
+Level7,level7_full_rand14,random,level7_full,685.0,574.0,695.0,364.0,210.2,9,1.0
+Level7,level7_full_rand15,random,level7_full,565.0,224.0,545.0,404.0,181.1,9,1.0
+Level7,level7_full_rand16,random,level7_full,495.0,314.0,675.0,554.0,300.0,9,1.0
+Level7,level7_full_rand17,random,level7_full,725.0,324.0,655.0,484.0,174.6,9,1.0
+Level7,level7_full_rand18,random,level7_full,575.0,154.0,605.0,324.0,172.6,9,1.0
+Level7,level7_full_rand19,random,level7_full,565.0,444.0,695.0,724.0,308.7,9,1.0
+Level7,level7_full_rand2,random,level7_full,755.0,664.0,615.0,364.0,331.1,57,1.0
+Level7,level7_full_rand20,random,level7_full,675.0,314.0,365.0,364.0,314.0,9,1.0
+Level7,level7_full_rand3,random,level7_full,655.0,484.0,665.0,814.0,330.2,57,0.614
+Level7,level7_full_rand4,random,level7_full,665.0,354.0,725.0,674.0,325.6,57,1.0
+Level7,level7_full_rand5,random,level7_full,725.0,584.0,555.0,434.0,226.7,57,0.947
+Level7,level7_full_rand6,random,level7_full,785.0,524.0,645.0,304.0,260.8,57,0.912
+Level7,level7_full_rand7,random,level7_full,625.0,484.0,465.0,414.0,174.6,57,1.0
+Level7,level7_full_rand8,random,level7_full,695.0,754.0,705.0,604.0,150.3,57,1.0
+Level7,level7_full_rand9,random,level7_full,655.0,534.0,725.0,324.0,221.4,57,0.965
+Level7,level7_full_rstilts_mu0p3_5,selected,level7_full,633.5,827.5,738.5,694.5,169.5,112,0.857
+Level7,level7_full_rstilts_mu0p3_7,selected,level7_full,630.5,856.5,738.5,694.5,194.7,112,0.83
+Level7,level7_full_rstilts_mu0p5_12,selected,level7_full,714.5,822.5,713.5,584.5,238.0,112,0.661
+Level7,level7_full_rstilts_mu0p5_9,selected,level7_full,392.5,673.5,410.5,428.5,245.7,112,0.545
+Small maps,show_iso_0001_west_east,selected,show_iso_0001,65.0,125.0,185.0,125.0,120.0,26,0.962
+Small maps,show_ridge_0001_southwest_northeast,selected,show_ridge_0001,82.57,82.57,167.43,167.43,120.0,26,0.923
+Small maps,show_ridge_0001_west_east,selected,show_ridge_0001,65.0,125.0,185.0,125.0,120.0,26,0.923
+Small maps,show_ridge_0002_west_east,selected,show_ridge_0002,65.0,125.0,185.0,125.0,120.0,26,1.0
+Small maps,show_ridge_0003_west_east,selected,show_ridge_0003,65.0,125.0,185.0,125.0,120.0,26,0.846
+Small maps,show_ridge_0005_west_east,selected,show_ridge_0005,115.0,225.0,335.0,225.0,220.0,26,0.846
+Small maps,show_stripe_0001_west_east,selected,show_stripe_0001,85.0,125.0,165.0,125.0,80.0,26,0.731
+Small maps,show_stripe_0002_southwest_northeast,selected,show_stripe_0002,85.0,85.0,165.0,165.0,113.1,26,0.962
+Small maps,ssw_terrain_0027_rsrhobandt_mu0p7_2,selected,ssw_terrain_0027,11.5,13.5,66.5,42.5,62.2,26,1.0
+Small maps,ssw_terrain_0027_rsrhobandt_mu0p7_4,selected,ssw_terrain_0027,64.5,35.5,10.5,17.5,56.9,26,1.0
+env1km,env1km_full_rand1,random,env1km_full,245.9,28.8,585.9,238.8,399.6,34,0.794
+env1km,env1km_full_rand10,random,env1km_full,485.9,178.8,335.9,358.8,234.3,34,0.059
+env1km,env1km_full_rand11,random,env1km_full,805.9,28.8,465.9,128.8,354.4,34,1.0
+env1km,env1km_full_rand12,random,env1km_full,505.9,348.8,325.9,198.8,234.3,36,0.0
+env1km,env1km_full_rand13,random,env1km_full,775.9,268.8,475.9,98.8,344.8,34,1.0
+env1km,env1km_full_rand14,random,env1km_full,685.9,108.8,435.9,138.8,251.8,34,1.0
+env1km,env1km_full_rand15,random,env1km_full,475.9,138.8,605.9,8.8,183.8,36,0.056
+env1km,env1km_full_rand16,random,env1km_full,235.9,348.8,385.9,298.8,158.1,36,0.0
+env1km,env1km_full_rand17,random,env1km_full,325.9,338.8,75.9,258.8,262.5,6,0.0
+env1km,env1km_full_rand18,random,env1km_full,115.9,78.8,465.9,28.8,353.6,6,1.0
+env1km,env1km_full_rand19,random,env1km_full,525.9,208.8,255.9,18.8,330.2,6,0.833
+env1km,env1km_full_rand2,random,env1km_full,685.9,48.8,375.9,28.8,310.6,36,0.167
+env1km,env1km_full_rand20,random,env1km_full,345.9,238.8,165.9,248.8,180.3,6,1.0
+env1km,env1km_full_rand3,random,env1km_full,15.9,208.8,135.9,28.8,216.3,34,1.0
+env1km,env1km_full_rand4,random,env1km_full,775.9,198.8,415.9,308.8,376.4,36,0.0
+env1km,env1km_full_rand5,random,env1km_full,365.9,18.8,465.9,268.8,269.3,34,0.647
+env1km,env1km_full_rand6,random,env1km_full,165.9,238.8,455.9,368.8,317.8,36,0.0
+env1km,env1km_full_rand7,random,env1km_full,265.9,228.8,385.9,348.8,169.7,36,0.0
+env1km,env1km_full_rand8,random,env1km_full,745.9,58.8,655.9,228.8,192.4,34,0.647
+env1km,env1km_full_rand9,random,env1km_full,645.9,318.8,435.9,178.8,252.4,34,0.0
+env1km,env1km_full_rsbothh_mu0p5_10,selected,env1km_full,652.5,172.5,747.5,50.5,154.6,118,0.297
+env1km,env1km_full_rsbothh_mu0p5_14,selected,env1km_full,231.5,196.5,306.5,10.5,200.6,118,0.381
+env1km,env1km_full_rsbothh_mu0p5_16,selected,env1km_full,267.5,164.5,164.5,14.5,182.0,118,0.356
+env1km,env1km_full_rsbothh_mu0p5_18,selected,env1km_full,667.5,198.5,747.5,50.5,168.2,118,0.297
+env1km,env1km_full_rsbothh_mu0p5_24,selected,env1km_full,236.5,213.5,344.5,23.5,218.5,118,0.415
